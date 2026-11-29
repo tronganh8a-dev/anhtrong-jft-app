@@ -95,8 +95,8 @@ JOB = list(zip(range(3, 12), V1))  # (ảnh trong sách, từ)
 S.append(f'''<section class="slide dark"><div class="cover"><img class="lg" src="{LOGO}"><div class="kk">LỚP CƠ BẢN · BUỔI 6 · いろどり 初級1 · 第1課</div>
 <h1>レストランで<br><span>働いています</span></h1><p>Tôi đang làm việc ở nhà hàng · Chủ đề: 今の私</p></div>{CR}</section>''')
 plan = [(5, 'Khởi động', 'Bắt đầu 初級1 · nhìn tranh đoán nghề'), (12, 'Từ vựng', 'Công việc · cảm nghĩ · か月/年'), (13, 'Chữ Hán', '10 từ chữ Hán, nét viết'),
-        (30, 'Ngữ pháp', '丁寧体/普通体 · になります · に来ました · テ形 · ています'), (15, 'Nghe hiểu', 'Đủ 3 phần nghe trong sách'), (10, 'Đề JFT', '10 câu trong đề dùng đúng bài này'), (5, 'Luyện nói', 'Chào hỏi · kể mình ở Nhật bao lâu · làm gì')]
-sl('Nội dung buổi 6 <small>90 phút · buổi đầu tiên của いろどり 初級1</small>', '<div class="plan" style="grid-template-columns:repeat(4,1fr)">' + ''.join(f'<div><b>{m}′</b><h3>{h}</h3><p>{p}</p></div>' for m, h, p in plan) + '</div>')
+        (30, 'Ngữ pháp', '丁寧体/普通体 · になります · に来ました · テ形 · ています'), (15, 'Nghe hiểu', 'Đủ 3 phần nghe trong sách'), (15, 'Đề JFT', '10 câu trong đề dùng đúng bài này')]
+sl('Nội dung buổi 6 <small>90 phút · buổi đầu tiên của いろどり 初級1</small>', '<div class="plan" style="grid-template-columns:repeat(3,1fr)">' + ''.join(f'<div><b>{m}′</b><h3>{h}</h3><p>{p}</p></div>' for m, h, p in plan) + '</div>')
 sl('Khởi động <small>Can-do: nói đơn giản về việc mình đang làm ở Nhật</small>',
    f'<div class="exl" style="margin:0 0 18px">{J("日本に行ったら、したい仕事がありますか？")}<small class="st">Khi sang Nhật, bạn muốn làm công việc gì?</small></div>'
    + '<div class="g5">' + ''.join(f'<figure class="pic"><img src="{L(i)}" style="max-height:170px"></figure>' for i in range(3, 12) if i != 11) + f'<figure class="pic"><img src="{L(11)}" style="max-height:170px"></figure></div>')
@@ -319,7 +319,7 @@ def exq_t(eid, qi, lab, src):
     ob = ''.join(f'<button class="o" data-k="{ks[i]}"><b>{ks[i]}</b><span class="jp ot">{o["t"]}</span><i></i><em></em></button>' for i, o in enumerate(q['o']))
     S.append(f'<section class="slide qz ls"><div class="kk2">{lab} <span class="src">{src} · {html.escape(e["title"])} câu {qi + 1} trong app</span></div><h2 class="jp q{" qlong" if len(re.sub("<[^>]+>", "", q["t"])) > 60 else ""}">{q["t"]}</h2>'
              f'<div class="opts list" data-a="{ks[a]}">{ob}</div><div class="ex lex">{q.get("ex", "")}</div><button class="lsb" onclick="this.previousElementSibling.classList.toggle(&quot;open&quot;)">📄 Dịch · giải thích</button>{CR}</section>')
-sec('05', 'Kết nối đề JFT', 'しけんにでる', 'Những gì vừa học xuất hiện trong đề thế nào', 10)
+sec('05', 'Kết nối đề JFT', 'しけんにでる', 'Những gì vừa học xuất hiện trong đề thế nào', 15)
 sl('Bài 1 có trong đề JFT <small>tự soạn</small>', '<div class="kgr g2"><div class="kcd kb"><h3>文字と語彙 · 会話と表現</h3><ul class="ck"><li>Đọc chữ Hán: <span class="jp">仕事・慣れる</span></li><li>Đáp lại: <span class="jp">お久しぶりです · おかげさまで</span></li><li><span class="jp">どのぐらいになりますか → 1年になります</span></li><li><span class="jp">大変です。でも、勉強になります</span></li></ul></div>'
    '<div class="kcd kp"><h3>聴解 · 読解</h3><ul class="ck"><li>Nghe: <b>sang Nhật bao lâu</b>, <b>quen chưa</b></li><li>Đọc: bài tự giới thiệu, <b>làm nghề gì</b>, giỏi gì</li><li>Đọc câu hỏi trước, tìm <span class="jp">〜ています</span></li></ul></div></div>')
 JFT1 = [('jft-y2', 6, '文字と語彙'), ('jft-f6', 6, '文字と語彙'), ('jft-y1', 12, '会話と表現'), ('jft-y3', 12, '会話と表現'), ('jft-y2', 12, '会話と表現'), ('jft-g15', 18, '会話と表現'),
@@ -327,23 +327,14 @@ JFT1 = [('jft-y2', 6, '文字と語彙'), ('jft-f6', 6, '文字と語彙'), ('jf
 for i, (eid, qi, part) in enumerate(JFT1):
     exq_t(eid, qi, f'Đề JFT {i + 1}', part)
 
-# ===== 6. Luyện nói + kết
-sec('06', 'Luyện nói', 'はなす', 'Thay từ, nói về bản thân', 5)
-sl('Luyện nói <small>Chào hỏi + kể mình ở Nhật bao lâu · thay phần màu hồng</small>', '<div style="display:flex;flex-wrap:wrap">' + AUD('01-04', 'lịch sự') + AUD('01-05', 'thân mật') + AUD('01-14') + AUD('01-15') + '</div>'
-   '<div class="dlg" style="font-size:29px;line-height:1.6;padding:12px 26px">' + f'<b>A</b>{J("お久しぶりです。お元気ですか？")}<br><b>B</b>{J("はい。おかげさまで。")}<small>Bạn thân: 久しぶり。元気？ ── うん。元気。</small>'
-   f'<b>A</b>{J("日本に来て、どのぐらいになりますか？")}<br><b>B</b><span class="sw">{J("1年")}</span>{J("になります。")}<small>半年です ／ 9月に来ました</small>'
-   f'<b>A</b>{J("そうですか。日本に、もう慣れましたか？")}<br><b>B</b><span class="sw">{J("はい、おかげさまで")}</span>{J("。")}<small>はい、なんとか ／ まだ、ちょっと……</small></div>')
-sl('Luyện nói <small>Thay phần màu hồng bằng thông tin của mình</small>', '<div style="display:flex;flex-wrap:wrap">' + AUD('01-25') + AUD('01-26') + AUD('01-27') + '</div>'
-   '<div class="dlg" style="font-size:29px;line-height:1.6;padding:12px 26px">' + f'<b>A</b>{J("日本では、何をしていますか？")}<br><b>B</b><span class="sw">{J("工場で働いています")}</span>{J("。")}<small>介護の仕事をしています ／ 野菜を作っています ／ 専門学校に通っています</small>'
-   f'<b>A</b>{J("仕事はどうですか？")}<br><b>B</b><span class="sw">{J("とても楽しいです")}</span>{J("。")}<small>大変です ／ 勉強になります ／ 疲れます</small>'
-   f'<b>A</b>{J("日本に来て、どのぐらいになりますか？")}<br><b>B</b><span class="sw">{J("1年")}</span>{J("になります。")}<small>半年です ／ 去年の9月に来ました</small></div>')
+# ===== 6. Kết
 sl('Tự đánh giá <small>Can-doチェック · いろどり 初級1 第1課</small>', '<div class="gp" style="min-height:0">' + ''.join(
     f'<div class="exl" style="font-size:30px;padding:12px 24px;margin-top:14px"><b style="color:#c42f66">{n}</b>　{J(a)}<small>{b}</small><div style="font-size:34px;color:#f2a93b">☆ ☆ ☆</div></div>' for n, a, b in [
         ('01', '久しぶりに会った人とあいさつをすることができる。', 'Chào hỏi người lâu ngày gặp lại.'),
         ('02', '身近な人に聞かれたとき、自分の近況を簡単に話すことができる。', 'Kể đơn giản mình sang Nhật bao lâu, đã quen chưa.'),
         ('03', '日本でしている仕事について、簡単に話すことができる。', 'Nói đơn giản về công việc mình đang làm ở Nhật.')]) + '</div>')
 sl('Tổng kết buổi 6', '<div class="kgr g2"><div class="kcd kb"><h3>Đã học</h3><ul class="ck"><li>丁寧体 ↔ 普通体</li><li>【期間】になります</li><li>【時点】（に）来ました</li><li>Thể テ · V-ています</li><li>10 từ chữ Hán + từ chỉ công việc</li><li>10 câu đề JFT dùng đúng bài này</li></ul></div>'
-   '<div class="kcd kp"><h3>Bài tập về nhà</h3><ul class="ck"><li>App → Tài liệu → Ngữ pháp 初級1 Bài 1: làm worksheet</li><li>Chia thể テ 15 động từ</li><li>Ghi âm giới thiệu công việc (3 câu)</li></ul></div></div>')
+   '<div class="kcd kp"><h3>Bài tập về nhà</h3><ul class="ck"><li>App → Tài liệu → Ngữ pháp 初級1 Bài 1: làm worksheet</li><li>Chia thể テ 15 động từ</li><li>Làm lại 10 câu đề JFT trong app</li></ul></div></div>')
 S.append(f'''<section class="slide dark"><div class="cover"><img class="lg" src="{LOGO}"><div class="kk">おつかれさまでした！</div><h1>Hết buổi 6<br><span>Buổi sau: 初級1 第2課</span></h1><p>ゲームをするのが好きです</p></div>{CR}</section>''')
 
 used = set(''.join(KW))
