@@ -104,7 +104,15 @@ sl('Khởi động <small>Can-do: nói đơn giản về việc mình đang làm
 # ===== 1. Từ vựng
 sec('01', 'Từ vựng', 'ことば', 'Nhìn tranh → đọc tiếng Nhật → nghĩa', 12)
 cards = ''.join(f'<div class="kc kv"><img src="{L(i)}" style="height:120px;object-fit:cover;border-radius:12px"><div class="st g1"><div class="w{" sm" if len(w["r"]) > 9 else ""}" style="white-space:normal;font-size:24px;line-height:1.4">{w["wr"]}</div></div><div class="st g2"><div class="m">{html.escape(w["vi"])}</div></div></div>' for i, w in JOB)
-sl('Từ vựng <small>【仕事】Công việc</small>', AUD('01-16', 'nghe và nói theo') + f'<div class="vg">{cards}</div>')
+DICSS = ('<style>.dic{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 18px}.dic>div{background:#fff;border-radius:18px;padding:10px 12px 12px;box-shadow:0 6px 18px #0d2b4012;position:relative}'
+         '.dic img{width:100%;height:112px;object-fit:cover;border-radius:12px;display:block}.dic .dl{position:absolute;left:4px;top:4px;width:38px;height:38px;border-radius:50%;background:#c42f66;color:#fff;font:800 22px Quicksand,sans-serif;display:flex;align-items:center;justify-content:center}'
+         '.dic .dp{position:absolute;right:8px;top:80px;width:42px;height:42px;border-radius:50%;border:0;background:#0d5a8c;color:#fff;font-size:18px;cursor:pointer;box-shadow:0 3px 8px #0003}'
+         '.dic .wl{min-height:86px;border-bottom:3px dashed #c3d3e0;margin-top:6px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end}'
+         '.dic .wl .w{font-family:"Klee One",serif;font-weight:600;font-size:23px;line-height:1.45;color:#0d2b40}.dic .wl .w rt{font-size:.5em}.dic .wl .m{font-size:17px;font-weight:700;color:#c42f66;line-height:1.3;margin-bottom:4px}</style>')
+au16 = lambda k: 'data:audio/mpeg;base64,' + base64.b64encode(open(A + f'v16_{k}.mp3', 'rb').read()).decode()
+dcards = ''.join(f'<div><img src="{L(i)}"><span class="dl">{k}</span><button class="dp" onclick="event.stopPropagation();const a=this.nextElementSibling;a.currentTime=0;a.play()">▶</button><audio preload="none" src="{au16(k)}"></audio>'
+                 f'<div class="wl"><div class="st"><div class="w">{w["wr"]}</div><div class="m">{html.escape(w["vi"])}</div></div></div></div>' for k, (i, w) in zip('abcdefghi', JOB))
+sl('Nghe và chép <small>【仕事】Công việc · nghe từng từ, viết ra giấy · bấm → để hiện đáp án từng từ</small>', DICSS + AUD('01-16', 'cả bài') + f'<div class="dic">{dcards}</div>')
 FEEL = [('忙しい', 'bận'), ('大変', 'vất vả'), ('疲れる', 'mệt'), ('まあまあ', 'tàm tạm'), ('楽しい', 'vui'), ('おもしろい', 'thú vị'), ('みんな親切', 'mọi người tốt bụng'), ('勉強になる', 'học hỏi được nhiều'), ('生活', 'cuộc sống'), ('慣れる', 'quen')]
 sl('Từ vựng <small>Nói cảm nghĩ về công việc, cuộc sống</small>', '<div class="vg">' + ''.join(f'<div class="kc kv noimg"><div class="nw"><div class="w">{J(w)}</div></div><div class="st g2"><div class="m">{v}</div></div></div>' for w, v in FEEL) + '</div>')
 KG = [('1か月', 'いっかげつ', 1), ('2か月', 'にかげつ', 0), ('3か月', 'さんかげつ', 0), ('4か月', 'よんかげつ', 0), ('5か月', 'ごかげつ', 0), ('6か月', 'ろっかげつ', 1), ('7か月', 'ななかげつ', 0), ('8か月', 'はちかげつ', 0), ('9か月', 'きゅうかげつ', 0), ('10か月', 'じゅっかげつ', 1)]
