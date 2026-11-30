@@ -146,17 +146,19 @@ sec('02', 'Chữ Hán', 'かんじ', 'Nét viết · Hán Việt · On/Kun · v�
 K1['仕事'] = {'w': '仕事', 'r': 'しごと', 'vi': 'Công việc', 'hv': 'SĨ SỰ', 'chars': [{'k': '仕', 'hv': 'SĨ', 'on': 'シ', 'kun': 'つか.える', 'vi': 'phục vụ, làm'}, {'k': '事', 'hv': 'SỰ', 'on': 'ジ', 'kun': 'こと', 'vi': 'việc'}],
               'tip': '仕 (SĨ: phục vụ, có bộ nhân 亻) + 事 (SỰ: việc) = việc mình làm. 事 đọc ごと (biến âm) trong 仕事.', 'ex': {'jp': J('仕事はどうですか？'), 'vi': 'Công việc thế nào? (hội thoại 01-18)'}}
 KW = ['学生', '仕事', '学校', '元気', '生活', '忙しい', '去年', '働く', '先週', '作る']
-for ii, w in enumerate(KW):
-    k = K1[w]; kj = ''.join(c for c in w if c in KVG)
-    rows = ''.join(f'<tr><td class="kk">{html.escape(c["k"])}</td><td class="hh">{html.escape(c["hv"])}</td><td>{html.escape(c.get("on") or "–")}</td><td>{html.escape(c.get("kun") or "–")}</td><td class="mm">{html.escape(c.get("vi") or "")}</td></tr>' for c in k['chars'])
-    tip = re.sub(r'^\s*(Mẹo nhớ|Mẹo|Ghi nhớ)\s*:\s*', '', k.get('tip') or ''); ex = k.get('ex') or {}
-    sl(f'Chữ Hán <small>漢字のことば · {ii + 1}/{len(KW)}</small>',
-       f'<div class="kd"><div class="kdl"><div class="kvi" data-w="{kj}"></div><button class="kvr" onclick="kvPlay(this.previousElementSibling,1)">▶ Viết lại</button><button class="kvr" onclick="kvPlay(this.parentNode.querySelector(&quot;.kvi&quot;),.45)">Chậm</button>{rel(w)}</div>'
-       f'<div class="kdr"><div class="kdh"><span class="kdw">{html.escape(w)}</span><span class="kdv">{html.escape(k["hv"])}</span></div>'
-       f'<div class="st kdm"><span class="jp">{html.escape(k["r"])}</span> · {html.escape(k["vi"])}</div>'
-       f'<table class="kdt st"><tr><th>Chữ</th><th>Hán Việt</th><th>Âm On</th><th>Âm Kun</th><th>Nghĩa</th></tr>{rows}</table>'
-       + (f'<div class="kdn st"><b>Cách nhớ</b> {html.escape(tip)}</div>' if tip else '')
-       + (f'<div class="kde st"><div class="jp">{ex["jp"]}</div><small>{html.escape(ex.get("vi", ""))}</small></div>' if ex.get('jp') else '') + '</div></div>')
+# mỗi chữ Hán 1 slide (chữ lớn, nét viết, Hán Việt, On/Kun, nghĩa, từ có chữ đó)
+CH = [(w, c, ci) for w in KW for ci, c in enumerate(K1[w]['chars']) if c.get('k')]
+for ii, (w, c, ci) in enumerate(CH):
+    k = K1[w]; ch = c['k']; kj = ch if ch in KVG else ''
+    ex = k.get('ex') or {}
+    sl(f'Chữ Hán <small>漢字のことば · {ii + 1}/{len(CH)}</small>',
+       f'<div class="kd"><div class="kdl"><div class="kvi" data-w="{kj}"></div><button class="kvr" onclick="kvPlay(this.parentNode.querySelector(&quot;.kvi&quot;),1)">▶ Viết lại</button><button class="kvr" onclick="kvPlay(this.parentNode.querySelector(&quot;.kvi&quot;),.45)">Chậm</button></div>'
+       f'<div class="kdr"><div class="kdh"><span class="kdw">{html.escape(ch)}</span><span class="kdv">{html.escape(c.get("hv") or "")}</span></div>'
+       f'<div class="st kdm"><span class="jp">On: {html.escape(c.get("on") or "–")}　Kun: {html.escape(c.get("kun") or "–")}</span></div>'
+       f'<div class="st kdm">Nghĩa: {html.escape(c.get("vi") or "")}</div>'
+       f'<div class="st kdm">Từ: <span class="jp">{html.escape(w)}</span> ({html.escape(k["r"])}) – {html.escape(k["vi"])}</div>'
+       + (f'<div class="kde st"><div class="jp">{ex["jp"]}</div><small>{html.escape(ex.get("vi", ""))}</small></div>' if ex.get('jp') and ch in w else '')
+       + '</div></div>')
 RS = [('お元気ですか？', 'Bạn có khoẻ không?'), ('去年、日本に来ました。', 'Năm ngoái tôi đã sang Nhật.'), ('日本の生活に、もう慣れましたか？', 'Bạn đã quen với cuộc sống ở Nhật chưa?'),
       ('いいえ、学生です。今は、日本語学校に通っています。', 'Không, tôi là học sinh. Bây giờ tôi đang học ở trường tiếng Nhật.'), ('介護の仕事をしています。', 'Tôi đang làm công việc chăm sóc người cao tuổi.'), ('先週は、とても忙しかったです。', 'Tuần trước tôi rất bận.')]
 for h in (RS[:3], RS[3:]):
