@@ -213,7 +213,7 @@ def g1slide(p, note=None):
     return (f'<div class="gx{" sm" if sm else ""}"><div class="gxl"><div class="gxp{" lo" if lo else ""}"><span class="no">{p["no"]}</span>{RB(p["pattern"])}</div><div class="gxm">{html.escape(p["meaning_vi"])}</div>'
             f'<div class="gxh">Cách dùng</div><ul class="gxx">{li}</ul>' + (f'<div class="gxn st">{note}</div>' if note else '') +
             f'</div><div class="gxr"><div class="gxh">Ví dụ</div>{eg}</div></div>')
-def build(no, bais, title, sub, kanji, gsel, tables, quizzes_g, plan, ends, fname, basic, listen, hooks=None, extra_js='', label=None, coverp=None, bare=False, gone=False):
+def build(no, bais, title, sub, kanji, gsel, tables, quizzes_g, plan, ends, fname, basic, listen, hooks=None, extra_js='', label=None, coverp=None, bare=False, gone=False, per_char=False):
     hooks = hooks or {}; label = label or f'Buổi {no}'
     S = []
     CR = f'<div class="cr">Tổng ôn いろどり 入門 · {label} · Anh Trọng Dạy JFT · 出典：いろどり 生活の日本語 入門 (Quỹ Giao lưu Quốc tế Nhật Bản), 文法ノート いろどり · nét viết: KanjiVG (CC BY-SA 3.0) · bảng tổng hợp và lưu ý là tự soạn</div>'
@@ -276,6 +276,25 @@ def build(no, bais, title, sub, kanji, gsel, tables, quizzes_g, plan, ends, fnam
             return f'<div class="kc" style="--ks:{ksz}px">{kb}<div class="k"{" style=white-space:nowrap" if L <= 5 else ""}>{html.escape(k["w"])}</div><div class="st"><div class="hv">{html.escape(k["hv"])}</div><div class="rd jp">{html.escape(k["r"])}</div><div class="mn">{html.escape(k["vi"])}</div>{f"<div class=cs>{cs}</div>" if cs else ""}{ex}</div></div>'
         if n == 7 or any('、' in k['w'] for k in ks):
             sl(f'Chữ Hán <small>{gt}</small>', f'<div class="kg c{min(n, 5) if n != 7 else 7}">' + ''.join(kcard(k) for k in ks) + '</div>')
+            continue
+        if per_char:
+            # mỗi chữ Hán 1 slide: chữ lớn + nét viết + Hán Việt + On/Kun + từ có chữ đó
+            items = [(k, c, ci) for k in ks for ci, c in enumerate(k['chars'])]
+            items = [x for x in items if x[1].get('k')]
+            tot = len(items)
+            for ii, (k, c, ci) in enumerate(items):
+                ch = c['k']
+                kj = ch if ch in KVG else ''
+                kb = f'<button class="kvr" onclick="kvPlay(this.parentNode.querySelector(&quot;.kvi&quot;),1)">▶ Viết lại</button><button class="kvr" onclick="kvPlay(this.parentNode.querySelector(&quot;.kvi&quot;),.45)">Chậm</button>'
+                ex = k.get('ex') or {}
+                body = (f'<div class="kd"><div class="kdl"><div class="kvi" data-w="{kj}"></div>{kb}</div>'
+                        f'<div class="kdr"><div class="kdh"><span class="kdw">{html.escape(ch)}</span><span class="kdv">{html.escape(c.get("hv") or "")}</span></div>'
+                        f'<div class="st kdm"><span class="jp">On: {html.escape(c.get("on") or "–")}　Kun: {html.escape(c.get("kun") or "–")}</span></div>'
+                        f'<div class="st kdm">Nghĩa: {html.escape(c.get("vi") or "")}</div>'
+                        f'<div class="st kdm">Từ: <span class="jp">{html.escape(k["w"])}</span> ({html.escape(k["r"])}) – {html.escape(k["vi"])}</div>'
+                        + (f'<div class="kde st"><div class="jp">{ex["jp"]}</div><small>{html.escape(ex.get("vi", ""))}</small></div>' if ex.get('jp') and k['w'] and ch in k['w'] else '')
+                        + '</div></div>')
+                sl(f'Chữ Hán <small>{gt} · {ii + 1}/{tot}</small>', body)
             continue
         for ii, k in enumerate(ks):
             kj = ''.join(c for c in k['w'] if c in KVG)
@@ -403,7 +422,7 @@ build(1, range(1, 10), 'Tổng ôn 入門', 'Bài 1 – 9', [
    (40, 'Ngữ pháp', 'Câu danh từ, động từ ます, tính từ, あります・います'), (15, 'Nghe hiểu', '3 câu ngắn: vị trí, giờ hẹn, sở thích')],
   '<div class="kgr g2"><div class="kcd kb"><h3>Đã ôn</h3><ul class="ck"><li>Câu danh từ: です / じゃないです</li><li>Động từ: ます / ません</li><li>Tính từ な・い</li><li>あります・います, vị trí</li><li>Giờ: に・ごろ・から〜まで</li></ul></div>'
   '<div class="kcd kp"><h3>Bài tập về nhà</h3><ul class="ck"><li>App → Tài liệu → Từ vựng 入門 Bài 4–9</li><li>Chữ Hán: luyện cách đọc</li><li>Ngữ pháp: làm worksheet Bài 3–9</li></ul></div></div>',
-  'Buoi01_TongOn_NhapMon_1.html', True, [('jft-f10', 31), ('jft-y1', 27), ('jft-ln1', 7)])
+  'Buoi01_TongOn_NhapMon_1.html', True, [('jft-f10', 31), ('jft-y1', 27), ('jft-ln1', 7)], per_char=True)
 
 # ---------------- BUỔI 2 ----------------
 tab2 = {
