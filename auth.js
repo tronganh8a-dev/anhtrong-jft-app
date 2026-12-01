@@ -277,7 +277,7 @@ export async function handle(req, env, next) {
     return new Response(null, { status: 303, headers: h });
   }
 
-  if ((url.pathname.startsWith('/app/media/cover/') || url.pathname.startsWith('/app/media/brand/') || url.pathname === '/favicon.ico') && req.method === 'GET') return next();
+  if ((url.pathname.startsWith('/app/media/cover/') || url.pathname.startsWith('/app/media/brand/') || url.pathname.startsWith('/links/') || url.pathname === '/favicon.ico') && req.method === 'GET') return next();
   if (url.pathname === '/login' && req.method === 'GET') {
     let msg = '';
     if (url.searchParams.get('kick')) {   // bị đẩy ra: nếu tài khoản đang bị khoá tạm thì báo số phút còn lại

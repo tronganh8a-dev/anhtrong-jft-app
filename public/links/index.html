@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Anh Trọng Dạy JFT</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap">
+<style>
+/* Bố cục theo trang /me của app Gino: nền xanh nhạt, các thẻ trắng viền xanh bo tròn, nhấn hồng. */
+:root {
+  --bg: #e8f1f9; --card: #ffffff; --ink: #0d2b40; --blue: #0d5a8c; --pink: #c42f66;
+  --muted: #5d7385; --line: #d3e4f2;
+  color-scheme: light;
+}
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Quicksand", "M PLUS Rounded 1c", system-ui, sans-serif; }
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 16px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* đầu trang */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.top img { height: 44px; width: auto; display: block; }
+.soc { display: flex; gap: 10px; }
+.soc a { width: 52px; height: 52px; border-radius: 50%; background: var(--card); border: 2px solid var(--line); display: grid; place-items: center; color: var(--ink); text-decoration: none; }
+.soc a:hover, .soc a:focus-visible { border-color: var(--blue); outline: none; }
+.soc svg { width: 22px; height: 22px; fill: currentColor; }
+
+/* thẻ giới thiệu */
+.hero { background: var(--card); border: 2px solid var(--line); border-radius: 28px; padding: 24px; }
+.hero img { width: 100%; border-radius: 20px; display: block; aspect-ratio: 4 / 5; object-fit: cover; }
+.hero h1 { margin: 0; font-size: 30px; line-height: 1.15; color: var(--ink); font-weight: 700; text-wrap: balance; }
+.hero .role { margin: 6px 0 12px; color: var(--pink); font-weight: 700; font-size: 16px; }
+.hero ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.hero li { position: relative; padding-left: 18px; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 15px; line-height: 1.45; }
+.hero li::before { content: ""; position: absolute; left: 0; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
+
+/* tiêu đề mục */
+.sec { display: flex; align-items: baseline; gap: 10px; margin: 30px 2px 14px; flex-wrap: wrap; }
+.sec h2 { margin: 0; font-size: 25px; font-weight: 700; color: var(--ink); }
+.sec small { color: var(--muted); font-family: "M PLUS Rounded 1c", sans-serif; font-size: 14px; }
+
+/* thẻ khoá / thẻ liên kết */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 16px; display: flex; gap: 14px; align-items: flex-start; color: var(--ink); text-decoration: none; min-width: 0; }
+.card:hover, .card:focus-visible { border-color: var(--blue); outline: none; }
+.thumb { flex: 0 0 74px; height: 102px; border-radius: 12px; overflow: hidden; background: var(--blue); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 26px; text-align: center; line-height: 1.1; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb.pink { background: var(--pink); }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tag { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.card h3 { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
+.card .jp { color: var(--muted); font-family: "M PLUS Rounded 1c", sans-serif; font-size: 13px; }
+.more { color: var(--pink); font-weight: 700; margin-top: 6px; }
+.wide { grid-column: 1 / -1; flex-direction: row; }
+
+/* nút đăng ký */
+.cta { margin-top: 26px; background: var(--pink); color: #fff; border-radius: 28px; padding: 22px; text-align: center; }
+.cta h2 { margin: 0 0 6px; font-size: 22px; font-weight: 700; }
+.cta p { margin: 0 0 14px; opacity: .92; font-size: 15px; }
+.cta a { display: inline-block; background: #fff; color: var(--pink); font-weight: 700; padding: 12px 22px; border-radius: 999px; text-decoration: none; }
+.cta a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.gv { margin-top: 26px; display: flex; justify-content: center; }
+.gv img { width: 100%; max-width: 300px; border-radius: 24px; border: 2px solid var(--line); display: block; aspect-ratio: 4 / 5; object-fit: cover; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 26px; }
+
+@media (max-width: 560px) {
+  .hero h1 { text-align: center; }
+  .hero .role { text-align: center; }
+  .hero ul { max-width: 420px; margin: 0 auto; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="top">
+    <img src="logo.svg" alt="Anh Trọng Dạy JFT">
+    <nav class="soc" aria-label="Mạng xã hội">
+      <a href="https://www.tiktok.com/@anhtrong.daygino" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-1.8-2.5V9.6a5.9 5.9 0 1 0 5 5.8V9.1a7.3 7.3 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/anh.trongg.2024/" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22z"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="ten">
+    <div>
+      <h1 id="ten">Vương Trọng Anh</h1>
+      <p class="role">Anh Trọng sensei · Luyện thi JFT &amp; Gino</p>
+      <ul>
+        <li>Học bổng Chính phủ Nhật (MEXT) · ĐH Giáo dục Osaka</li>
+        <li>Tốt nghiệp xuất sắc khoa tiếng Nhật, ĐH Hà Nội</li>
+        <li>JLPT N1 · Boki 3 · IT Passport</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="sec"><h2>Học thử miễn phí</h2><small>無料体験</small></div>
+  <div class="grid">
+    <a class="card" href="https://jft-dungthu.tronganh8a.workers.dev" target="_blank" rel="noopener">
+      <div class="thumb"><img src="cover1.jpg" alt="Sách いろどり 初級1"></div>
+      <div class="body"><span class="tag">Tiếng Nhật</span><h3>Web luyện đề JFT</h3><span class="jp">JFT-Basic · いろどり</span><span class="more">Học thử →</span></div>
+    </a>
+    <a class="card" href="https://jft-dungthu.tronganh8a.workers.dev/app/media/sach/Mau_ChuHan_6trang.pdf" target="_blank" rel="noopener">
+      <div class="thumb"><img src="kanji.jpg" alt="Sách chữ Hán"></div>
+      <div class="body"><span class="tag">Tài liệu mẫu</span><h3>Kanji · 6 trang</h3><span class="jp">Cách đọc và ví dụ</span><span class="more">Xem PDF →</span></div>
+    </a>
+    <a class="card" href="https://jft-dungthu.tronganh8a.workers.dev/app/media/sach/Mau_TuVung_6trang.pdf" target="_blank" rel="noopener">
+      <div class="thumb"><img src="tuvung.jpg" alt="Sách từ vựng"></div>
+      <div class="body"><span class="tag">Tài liệu mẫu</span><h3>Từ vựng · 6 trang</h3><span class="jp">Có tranh minh hoạ</span><span class="more">Xem PDF →</span></div>
+    </a>
+    <a class="card" href="https://jft-dungthu.tronganh8a.workers.dev/app/media/sach/Mau_NguPhap_6trang.pdf" target="_blank" rel="noopener">
+      <div class="thumb"><img src="nguphap.jpg" alt="Sách ngữ pháp"></div>
+      <div class="body"><span class="tag">Tài liệu mẫu</span><h3>Ngữ pháp · 6 trang</h3><span class="jp">Ví dụ và bài tập</span><span class="more">Xem PDF →</span></div>
+    </a>
+    <a class="card" href="https://jft-dungthu.tronganh8a.workers.dev/app/media/sach/LichTrinhHoc_JFT_29-11_31-12.pdf" target="_blank" rel="noopener">
+      <div class="thumb"><img src="lotrinh.jpg" alt="Sách lộ trình"></div>
+      <div class="body"><span class="tag">Lộ trình</span><h3>Học 29/11 – 31/12</h3><span class="jp">Lịch từng buổi</span><span class="more">Xem PDF →</span></div>
+    </a>
+    <a class="card wide" href="https://www.prometric-jp.com/en/ssw_schedule/jft_basic_domestic.html" target="_blank" rel="noopener">
+      <div class="thumb">試験</div>
+      <div class="body"><span class="tag">Lịch thi</span><h3>Lịch thi JFT-Basic tại Nhật</h3><span class="jp">Prometric · kiểm tra lại trước khi đăng ký</span><span class="more">Xem lịch →</span></div>
+    </a>
+  </div>
+
+  <section class="cta" aria-labelledby="dk">
+    <h2 id="dk">Đăng ký khoá học đầy đủ</h2>
+    <p>Nhắn anh Trọng qua Facebook để nhận lịch học và học phí.</p>
+    <a href="https://www.facebook.com/anh.trongg.2024/" target="_blank" rel="noopener">Nhắn anh Trọng qua Facebook</a>
+  </section>
+
+  <section class="gv" aria-label="Giảng viên">
+    <img src="anh.jpg" alt="Anh Trọng">
+  </section>
+
+  <p class="foot">© Anh Trọng Dạy JFT</p>
+</main>
+</body>
+</html>
