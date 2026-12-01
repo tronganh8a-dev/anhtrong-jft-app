@@ -39,6 +39,30 @@ FEEL = {
  '勉強になる': ('べんきょうになる', 'học hỏi được nhiều', 'Không có nghĩa là “đi học”. Dùng khi công việc vất vả nhưng mình học được nhiều điều: 大変です。でも、勉強になります。 — câu này có trong đề JFT.'),
  '生活': ('せいかつ', 'cuộc sống', 'Từ Hán Việt “sinh hoạt” nhưng nghĩa là cuộc sống: 日本の生活はどうですか？'),
  '慣れる': ('なれる', 'quen', 'Đi với trợ từ <b>に</b>: 日本の生活に慣れました. Câu hỏi 日本に慣れましたか？ rất hay gặp trong phần nghe.')}
+
+# ---------- 17 slide chữ Hán (mỗi chữ 1 slide, theo thứ tự slide 19–35) ----------
+KSEQ = [('学生','学'),('学生','生'),('仕事','仕'),('仕事','事'),('学校','学'),('学校','校'),('元気','元'),('元気','気'),
+        ('生活','生'),('生活','活'),('忙しい','忙'),('去年','去'),('去年','年'),('働く','働'),('先週','先'),('先週','週'),('作る','作')]
+KC = {
+ 19: 'Bộ 冖 (mái nhà) ở trên, 子 (con trẻ) ở dưới: con trẻ học dưới mái nhà. Âm On ガク, Kun まな.ぶ (học). Trong 学生 đọc がく.',
+ 20: 'Chữ dưới mái nhà là 生 (SINH): cây non vừa mọc khỏi mặt đất. Trong 学生 đọc せい. Đừng đọc nhầm しょう (đọc khác trong 一年生).',
+ 21: 'Bộ nhân 亻 (người) bên trái + 士 bên phải: người phục vụ việc. Âm On シ・ジ, Kun つか.える (phục vụ). Nhớ bộ 亻 là chữ này liên quan đến người làm việc.',
+ 22: 'Lưu ý quan trọng: 仕事 đọc しごと, 事 đọc ごと (cách đọc Kun), không đọc じ. Học viên hay đọc thành しじ, phải sửa ngay. Âm On ジ・ズ, Kun こと.',
+ 23: 'Trong 学校 chữ 学 đọc がっ (có っ) vì đứng trước こう. Đặt cạnh 学生 để so: cùng một chữ nhưng cách đọc đổi theo từ ghép.',
+ 24: 'Bộ 木 (mộc) bên trái: trường học xưa làm bằng gỗ. Âm On コウ. Ghép với がっ thành がっこう. Học viên hay đọc thành こう một mình, phải nhớ là đi với 学.',
+ 25: 'Chữ 元 (NGUYÊN) nghĩa là gốc, nguồn. Âm On ゲン・ガン, Kun もと (gốc, trước). Trong 元気 đọc げん.',
+ 26: 'Khí lực (気) là gốc của sức khoẻ, nên 元気 = khoẻ mạnh. Âm On キ・ケ. Trong 元気 đọc き (thành げんき). Nhắc lại TIPS: お元気ですか chỉ hỏi khi lâu ngày mới gặp.',
+ 27: 'Lại gặp 生 nhưng ở 生活 vẫn đọc せい như trong 学生. Nghĩa: sống (生) + hoạt động (活) = cuộc sống hằng ngày.',
+ 28: 'Bộ 氵 (nước) bên trái: nước chảy là sống động → hoạt động, sinh hoạt. Âm On カツ. Trong 生活 đọc かつ (thành せいかつ).',
+ 29: 'Bộ tâm 忄 (lòng) + 亡 (mất): bận đến mất cả tâm trí. Âm On ボウ, Kun いそが.しい. Chữ 忙 đi với phần kana しい viết sau: 忙しい.',
+ 30: 'Đi qua, đã qua (khứ). Âm On キョ・コ, Kun さ.る (rời đi). Trong 去年 đọc きょ. Đừng nhầm với きょう (hôm nay).',
+ 31: 'Năm (NIÊN). Âm On ネン, Kun とし. Trong 去年 đọc ねん. Lưu ý: 4年 đọc よねん, không đọc よんねん (xem slide Cách đọc か月・年).',
+ 32: 'Bộ 亻 (người) + 動 (ĐỘNG, chuyển động): người chuyển động = làm việc. Âm On ドウ, Kun はたら.く. Chỉ viết thêm く sau chữ Hán: 働く, không viết 働らく.',
+ 33: 'Trước, đi trước (TIÊN). Âm On セン, Kun さき. Nhớ bộ ba: 先週・今週・来週 (tuần trước, tuần này, tuần sau) cùng chữ 週.',
+ 34: 'Tuần (CHU). Âm On シュウ. Bộ 辶 (đi) + 周 (vòng quanh): đi một vòng là một tuần. Trong 先週 đọc しゅう (thành せんしゅう).',
+ 35: 'Bộ 亻 (người) + 乍: người làm ra đồ vật. Âm On サク・サ, Kun つく.る. 作る = làm ra, nấu (料理を作る), trồng (野菜を作る).',
+}
+
 KX = {
  '学生': '学 (HỌC) có mái nhà và chữ 子 (con) bên dưới — trẻ con học dưới mái nhà. 生 (SINH) là cây mọc lên từ đất. Đọc がくせい, dùng cho cả sinh viên đại học.',
  '仕事': '仕 (SĨ) có bộ nhân 亻: người phục vụ. 事 (SỰ) là việc. 仕事 = công việc. Câu hay gặp nhất của bài: 仕事はどうですか？',
@@ -105,15 +129,15 @@ def build():
             items = ''.join(f'<div class="wi"><div class="wh"><span class="jw">{E(w)}</span> <span class="rd">{E(FEEL[w][0])}</span> — <b>{E(FEEL[w][1])}</b></div><div class="we">{FEEL[w][2]}</div></div>' for w in s['w'] if w in FEEL)
             blk(n, 'Từ vựng · nói cảm nghĩ về công việc, cuộc sống', '<div class="sc"><b>Cách dạy:</b> mở slide chỉ thấy tranh → học viên đoán → bấm lần 1 hiện tiếng Nhật (cả lớp đọc to 2 lần) → bấm lần 2 hiện nghĩa. Cuối slide hỏi từng bạn: 仕事はどうですか？ — trả lời bằng 1 từ trong slide.</div>' + items)
         elif t == 'kanji':
-            k = K1.get(s['w'])
-            if not k: continue
-            chars = ''.join(f'<li><b class="kc">{E(c["k"])}</b> <span class="hv">{E(c["hv"])}</span> · On: {E(c.get("on") or "–")} · Kun: {E(c.get("kun") or "–")} · nghĩa: {E(c.get("vi") or "")}</li>' for c in k['chars'])
-            ex = k.get('ex') or {}
-            blk(n, f'Chữ Hán · <span class="jbig">{E(k["w"])}</span> <span class="hv">{E(k["hv"])}</span> <small>{E(k["r"])} · {E(k["vi"])}</small>',
-                '<p class="op">Thao tác: nét viết tự chạy khi mở slide — học viên viết theo ra giấy (bấm “Chậm” nếu chữ nhiều nét). Sau đó bấm lần lượt: cách đọc → bảng từng chữ → cách nhớ → ví dụ.</p>'
-                f'<div class="sc"><b>Lời giảng:</b> {KX.get(k["w"], E(k.get("tip", "")))}</div>'
-                f'<div class="lg"><p><b>Bảng từng chữ (trên slide):</b></p><ul>{chars}</ul>'
-                + (f'<p><b>Ví dụ trên slide:</b> <span class="jp">{ex["jp"]}</span> — {E(ex.get("vi", ""))}</p>' if ex.get('jp') else '') + '</div>')
+            wd, ch = KSEQ[i - 19]
+            k = K1.get(wd)
+            ce = next((c for c in k['chars'] if c['k'] == ch), None) if k else None
+            ex = (k or {}).get('ex') or {}
+            info = (f' <span class="hv">{E(ce["hv"])}</span> · On: {E(ce.get("on") or "–")} · Kun: {E(ce.get("kun") or "–")} · nghĩa: {E(ce.get("vi") or "")}' if ce else '')
+            blk(n, f'Chữ Hán · <span class="jbig">{E(ch)}</span> <small>trong <span class="jp">{RB(wd)}</span></small>{info}',
+                '<p class="op">Thao tác: nét viết tự chạy khi mở slide — học viên viết theo ra giấy (bấm “Chậm” nếu chữ nhiều nét). Sau đó bấm: cách đọc → Hán Việt, On/Kun → cách nhớ → ví dụ.</p>'
+                f'<div class="sc"><b>Lời giảng:</b> {KC[i]}</div>'
+                + (f'<div class="lg"><p><b>Ví dụ của từ:</b> <span class="jp">{ex["jp"]}</span> — {E(ex.get("vi", ""))}</p></div>' if ce and ex.get('jp') else ''))
         elif t == 'gram' and 'Chữ Hán' in s['h2']:
             blk(n, 'Chữ Hán · đọc câu', '<p class="op">Học viên tự đọc từng câu trong 20 giây, gọi 1 bạn đọc to, rồi bấm để hiện cách đọc. Chữ nào đọc sai thì quay lại slide chữ đó.</p>')
         elif t == 'cloud':
@@ -150,6 +174,6 @@ def build():
              '<b>Nguồn:</b> từ vựng, chữ Hán, câu ví dụ, audio theo いろどり 初級1 và 文法ノート いろどり (Quỹ Giao lưu Quốc tế Nhật Bản); lời giảng, nhấn mạnh, cách dạy là tự soạn; câu đề JFT lấy từ bộ đề trong app.</div>')
     out = '/tmp/ga/GiaoAn_LopCoBan_Buoi06.html'
     open(out, 'w').write('<!doctype html><html><head><meta charset="utf-8">' + FONT + CSS + '</head><body>' + intro + ''.join(B) + '</body></html>')
-    print(out, len(B), 'khối', 'thiếu chữ Hán:', [s['w'] for s in SL if s['t'] == 'kanji' and s['w'] not in KX])
+    print(out, len(B), 'khối')
 
 build()
