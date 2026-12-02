@@ -485,5 +485,33 @@
    "nyumon"
   ],
   "desc": "いろどり 入門 Bài 12–13: từ vựng, chữ Hán, ngữ pháp, nghe hiểu, đọc thông báo · tờ rơi."
+ },
+ {
+  "id": "coban-06",
+  "series": "Khoá cơ bản",
+  "series_jp": "基礎コース",
+  "no": "Buổi 6",
+  "title": "Lớp cơ bản · いろどり 初級1 第1課",
+  "tags": [
+   "語彙",
+   "漢字",
+   "文法",
+   "聴解",
+   "読解"
+  ],
+  "yt": "uWXqmqyeyIY",
+  "date": "2026-12-02",
+  "buoi": 106,
+  "covers": [
+   "s1"
+  ],
+  "desc": "いろどり 初級1 第1課: từ vựng công việc, chữ Hán 10 từ, ngữ pháp テ形・ています, nghe hiểu, đề JFT.",
+  "slides": [
+   {
+    "t": "Slide buổi 6 · Bài 1 初級1",
+    "sub": "105 slide · từ vựng, chữ Hán, ngữ pháp, nghe, đề JFT",
+    "u": "tailieu/Buoi06_Shokyu1_Bai01.html"
+   }
+  ]
  }
 ]
