@@ -1,3 +1,4 @@
+import re
 R = '/home/claude/anhtrong-jft-app/'
 _src = open(R + 'src/tailieu_src/tongon_nhapmon_build.py').read()
 exec(_src[:_src.index('# ---------------- BUỔI 1')])
@@ -48,7 +49,7 @@ EXTRA = '''
 .cld i{position:absolute;left:-10px;top:-12px;width:46px;height:46px;border-radius:50%;background:#c42f66;color:#fff;font:800 24px Quicksand,sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px #c42f6655}
 .cld .cw{font-family:"Klee One",serif;font-weight:600;font-size:52px;line-height:1.1;color:#0d2b40}
 .cld .cr2{display:none;font:800 24px Quicksand,"Klee One",sans-serif;color:#0d5a8c;margin-top:4px}.cld .cr2 small{display:block;font-size:16px;color:#c42f66;letter-spacing:1px}
-.cld.on .cr2{display:block}.cld.on{background:#fff8e6}
+.cld.on .cr2{display:block}.cld.ck{visibility:hidden;opacity:0;transition:opacity .4s,transform .2s}.cld.ck.sh{visibility:visible;opacity:1}.cld.on{background:#fff8e6}
 .shf{margin-left:auto;border:0;border-radius:99px;background:#0d5a8c;color:#fff;font:700 22px Quicksand,sans-serif;padding:8px 22px;cursor:pointer}
 .ck{font-size:28px!important;line-height:1.6!important}.kdh{margin-top:-8px}
 .kdt{font-size:25px!important}.kdt td{padding:8px 12px!important}.kdt .kk{font-size:44px!important}.kdw{font-size:90px!important}.kdv{font-size:34px!important}.kdm{font-size:34px!important;margin:2px 0 12px!important}
@@ -105,6 +106,27 @@ NQ = [0]
 # ===== 0. Bìa + nội dung buổi
 S.append(f'''<section class="slide dark"><div class="cover"><img class="lg" src="{LOGO}"><div class="kk">LỚP CƠ BẢN · BUỔI 7 · いろどり 初級1 · 第2課</div>
 <h1>趣味は<br><span>料理をすることです</span></h1><p>Sở thích của tôi là nấu ăn · Chủ đề: 今の私（2）</p></div>{CR}</section>''')
+# ===== Ôn lại buổi trước (Buổi 6): bảng, hiện từng dòng
+V6 = [w for w in DOCS['vocab']['初級1'] if w['b'] == 1]
+KW6 = ['学生', '仕事', '学校', '元気', '生活', '忙しい', '去年', '働く', '先週', '作る']
+def _kr(w): return f'{html.escape(w)}<small>{html.escape(K1[w]["r"])} · {html.escape(K1[w]["hv"])}</small>' if w in K1 else html.escape(w)
+RECAP_ROWS = [
+ ('Từ vựng 【仕事】', '<div style="font-size:21px;line-height:1.7">' + ' · '.join(f'{w["wr"]} <small>{html.escape(w["vi"])}</small>' for w in V6) + '</div>'),
+ ('Từ vựng 【感想】', '忙しい bận · 大変 vất vả · 疲れる mệt · まあまあ tàm tạm · 楽しい vui · おもしろい thú vị · みんな親切 mọi người tốt bụng · 勉強になる học hỏi được nhiều · 生活 cuộc sống · 慣れる quen'),
+ ('Từ vựng 【期間】', '1か月 · 2か月 … 10か月 · 1年 · 4年（よねん） · 7年（ななねん／しちねん） · 9年（きゅうねん） · 半年 · 先月 · 去年'),
+ ('Chữ Hán', ' · '.join(_kr(w) for w in KW6)),
+ ('❶ 丁寧体・普通体', 'です・ます (lịch sự) ↔ だ・る (thông thường): chọn theo người nghe'),
+ ('❷ 【期間】になります', 'Khoảng thời gian + になります = đã được bao lâu: 1年になります'),
+ ('❸ 【時点】（に）来ました', 'Mốc thời gian + （に）来ました = đã đến vào lúc…: 去年（に）来ました'),
+ ('❹ V-ています', 'Đang làm việc hiện tại: 働いています'),
+ ('Thể テ', 'い・ち・り→って · み・び・に→んで · き→いて · ぎ→いで · し→して'),
+]
+RECAP_CSS = ('<style>.rvw{margin-top:6px}.rtb{width:100%;border-collapse:collapse;font-family:"Klee One",serif;font-size:25px;color:#0d2b40}'
+             '.rtb th{width:27%;background:#0d5a8c;color:#fff;font:700 22px Quicksand,"Klee One",sans-serif;padding:9px 14px;text-align:left;border-radius:10px;vertical-align:top}'
+             '.rtb td{padding:9px 16px;border-bottom:2px dashed #c3d3e0;line-height:1.5;vertical-align:middle}.rtb td small{font-size:17px;color:#6b8296;font-family:Quicksand,sans-serif}'
+             '.rtb .rv{visibility:hidden;opacity:0;transition:opacity .45s}.rtb .rv.sh{visibility:visible;opacity:1}</style>')
+recap_tb = '<div class="rvw"><table class="rtb">' + ''.join(f'<tr class="rv"><th>{html.escape(a)}</th><td>{b}</td></tr>' for a, b in RECAP_ROWS) + '</table></div>'
+sl('Ôn lại buổi trước · Buổi 6 <small>Từ vựng · Chữ Hán · Ngữ pháp · bấm → để hiện từng dòng</small>', RECAP_CSS + recap_tb)
 plan = [(12, 'Từ vựng', '12 từ 【趣味】 · ことば'), (38, 'Ngữ pháp', '❶〜❻: ことです · のが好き · と・で · て、 · ています · ができます'),
         (13, 'Nghe hiểu', '7 người nói về sở thích · hội thoại 3 người · điền từ'), (10, 'Chữ Hán', '8 chữ Hán trong bài + nét viết'), (7, 'Đọc · Nói', 'Giới thiệu nhân viên · nói về sở thích'), (10, 'Đề JFT', '10 câu trong đề dùng đúng bài này')]
 sl('Nội dung buổi 7 <small>90 phút · いろどり 初級1 第2課 · 4 hoạt động (話す ×2 · 読む · 書く)</small>',
@@ -221,8 +243,8 @@ for n, w in enumerate(['英語', '音楽', '出かける']):
     quiz('Chọn chữ Hán đúng.', o, a, f'<b>{w}</b> ({k["hv"]}) – {k["vi"]}', 'Chữ Hán いろどり 初級1 第2課', big=k['r'] if len(k['r']) <= 4 else f'<span style="font-size:60px">{k["r"]}</span>')
 def _rd2(w):
     return K1[w]['r'], K1[w]['hv']
-clouds = ''.join(f'<button class="cld" data-r="{html.escape(_rd2(w)[0])}"><i></i><span class="cw">{html.escape(w)}</span><span class="cr2">{html.escape(_rd2(w)[0])}<small>{html.escape(_rd2(w)[1])}</small></span></button>' for w in KW)
-sl('Chữ Hán <small>Chỉ ô nào – đọc ô đó · bấm ô để xem cách đọc</small> <button class="shf" onclick="cloudMix(this.closest(&quot;.slide&quot;))">🔀 Đảo lại</button>', f'<div class="clw">{clouds}</div>')
+clouds = ''.join(f'<button class="cld ck" data-r="{html.escape(_rd2(w)[0])}"><i></i><span class="cw">{html.escape(w)}</span><span class="cr2">{html.escape(_rd2(w)[0])}<small>{html.escape(_rd2(w)[1])}</small></span></button>' for w in KW)
+sl('Chữ Hán <small>Chỉ ô nào – đọc ô đó · bấm ô để xem cách đọc</small> <button class="shf" onclick="cloudMix(this.closest(&quot;.slide&quot;))">🔀 Đảo lại</button>', f'<div class="clw ckv">{clouds}</div>')
 
 # ===== 6. Đọc hiểu: giới thiệu nhân viên
 sec('03', 'Đọc hiểu', 'よむ', 'Giới thiệu nhân viên · đọc trước, đoán nghĩa, rồi đối chiếu', 7)
@@ -278,8 +300,10 @@ S.append(f'''<section class="slide dark"><div class="cover"><img class="lg" src=
 
 used = set(''.join(KW))
 out = (HEAD2.replace('<title>Kính ngữ trong JFT-Basic</title>', '<title>Lớp cơ bản · Buổi 7 · いろどり 初級1 第2課</title>') + ''.join(S)
-       + '<script>window.KVG=' + json.dumps({c: KVG[c] for c in used if c in KVG}, ensure_ascii=False, separators=(',', ':')) + '</script>' + KVGJS + TAIL + VSTEP + '''<script>window.cloudMix=s=>{const w=s.querySelector('.clw');const a=[...w.children];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a.forEach(x=>{x.classList.remove('on');w.appendChild(x)});
+       + '<script>window.KVG=' + json.dumps({c: KVG[c] for c in used if c in KVG}, ensure_ascii=False, separators=(',', ':')) + '</script>' + KVGJS + TAIL + VSTEP + '''<script>window.cloudMix=s=>{const w=s.querySelector('.clw');const a=[...w.children];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a.forEach(x=>{x.classList.remove('on','sh');w.appendChild(x)});
 const n=a.map((_,i)=>i+1);for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}a.forEach((x,i)=>x.querySelector('i').textContent=n[i])};
+(()=>{const _st=step;step=function(){const s=S[cur];const w=s&&s.querySelector('.clw.ckv');if(w){const h=w.querySelector('.cld:not(.sh)');if(h){h.classList.add('sh');return}}_st()}})();
+(()=>{const _st2=step;step=function(){const s=S[cur];const w=s&&s.querySelector('.rvw');if(w){const h=w.querySelector('.rv:not(.sh)');if(h){h.classList.add('sh');return}}_st2()}})();
 document.querySelectorAll('.clw').forEach(w=>{cloudMix(w.closest('.slide'));w.querySelectorAll('.cld').forEach(c=>c.onclick=e=>{e.stopPropagation();c.classList.toggle('on')})});</script>''')
 open(R + 'public/tailieu/Buoi07_Shokyu1_Bai02.html', 'w').write(out)
 print(len(S), 'slides', len(out) // 1024, 'KB')
