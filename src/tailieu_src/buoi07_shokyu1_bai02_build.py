@@ -105,15 +105,10 @@ NQ = [0]
 # ===== 0. Bìa + nội dung buổi
 S.append(f'''<section class="slide dark"><div class="cover"><img class="lg" src="{LOGO}"><div class="kk">LỚP CƠ BẢN · BUỔI 7 · いろどり 初級1 · 第2課</div>
 <h1>趣味は<br><span>料理をすることです</span></h1><p>Sở thích của tôi là nấu ăn · Chủ đề: 今の私（2）</p></div>{CR}</section>''')
-plan = [(5, 'Khởi động', 'Sở thích là gì? · nhìn tranh'), (12, 'Từ vựng', '12 từ 【趣味】 · ことば'), (28, 'Ngữ pháp', '❶〜❻: ことです · のが好き · と・で · て、 · ています · ができます'),
+plan = [(12, 'Từ vựng', '12 từ 【趣味】 · ことば'), (38, 'Ngữ pháp', '❶〜❻: ことです · のが好き · と・で · て、 · ています · ができます'),
         (13, 'Nghe hiểu', '7 người nói về sở thích · hội thoại 3 người · điền từ'), (10, 'Chữ Hán', '8 chữ Hán trong bài + nét viết'), (7, 'Đọc · Nói', 'Giới thiệu nhân viên · nói về sở thích'), (10, 'Đề JFT', '10 câu trong đề dùng đúng bài này')]
 sl('Nội dung buổi 7 <small>90 phút · いろどり 初級1 第2課 · 4 hoạt động (話す ×2 · 読む · 書く)</small>',
    '<div class="plan" style="grid-template-columns:repeat(4,1fr)">' + ''.join(f'<div><b>{m}′</b><h3>{h}</h3><p>{p}</p></div>' for m, h, p in plan) + '</div>')
-
-# ===== 1. Khởi động
-sl('Khởi động <small>Can-do 04 · nói đơn giản về sở thích và việc mình thích</small>',
-   f'<div class="exl" style="margin:0 0 18px">{J("趣味は何ですか？")}<small class="st">Sở thích của bạn là gì?</small></div>'
-   + '<div class="g4">' + ''.join(f'<figure class="pic"><img src="{L(i)}" style="max-height:150px"></figure>' for i in range(12)) + '</div>')
 
 # ===== 2. Từ vựng
 sec('01', 'Từ vựng', 'ことば', 'Nghe · chép · đọc theo · nhìn tranh chọn cách đọc', 12)
@@ -276,12 +271,6 @@ for i, (eid, qi, part) in enumerate(JFT2):
     exq_t(eid, qi, f'Đề JFT {i + 1}', part)
 
 # ===== 9. Kết
-sl('Tự đánh giá <small>Can-doチェック · いろどり 初級1 第2課</small>', '<div class="gp" style="min-height:0">' + ''.join(
-    f'<div class="exl" style="font-size:30px;padding:12px 24px;margin-top:14px"><b style="color:#c42f66">{n}</b>　{J(a)}<small>{b}</small><div style="font-size:34px;color:#f2a93b">☆ ☆ ☆</div></div>' for n, a, b in [
-        ('04', '趣味や好きなことについて、簡単に話すことができる。', 'Nói đơn giản về sở thích và việc mình thích.'),
-        ('05', '休みの日の過ごし方について、質問したり、質問に答えたりすることができる。', 'Hỏi và trả lời về cách trải qua ngày nghỉ.'),
-        ('06', '店や施設などに貼られているスタッフ紹介を読んで、家族や趣味などについて理解することができる。', 'Đọc giới thiệu nhân viên, hiểu về gia đình, sở thích.'),
-        ('07', '職場に掲示するスタッフ紹介用に、自分の趣味や休みの日にすることなどを簡単に書くことができる。', 'Viết đơn giản về sở thích, ngày nghỉ để dán nơi làm việc.')]) + '</div>')
 sl('Tổng kết buổi 7', '<div class="kgr g2"><div class="kcd kb"><h3>Đã học</h3><ul class="ck"><li>〜ことです · 〜のが好きです</li><li>【人】と【場所】でV-ます</li><li>V1-て、V2 · V-ています②</li><li>Nができます</li><li>8 chữ Hán · 12 từ 【趣味】</li><li>10 câu đề JFT dùng đúng bài này</li></ul></div>'
    '<div class="kcd kp"><h3>Bài tập về nhà</h3><ul class="ck"><li>Chia 〜ことです / 〜のが好きです với 10 động từ</li><li>Viết 3–5 câu về sở thích và ngày nghỉ của bạn</li><li>Làm lại 10 câu đề JFT trong app</li></ul></div></div>')
 S.append(f'''<section class="slide dark"><div class="cover"><img class="lg" src="{LOGO}"><div class="kk">おつかれさまでした！</div><h1>Hết buổi 7<br><span>Buổi sau: 初級1 第3課</span></h1><p>趣味は料理をすることです</p></div>{CR}</section>''')
