@@ -112,7 +112,7 @@ KW = ['季節', '天気', '雨', '雪']
 # ===== 0. Bìa + kế hoạch
 S.append(f'''<section class="slide dark"><div class="cover"><img class="lg" src="{LOGO}"><div class="kk">LỚP CƠ BẢN · BUỔI 8 · いろどり 初級1 · 第3課・第4課</div>
 <h1>冬はとても<span>寒くなります</span><br><span>昨日はすごい雨でしたね</span></h1><p>Mùa đông trở nên rất lạnh · Hôm qua mưa to quá nhỉ · Chủ đề: 季節と天気</p></div>{CR}</section>''')
-plan = [(12, 'Từ vựng', '12 từ mùa · 6 từ thời tiết'), (16, 'Chữ Hán', '季節・春・夏・秋・冬・天気・雨・雪 …'), (30, 'Ngữ pháp', 'Bài 3: ❶〜❼ · Bài 4: ❶〜❹'),
+plan = [(10, 'Từ vựng', '10 từ mùa · 6 từ thời tiết'), (16, 'Chữ Hán', '季節・春・夏・秋・冬・天気・雨・雪 …'), (30, 'Ngữ pháp', 'Bài 3: ❶〜❼ · Bài 4: ❶〜❹'),
         (20, 'Nghe hiểu', 'Bài 3: 03-03 → 03-13 · Bài 4: 04-03 → 04-11'), (12, 'Đọc hiểu', 'Bài 4: bài đăng SNS · đúng / sai'), (10, 'Đề JFT', 'Câu đề dùng đúng chủ đề mùa và thời tiết')]
 sl('Nội dung buổi 8 <small>120–150 phút · 2 bài: いろどり 初級1 第3課 + 第4課</small>',
    '<div class="plan" style="grid-template-columns:repeat(3,1fr)">' + ''.join(f'<div><b>{m}′</b><h3>{h}</h3><p>{p}</p></div>' for m, h, p in plan) + '</div>')
@@ -245,7 +245,7 @@ for i, (eid, qi) in enumerate([('jft-f6', 24), ('jft-f6', 30), ('jft-f6', 35), (
     exq(S, CR, eid, qi, f'Đề JFT {i + 1}', 'Nghe · đọc trong đề', bool(q.get('au')))
 
 # ===== Tổng kết
-sl('Tổng kết buổi 8', '<div class="kgr g2"><div class="kcd kb"><h3>Bài 3</h3><ul class="ck"><li>〜になります／〜くなります · いちばん</li><li>〜のが好きです／苦手です</li><li>〜から · 〜や〜 · 〜とか</li><li>12 từ mùa · 9 chữ Hán</li></ul></div>'
+sl('Tổng kết buổi 8', '<div class="kgr g2"><div class="kcd kb"><h3>Bài 3</h3><ul class="ck"><li>〜になります／〜くなります · いちばん</li><li>〜のが好きです／苦手です</li><li>〜から · 〜や〜 · 〜とか</li><li>10 từ mùa · 9 chữ Hán</li></ul></div>'
    '<div class="kcd kp"><h3>Bài 4</h3><ul class="ck"><li>〜ね（đồng cảm）· quá khứ</li><li>〜ています（thời tiết hiện tại）</li><li>〜でしょう（dự báo）</li><li>6 từ thời tiết · bài đăng SNS</li></ul></div></div>')
 S.append(f'''<section class="slide dark"><div class="cover"><img class="lg" src="{LOGO}"><div class="kk">おつかれさまでした！</div><h1>Hết buổi 8<br><span>Buổi sau: 初級1 第5課</span></h1><p>冬はとても寒くなります · 昨日はすごい雨でしたね</p></div>{CR}</section>''')
 
