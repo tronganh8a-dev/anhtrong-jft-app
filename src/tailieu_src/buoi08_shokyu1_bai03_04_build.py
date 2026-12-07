@@ -113,13 +113,13 @@ KW = ['季節', '天気', '雨', '雪']
 S.append(f'''<section class="slide dark"><div class="cover"><img class="lg" src="{LOGO}"><div class="kk">LỚP CƠ BẢN · BUỔI 8 · いろどり 初級1 · 第3課・第4課</div>
 <h1>冬はとても<span>寒くなります</span><br><span>昨日はすごい雨でしたね</span></h1><p>Mùa đông trở nên rất lạnh · Hôm qua mưa to quá nhỉ · Chủ đề: 季節と天気</p></div>{CR}</section>''')
 plan = [(12, 'Từ vựng', '12 từ mùa · 6 từ thời tiết'), (16, 'Chữ Hán', '季節・春・夏・秋・冬・天気・雨・雪 …'), (30, 'Ngữ pháp', 'Bài 3: ❶〜❼ · Bài 4: ❶〜❹'),
-        (20, 'Nghe hiểu', 'Bài 3: 03-03 → 03-13 · Bài 4: 04-03 → 04-11'), (12, 'Đọc · Nói', 'Bài 4: bài đăng SNS · tự chào hỏi về thời tiết'), (10, 'Đề JFT', 'Câu đề dùng đúng chủ đề mùa và thời tiết')]
+        (20, 'Nghe hiểu', 'Bài 3: 03-03 → 03-13 · Bài 4: 04-03 → 04-11'), (12, 'Đọc hiểu', 'Bài 4: bài đăng SNS · đúng / sai'), (10, 'Đề JFT', 'Câu đề dùng đúng chủ đề mùa và thời tiết')]
 sl('Nội dung buổi 8 <small>120–150 phút · 2 bài: いろどり 初級1 第3課 + 第4課</small>',
    '<div class="plan" style="grid-template-columns:repeat(3,1fr)">' + ''.join(f'<div><b>{m}′</b><h3>{h}</h3><p>{p}</p></div>' for m, h, p in plan) + '</div>')
 
 # =================== BÀI 3 ===================
 sl('Bài 3 · 冬はとても寒くなります <small>Mùa đông trở nên rất lạnh · 季節の話</small>',
-   '<div class="kgr g2"><div class="kcd kb"><h3>Có thể</h3><ul class="ck"><li>Nói về đặc điểm các mùa và thời tiết ở nước mình</li><li>Nói mùa mình thích và lý do</li></ul></div>'
+   '<div class="kgr g2"><div class="kcd kb"><h3>Có thể</h3><ul class="ck"><li>Hiểu đặc điểm từng mùa qua hội thoại</li><li>Hiểu lý do người ta thích mùa nào</li></ul></div>'
    '<div class="kcd kp"><h3>Mẫu ngữ pháp</h3><ul class="ck"><li><span class="jp">〜になります／〜くなります</span></li><li><span class="jp">いちばん</span> · <span class="jp">〜のが好きです／苦手です</span></li><li><span class="jp">〜から · 〜や〜 · 〜とか</span></li></ul></div></div>')
 sec('Bài 3', 'Từ vựng 季節', '季節のことば', 'Nghe · chép · đọc theo · bấm ô để hiện đáp án', 12)
 dcards3 = ''.join(
@@ -180,20 +180,9 @@ sl('Điền từ · hội thoại 03-13 <small>いちばん · の · から · 
        J('海') + BL('や') + J('山で遊ぶのも楽しいです。果物もおいしいですよね。ぶどう') + BL('とか') + J('梨') + BL('とか') + J('。')]) + '</div>'
    '<div class="exp st" style="margin-top:12px">Đáp án: いちばん ／ の ／ から ／ から ／ や ／ とか ／ とか</div>')
 
-sec('Bài 3', 'Nói', 'はなす', 'Mùa mình thích và lý do · shadowing 03-09 → 03-11, 03-14', 12)
-sl('Hỏi – đáp về mùa <small>Hội thoại · 03-14 · shadowing</small>', AU(3, '03-14', 'shadowing') +
-   '<div class="dlg" style="margin-top:12px">' + ''.join(f'<div><b>{x}</b>{J(t)}<small>{v}</small></div>' for x, t, v in [
-       ('A', '好きな季節は、いつですか？', 'Bạn thích mùa nào?'), ('B', '秋がいちばん好きです。', 'Tôi thích mùa thu nhất.'),
-       ('A', 'どうしてですか？', 'Tại sao vậy?'), ('B', '暑いのが苦手ですから。それに、果物がおいしいですから。', 'Vì tôi không chịu được nóng. Thêm nữa trái cây ngon.'),
-       ('A', 'そうですか。', 'Vậy à.')]) + '</div>')
-sl('Nói về mùa ở nước bạn <small>Mẫu 1: giống Nhật Bản (bốn mùa) · Mẫu 2: mùa mưa và mùa khô</small>',
-   '<div class="big2"><div class="dlg">' + ''.join(f'<div><b>{x}</b>{J(t)}<small>{v}</small></div>' for x, t, v in [
-       ('A', '〜の国には、どんな季節がありますか？', 'Nước anh có những mùa nào?'), ('B', '日本と同じです。四季があります。', 'Giống Nhật Bản. Có bốn mùa.'),
-       ('B', '雨季と乾季があります。乾季はとても暑いです。', 'Có mùa mưa và mùa khô. Mùa khô rất nóng.')]) + '</div>'
-   '<div class="exp st">Gợi ý cho học viên Việt Nam: miền Bắc có bốn mùa, miền Nam có mùa mưa và mùa khô.</div></div>')
 # =================== BÀI 4 ===================
 sl('Bài 4 · 昨日はすごい雨でしたね <small>Hôm qua mưa to quá nhỉ · 天気の話</small>',
-   '<div class="kgr g2"><div class="kcd kb"><h3>Có thể</h3><ul class="ck"><li>Chào hỏi kèm câu nói về thời tiết</li><li>Hiểu dự báo thời tiết đơn giản</li><li>Đọc bài đăng SNS về thời tiết</li></ul></div>'
+   '<div class="kgr g2"><div class="kcd kb"><h3>Có thể</h3><ul class="ck"><li>Hiểu hội thoại ngắn về thời tiết</li><li>Hiểu dự báo thời tiết đơn giản</li><li>Đọc bài đăng SNS về thời tiết</li></ul></div>'
    '<div class="kcd kp"><h3>Mẫu ngữ pháp</h3><ul class="ck"><li><span class="jp">〜ね（đồng cảm）</span></li><li><span class="jp">quá khứ: 〜でした／〜かったです</span></li><li><span class="jp">〜ています（thời tiết hiện tại）</span></li><li><span class="jp">〜でしょう（dự báo）</span></li></ul></div></div>')
 sec('Bài 4', 'Từ vựng 天気', '天気のことば', 'Nghe · chép · đọc theo · bấm ô để hiện đáp án', 8)
 dcards4 = ''.join(
@@ -214,7 +203,7 @@ for n, w in enumerate(['昨日', '明日', '強い']):
 for no in ['❶', '❷', '❸', '❹']:
     gslides(4, no)
 
-sec('Bài 4', 'Chào hỏi kèm thời tiết', 'あいさつ', 'Hội thoại 04-03 → 04-06 · đoán thời tiết và thời gian', 10)
+sec('Bài 4', 'Nghe hội thoại ngắn', 'かいわ', 'Hội thoại 04-03 → 04-06 · chọn tranh và thời gian', 10)
 sl('Thời tiết lúc nào? <small>04-03 → 04-06 · chọn tranh a–d · đáp án bấm xem</small>',
    '<div class="g4" style="grid-template-columns:repeat(4,1fr)">' + ''.join(
        f'<figure class="pic" style="padding:8px 12px"><figcaption>Hội thoại {"①②③④"[i]}</figcaption>{LS(4, t)}'
@@ -228,12 +217,6 @@ sl('Điền từ · hội thoại 04-07 <small>文末の「ね」· 今と過去
        J('今日はいい天気です') + BL('ね') + J('。毎日、よく降ります') + BL('ね') + J('。'),
        J('昨日はすごい雨') + BL('でした') + J('ね。風も') + BL('すごかったです') + J('ね。大変ね。')]) + '</div>'
    '<div class="exp st" style="margin-top:14px">Đáp án: ね ／ ね ／ でした ／ すごかったです ／ でした · 「ね」 = đồng cảm với người nghe.</div>')
-sl('Chào hỏi về thời tiết <small>Mẫu 1 · Mẫu 2 · Mẫu 3 · shadowing 04-08 → 04-10</small>', AU(4, '04-08', 'shadowing') + AU(4, '04-09', 'shadowing') + AU(4, '04-10', 'shadowing') +
-   '<div class="dlg" style="margin-top:12px">' + ''.join(f'<div><b>{x}</b>{J(t)}<small>{v}</small></div>' for x, t, v in [
-       ('A', '今日はいい天気ですね。', 'Hôm nay trời đẹp nhỉ.'), ('B', 'そうですね。いい天気ですね。', 'Đúng vậy. Trời đẹp nhỉ.'),
-       ('A', 'だいぶ暖かくなりましたね。', 'Trời ấm lên nhiều rồi nhỉ.'), ('B', '毎日、よく降りますね。嫌になりますね。', 'Ngày nào cũng mưa nhiều nhỉ. Phát chán nhỉ.'),
-       ('A', '昨日はすごい雨でしたね。', 'Hôm qua mưa to quá nhỉ.'), ('B', '風もすごかったですね。', 'Gió cũng mạnh ghê nhỉ.')]) + '</div>')
-
 sec('Bài 4', 'Nghe dự báo thời tiết', 'てんきよほう', 'Thời tiết thay đổi thế nào · ngày mai · 04-11', 10)
 sl('Dự báo thời tiết <small>04-11 · Bây giờ · Nửa đêm · Ngày mai · chọn a–i</small>', AU(4, '04-11', 'dự báo') +
    '<table class="tb2 ktb2" style="margin-top:12px"><tr><th>Thời điểm</th><th>Đáp án</th><th>Ghi chú</th></tr>'
@@ -256,10 +239,6 @@ sl('Đúng hay sai? <small>内容と合っているものには〇、違って�
    '<tr><td>①-1 今日は学校に行きました。</td><td>×</td></tr><tr><td>①-2 レストランでコロッケを食べます。</td><td>×</td></tr>'
    '<tr><td>②-1 今の気温は37度です。</td><td>〇</td></tr><tr><td>②-2 アイスを食べました。</td><td>×</td></tr>'
    '<tr><td>③-1 雪をはじめて見ました。</td><td>〇</td></tr><tr><td>③-2 雪はすぐにやみました。</td><td>×</td></tr></table>')
-sl('Viết bài đăng <small>SNSに天気の話題を書き込みましょう · Can-do 13</small>',
-   '<div class="kgr g2"><div class="kcd kb"><h3>Bước 1 · Hôm nay thế nào?</h3><ul class="ck"><li><span class="jp">今日は〜です。</span></li><li><span class="jp">今、外は〜ています。</span></li></ul></div>'
-   '<div class="kcd kp"><h3>Bước 2 · Cảm nghĩ</h3><ul class="ck"><li><span class="jp">〜ですね。</span></li><li><span class="jp">〜になりますね。</span></li><li><span class="jp">それに、〜もおいしいです。</span></li></ul></div></div>')
-
 sec('Bài 4', 'Kết nối đề JFT', 'しけんにでる', 'Chủ đề mùa và thời tiết trong đề thi thật', 10)
 for i, (eid, qi) in enumerate([('jft-f6', 24), ('jft-f6', 30), ('jft-f6', 35), ('jft-y1', 25), ('jft-f1', 25), ('jft-ln1', 8)]):
     q = EXAMS[eid]['qs'][qi]
