@@ -17,6 +17,7 @@ export class KiemTra extends DurableObject {
     return true;
   }
   list(test) { return this.sql.exec('SELECT * FROM sub WHERE test=? ORDER BY id DESC LIMIT 2000', test).toArray(); }
+  top(test) { return this.sql.exec('SELECT name,score,total,dur,ts FROM sub WHERE test=? ORDER BY score DESC, dur ASC, ts ASC LIMIT 500', test).toArray(); }
   counts() { return this.sql.exec('SELECT test, COUNT(*) AS n FROM sub GROUP BY test').toArray(); }
   del(id) { this.sql.exec('DELETE FROM sub WHERE id=?', id); return true; }
 }
@@ -24,10 +25,19 @@ const db = env => env.KT.get(env.KT.idFromName('main'));
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export const isPublic = p => p === '/api/kiemtra/nop' || (p.startsWith('/kiemtra/') && !p.startsWith('/kiemtra/ketqua'));
+export const isPublic = p => p === '/api/kiemtra/nop' || p === '/api/kiemtra/bxh' || (p.startsWith('/kiemtra/') && !p.startsWith('/kiemtra/ketqua'));
 
 export async function kiemtraPublic(req, env) {
   const url = new URL(req.url);
+  if (url.pathname === '/api/kiemtra/bxh') {
+    const T = TESTS[url.searchParams.get('test')];
+    if (!T) return J({ ok: false, error: 'Không tìm thấy bài kiểm tra' }, 404);
+    try {
+      const seen = new Map();
+      for (const r of await db(env).top(url.searchParams.get('test'))) { const k = String(r.name).toLowerCase(); if (!seen.has(k)) seen.set(k, r); }
+      return J({ ok: true, total: T.key.length, rows: [...seen.values()].slice(0, 20).map(r => ({ name: r.name, score: r.score, total: r.total, dur: r.dur })) });
+    } catch (e) { return J({ ok: false, error: 'Chưa đọc được bảng xếp hạng' }, 503); }
+  }
   if (url.pathname === '/api/kiemtra/nop') {
     if (req.method !== 'POST') return J({ ok: false, error: 'Sai phương thức' }, 405);
     const raw = await req.text();

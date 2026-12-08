@@ -72,7 +72,7 @@ footer{color:#9aa6b0;font-size:12px;text-align:center;margin-top:26px}
 </style></head><body>
 <header><div class="wrap"><div class="brand"><img src="/app/media/brand/logo-ngang-trang.svg" alt="Anh Trọng Dạy JFT" width="224" height="57"></div><h1 id="ttl"></h1><p id="sub"></p></div></header>
 <main><div class="wrap" id="app"></div><footer>© 2026 Anh Trọng Dạy JFT · Facebook: Anh Trọng · TikTok: @anhtrong.daygino</footer></main>
-<div class="bar" id="bar" hidden><div class="wrap"><div class="prog"><div id="cnt"></div><div class="track"><i id="trk"></i></div></div><button class="btn" id="go">Nộp bài</button></div></div>
+<div class="bar" id="bar" hidden><div class="wrap"><div class="prog"><div><span id="tm" style="color:#c42f66;margin-right:10px"></span><span id="cnt"></span></div><div class="track"><i id="trk"></i></div></div><button class="btn" id="go">Nộp bài</button></div></div>
 <div class="modal" id="mdl"><div class="card"><h3>Nộp bài?</h3><p id="mtxt"></p><div class="row"><button class="btn ghost" id="mno">Làm tiếp</button><button class="btn" id="myes">Nộp luôn</button></div></div></div>
 <script>
 const T=__DATA__;
@@ -90,7 +90,8 @@ function start(){
   bar.hidden=true;
   app.innerHTML=`<div class="card start"><div class="info"><span>${N} câu</span>${T.secs.map(s=>`<span>${s.name}: ${s.qs.length}</span>`).join('')}</div>
   <label for="nm">Họ và tên của bạn</label><input id="nm" maxlength="60" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An" value="${esc(name)}">
-  <div class="err" id="e1"></div><button class="btn full" id="b1">Bắt đầu làm bài</button></div>`;
+  <div class="err" id="e1"></div><button class="btn full" id="b1">Bắt đầu làm bài</button></div><div id="bxl"></div>`;
+  loadBx();
   const go=()=>{const v=$('nm').value.trim().replace(/\s+/g,' ');if(v.length<2){$('e1').textContent='Bạn nhập họ tên để thầy biết bài của ai nhé.';$('nm').focus();return}
     name=v;if(!t0)t0=Date.now();save();quiz()};
   $('b1').onclick=go;$('nm').onkeydown=e=>{if(e.key==='Enter')go()};
@@ -102,11 +103,14 @@ function quiz(){
     s.qs.forEach(q=>{const i=n++;const long=q.o.some(o=>o.replace(/<rt>.*?<\/rt>|<[^>]+>/g,'').length>9);
       h+=`<div class="q" id="q${i}"><span class="qn">Câu ${i+1}</span>${q.q}<div class="ops${long?' long':''}">${q.o.map((o,j)=>`<button class="op jp${ans[i]===j?' sel':''}" data-i="${i}" data-j="${j}"><i></i><span>${o}</span></button>`).join('')}</div></div>`})});
   h+=`<div class="err" id="e2"></div>`;
-  app.innerHTML=h;bar.hidden=false;upd();
+  app.innerHTML=h;bar.hidden=false;upd();startTick();
   $('chg').onclick=e=>{e.preventDefault();start()};
   app.onclick=e=>{const b=e.target.closest('.op');if(!b||sending)return;const i=+b.dataset.i,j=+b.dataset.j;ans[i]=j;save();
     b.parentNode.querySelectorAll('.op').forEach(x=>x.classList.toggle('sel',x===b));upd()};
 }
+const LIMIT=(T.min||0)*60;let tick=null;
+function tmr(){if(!LIMIT||!t0)return;const l=Math.max(0,LIMIT-Math.floor((Date.now()-t0)/1000));const m=Math.floor(l/60),s=l%60;$('tm').textContent='⏱ '+m+':'+String(s).padStart(2,'0');if(l<=0&&!sending){clearInterval(tick);tick=null;$('tm').textContent='Hết giờ';submit()}}
+function startTick(){if(!LIMIT)return;clearInterval(tick);tick=setInterval(tmr,500);tmr()}
 function upd(){const d=ans.filter(x=>x>=0).length;$('cnt').textContent=`Đã làm ${d}/${N} câu`;$('trk').style.width=(d/N*100)+'%'}
 $('go').onclick=()=>{const left=ans.filter(x=>x<0).length;
   $('mtxt').textContent=left?`Bạn còn ${left} câu chưa làm. Câu bỏ trống sẽ tính là sai.`:'Bạn đã làm hết các câu. Nộp bài để xem điểm và giải thích.';
@@ -131,9 +135,17 @@ function result(d){
     s.qs.forEach(q=>{const i=n++,k=d.key[i],a=ans[i];const long=q.o.some(o=>o.replace(/<rt>.*?<\/rt>|<[^>]+>/g,'').length>9);
       const m=a<0?'<span class="mark s">Bỏ trống</span>':a===k.a?'<span class="mark y">Đúng</span>':'<span class="mark n">Sai</span>';
       h+=`<div class="q done">${m}<span class="qn">Câu ${i+1}</span>${q.q}<div class="ops${long?' long':''}">${q.o.map((o,j)=>`<div class="op jp${j===k.a?' ok':j===a?' bad':''}"><i></i><span>${o}</span></div>`).join('')}</div><div class="ex">${k.ex}</div></div>`})});
-  h+=`<button class="btn full ghost" id="again">Làm lại từ đầu</button>`;
-  app.innerHTML=h;app.onclick=null;
+  h+=`<div id="bxl"></div><button class="btn full ghost" id="again">Làm lại từ đầu</button>`;
+  app.innerHTML=h;app.onclick=null;loadBx();
   $('again').onclick=()=>{ans=Array(N).fill(-1);t0=Date.now();sending=false;$('go').disabled=false;$('go').textContent='Nộp bài';save();quiz();window.scrollTo(0,0)};
 }
+const fmt=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+function bxHtml(d){
+  if(!d||!d.ok)return '';
+  const head='<b>Bảng xếp hạng</b> <span style="color:#5a6873;font-size:13px">(điểm cao xếp trước; bằng điểm thì ai làm nhanh hơn xếp trước)</span>';
+  if(!d.rows.length)return '<div class="card" style="margin-top:14px">'+head+'<div style="color:#5a6873;font-size:14px;margin-top:8px">Chưa có bài nộp. Làm xong, bạn là người đầu tiên!</div></div>';
+  return '<div class="card" style="margin-top:14px">'+head+'<table style="width:100%;border-collapse:collapse;font-size:15px;margin-top:8px">'+d.rows.map((r,i)=>'<tr style="border-top:1px solid #edf1f4"><td style="padding:8px 4px;width:34px;font-weight:800;color:#5a6873">'+(i+1)+'</td><td style="padding:8px 4px;font-weight:700">'+esc(r.name)+'</td><td style="padding:8px 4px;text-align:right;font-weight:800;color:#0d5a8c">'+r.score+'/'+r.total+'</td><td style="padding:8px 4px;text-align:right;color:#5a6873;font-size:13px">'+fmt(r.dur)+'</td></tr>').join('')+'</table></div>';
+}
+async function loadBx(){const el=document.getElementById('bxl');if(!el)return;try{const r=await fetch('/api/kiemtra/bxh?test='+encodeURIComponent(T.id),{cache:'no-store'});el.innerHTML=bxHtml(await r.json())}catch(e){el.innerHTML=''}}
 name?quiz():start();
 </script></body></html>

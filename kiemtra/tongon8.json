@@ -1,0 +1,123 @@
+{
+ "id": "tongon8",
+ "title": "Tổng ôn Lớp cơ bản · Bài 1–4",
+ "min": 10,
+ "secs": [
+  {
+   "name": "Chữ Hán",
+   "n": 6
+  },
+  {
+   "name": "Từ vựng",
+   "n": 6
+  },
+  {
+   "name": "Ngữ pháp",
+   "n": 8
+  }
+ ],
+ "key": [
+  {
+   "a": 3,
+   "ex": "音楽を聞く đọc là <b>おんがくをきく</b> – Nghe nhạc."
+  },
+  {
+   "a": 0,
+   "ex": "介護の仕事をする đọc là <b>かいごのしごとをする</b> – Làm công việc điều dưỡng."
+  },
+  {
+   "a": 1,
+   "ex": "おいしいものを食べる đọc là <b>おいしいものをたべる</b> – Ăn món ngon."
+  },
+  {
+   "a": 2,
+   "ex": "工場で働く đọc là <b>こうじょうではたらく</b> – Làm việc ở nhà máy."
+  },
+  {
+   "a": 0,
+   "ex": "桜の花が咲く đọc là <b>さくらのはながさく</b> – Hoa anh đào nở."
+  },
+  {
+   "a": 2,
+   "ex": "料理をする đọc là <b>りょうりをする</b> – Nấu ăn."
+  },
+  {
+   "a": 1,
+   "ex": "<b class=\"jp\"><ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>る</b> – Trời có tuyết / tuyết rơi (Bài 3)."
+  },
+  {
+   "a": 2,
+   "ex": "<b class=\"jp\"><ruby>料理<rt>りょうり</rt></ruby>をする</b> – Nấu ăn (Bài 2)."
+  },
+  {
+   "a": 1,
+   "ex": "<b class=\"jp\">セミが<ruby>鳴<rt>な</rt></ruby>く</b> – Ve kêu (Bài 3)."
+  },
+  {
+   "a": 2,
+   "ex": "<b class=\"jp\"><ruby>寝<rt>ね</rt></ruby>る</b> – Ngủ (Bài 2)."
+  },
+  {
+   "a": 2,
+   "ex": "<b class=\"jp\"><ruby>旅行<rt>りょこう</rt></ruby>をする</b> – Đi du lịch (Bài 2)."
+  },
+  {
+   "a": 1,
+   "ex": "<b class=\"jp\"><ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>る</b> – Trời mưa / mưa rơi (Bài 3)."
+  },
+  {
+   "a": 1,
+   "ex": "Với động từ di chuyển <ruby>帰<rt>かえ</rt></ruby>ります, nơi đến dùng へ (hoặc に). を, で, が không dùng để chỉ hướng đi."
+  },
+  {
+   "a": 0,
+   "ex": "<ruby>今<rt>いま</rt></ruby> (hiện nay) + công việc đang làm → しています. Các lựa chọn khác là rủ rê, nhờ vả hoặc quá khứ."
+  },
+  {
+   "a": 2,
+   "ex": "Trước こと phải dùng thể từ điển: <ruby>読<rt>よ</rt></ruby>む. Thể ます, thể て và <ruby>読<rt>よ</rt></ruby>み đều không đứng trước こと trong mẫu này."
+  },
+  {
+   "a": 0,
+   "ex": "Dự báo thời tiết dùng thể từ điển ＋ でしょう: <ruby>降<rt>ふ</rt></ruby>るでしょう. <ruby>降<rt>ふ</rt></ruby>りましょう là rủ rê, <ruby>降<rt>ふ</rt></ruby>ってでしょう sai cách ghép."
+  },
+  {
+   "a": 0,
+   "ex": "Phải có の sau thể từ điển: するのが<ruby>好<rt>す</rt></ruby>きです. するが thiếu の, しますの dùng sai thể ます."
+  },
+  {
+   "a": 1,
+   "ex": "Tính từ đuôi い giữ nguyên trước の: <ruby>冷<rt>つめ</rt></ruby>たいのが<ruby>好<rt>す</rt></ruby>きです. Không thêm な, không đổi sang く."
+  },
+  {
+   "a": 0,
+   "ex": "Mẫu đúng là <ruby>趣味<rt>しゅみ</rt></ruby>は V-ることです: <ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ることです. Không đặt thể ます hay thể て trước こと."
+  },
+  {
+   "a": 1,
+   "ex": "<ruby>歩<rt>ある</rt></ruby>きます (đuôi き) đổi thành <ruby>歩<rt>ある</rt></ruby>いて. <ruby>歩<rt>ある</rt></ruby>きて và <ruby>歩<rt>ある</rt></ruby>って là cách chia sai."
+  }
+ ],
+ "qs": [
+  "音楽を聞く",
+  "介護の仕事をする",
+  "おいしいものを食べる",
+  "工場で働く",
+  "桜の花が咲く",
+  "料理をする",
+  "「Trời có tuyết / tuyết rơi」",
+  "「Nấu ăn」",
+  "「Ve kêu」",
+  "「Ngủ」",
+  "「Đi du lịch」",
+  "「Trời mưa / mưa rơi」",
+  "来月、国＿＿＿ 帰ります。",
+  "私は 今、ホテルで 清掃の 仕事を ＿＿＿。",
+  "私の 趣味は 本を ＿＿＿ ことです。",
+  "A：明日の 天気は どうですか。B：天気予報では、午後から 雪が ＿＿＿。",
+  "A：休みの 日は 何を しますか。B：うちで ＿＿＿。",
+  "A：コーヒーは 熱いのと 冷たいの、どちらが いいですか。B：私は ＿＿＿ のが 好きです。",
+  "A：趣味は 何ですか。B：＿＿＿。",
+  "駅まで ＿＿＿、電車に 乗ります。"
+ ]
+}
