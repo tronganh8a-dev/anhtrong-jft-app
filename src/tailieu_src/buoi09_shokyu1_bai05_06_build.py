@@ -1,0 +1,311 @@
+import re
+R = '/home/claude/anhtrong-jft-app/'
+_src = open(R + 'src/tailieu_src/tongon_nhapmon_build.py').read()
+exec(_src[:_src.index('# ---------------- BUỔI 1')])
+exec(_src[_src.index('def exq('):_src.index('RDSKILL = {')])
+A = R + 'src/tailieu_src/s1b02/'
+
+def fimg(path, w=640):
+    im = Image.open(path).convert('RGB')
+    if im.width > w: im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, 'JPEG', quality=82, optimize=True)
+    return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
+L = lambda i: fimg(A + f'l{i:02d}.jpg')
+Y = lambda i: fimg(R + f'public/app/media/gimg/Y_image{i}.jpg')
+def au(t):
+    return 'data:audio/mpeg;base64,' + base64.b64encode(open(A + t + '.mp3', 'rb').read()).decode()
+AUD = lambda t, lab='': f'<div class="aud"><span>🔊 {t}{(" · " + lab) if lab else ""}</span><audio controls preload="none" src="{au(t)}"></audio></div>'
+
+EXTRA = '''
+.aud{display:inline-flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:6px 8px 6px 20px;box-shadow:0 6px 18px #0d2b4014;margin:0 12px 12px 0}.aud span{font:700 22px Quicksand,sans-serif;color:#0d5a8c}.aud audio{height:44px;width:330px}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.pic{background:#fff;border-radius:22px;padding:12px;box-shadow:0 8px 24px #0d2b4012;text-align:center}.pic img{width:100%;max-height:300px;object-fit:contain;display:block}.pic figcaption{font-size:24px;font-weight:700;color:#0d5a8c;margin-top:6px}
+.pic .jpt{font-size:30px;line-height:1.6;margin-top:6px}.pic .jpt rt{font-size:.5em}.pic .vi{font-size:22px;color:#47647a}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.g3 .pic img{max-height:260px}.g4 .pic img{max-height:210px}
+.lbl{display:inline-block;border-radius:99px;padding:4px 16px;font:800 22px Quicksand,sans-serif;color:#fff;background:#0d5a8c;margin-top:8px}.lbl.p{background:#c42f66}
+.pat{background:#0d5a8c;color:#fff;border-radius:22px;padding:22px 30px;font-family:"Klee One",serif;font-weight:600;font-size:48px;line-height:1.5;display:inline-block}.pat rt{font-size:.45em}.pat em{font-style:normal;color:#ffd166}
+.pmean{font-size:32px;font-weight:700;color:#0d5a8c;margin:10px 0 16px}
+.exl{background:#fff;border-radius:18px;padding:16px 24px;box-shadow:0 6px 18px #0d2b4010;font-size:36px;line-height:1.75;margin-top:14px}.exl rt{font-size:.45em}.exl small{display:block;font-size:24px;color:#47647a;line-height:1.4}
+.exp{font-size:28px;line-height:1.6;background:#fff;border-radius:18px;padding:18px 24px;box-shadow:0 6px 18px #0d2b4010;margin-top:14px}.exp b{color:#c42f66}.exp .jpt{font-size:30px}.exp rt{font-size:.5em}
+.tline{position:relative;height:150px;margin:20px 10px 10px}.tline .ln{position:absolute;left:0;right:0;top:70px;height:6px;background:#9fb6c8;border-radius:3px}
+.tline .pt{position:absolute;top:56px;width:34px;height:34px;border-radius:50%;background:#c42f66;border:6px solid #fff;box-shadow:0 2px 8px #0003;transform:translateX(-50%)}
+.tline .tx{position:absolute;top:0;transform:translateX(-50%);font:800 26px Quicksand,"Klee One",sans-serif;white-space:nowrap;color:#0d2b40}.tline .bx{position:absolute;top:104px;transform:translateX(-50%);font:700 24px Quicksand,"Klee One",sans-serif;white-space:nowrap;color:#47647a}
+.tline .span{position:absolute;top:62px;height:22px;border-radius:11px;background:#ffd16699;border:3px solid #f2a93b}
+.tf{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:10px}.tf>div{background:#fff;border-radius:16px;padding:8px 10px;text-align:center;box-shadow:0 6px 18px #0d2b4010}
+.tf .v{font-family:"Klee One",serif;font-weight:600;font-size:36px}.tf .a{font-family:"Klee One",serif;font-weight:600;font-size:36px;color:#c42f66}.tf rt{font-size:.45em}
+.fill{font-size:34px;line-height:2;background:#fff;border-radius:18px;padding:14px 26px;box-shadow:0 6px 18px #0d2b4010}.fill rt{font-size:.45em}.fill .bl{display:inline-block;min-width:150px;border-bottom:4px solid #c42f66;text-align:center}.fill .bl span{color:#c42f66}
+.dlg{font-size:34px;line-height:1.85;background:#fff;border-radius:20px;padding:18px 28px;box-shadow:0 6px 18px #0d2b4010}.dlg rt{font-size:.45em}.dlg b{display:inline-block;width:44px;color:#0d5a8c}.dlg .sw{background:#fff0f5;color:#c42f66;border-radius:10px;padding:0 10px}.dlg small{display:block;font-size:22px;color:#47647a;line-height:1.3;margin:-4px 0 6px 44px}
+.ktb2 td{font-size:30px}
+.qz h2.q.qlong{font-size:30px!important;line-height:1.8!important}
+.te1{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px}.tg{background:#fff;border-radius:18px;border:3px solid;overflow:hidden;box-shadow:0 6px 18px #0d2b4010}
+.tr{color:#fff;font:800 26px Quicksand,"Klee One",sans-serif;padding:6px 16px}
+.mr{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;padding:6px 18px;font-family:"Klee One",serif;font-weight:600;font-size:40px;line-height:1.1;border-top:1px dashed #e3ebf2}.mr:first-of-type{border-top:0}
+.mr small{display:block;font-size:20px;color:#6b8296;font-family:Quicksand,"Klee One",sans-serif;margin-top:2px}.mr s{color:#9fb3c4;text-decoration-thickness:3px}.mr .ma{color:#9fb3c4;font-family:Quicksand;font-size:34px}
+.te3 .kcd{font-size:30px}.te3 .kex b,.te3 .kcd>b{color:#c42f66;font-weight:800}.te3 .kex{font-size:34px!important;line-height:1.7}.tr{font-size:30px!important}
+.clw{display:flex;flex-wrap:wrap;gap:22px 26px;justify-content:center;align-content:center;flex:1;padding:6px 10px}
+.cld{position:relative;border:0;cursor:pointer;background:#fff;min-width:200px;height:132px;padding:10px 30px;border-radius:80px 90px 70px 85px/70px 60px 80px 65px;box-shadow:0 10px 26px #0d5a8c26,inset 0 -8px 0 #e6f1fb;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .2s}
+.cld:nth-child(3n){transform:rotate(-2deg)}.cld:nth-child(3n+1){transform:rotate(2deg) translateY(8px)}.cld:hover{transform:scale(1.06)}
+.cld i{position:absolute;left:-10px;top:-12px;width:46px;height:46px;border-radius:50%;background:#c42f66;color:#fff;font:800 24px Quicksand,sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px #c42f6655}
+.cld .cw{font-family:"Klee One",serif;font-weight:600;font-size:52px;line-height:1.1;color:#0d2b40}
+.cld .cr2{display:none;font:800 24px Quicksand,"Klee One",sans-serif;color:#0d5a8c;margin-top:4px}.cld .cr2 small{display:block;font-size:16px;color:#c42f66;letter-spacing:1px}
+.cld.on .cr2{display:block}.cld.ck{visibility:hidden;opacity:0;transition:opacity .4s,transform .2s}.cld.ck.sh{visibility:visible;opacity:1}.cld.on{background:#fff8e6}
+.shf{margin-left:auto;border:0;border-radius:99px;background:#0d5a8c;color:#fff;font:700 22px Quicksand,sans-serif;padding:8px 22px;cursor:pointer}
+.ck{font-size:28px!important;line-height:1.6!important}.kdh{margin-top:-8px}
+.kdt{font-size:25px!important}.kdt td{padding:8px 12px!important}.kdt .kk{font-size:44px!important}.kdw{font-size:90px!important}.kdv{font-size:34px!important}.kdm{font-size:34px!important;margin:2px 0 12px!important}
+.kdn{font-size:24px!important;padding:10px 16px!important;margin-top:10px!important}.kde{font-size:30px!important;padding:8px 16px!important;margin-top:10px!important;line-height:1.6!important}.kde small{font-size:22px!important}
+.qbig.sm{font-size:64px}.aud audio{width:230px}.pic .aud{margin:8px 0 0}.pic .aud span{font-size:18px}.pic .aud audio{width:200px;height:38px}
+.tline{height:128px;margin:6px 10px 4px;flex-shrink:0}.tline .ln{top:52px}.tline .pt{top:38px}.tline .span{top:44px}.tline .bx{top:84px}
+.ktb2 td{padding:8px 18px!important}.exl.c{font-size:30px;padding:10px 20px;margin-top:10px}.pat{font-size:42px;padding:14px 26px}.g4 .pic img{max-height:290px}.ktb2 .jpt{font-size:34px}
+'''
+HEAD2 = HEAD.replace('</style></head>', EXTRA + '</style></head>', 1)
+
+S = []
+CR = '<div class="cr">いろどり 初級1 第5課・第6課 · Anh Trọng Dạy JFT · 出典：いろどり 生活の日本語 初級1 (Quỹ Giao lưu Quốc tế Nhật Bản), 文法ノート いろどり · nét viết: KanjiVG (CC BY-SA 3.0) · bảng tóm tắt, sơ đồ, câu hỏi đánh dấu tự soạn</div>'
+def sl(t, body, cls=''):
+    S.append(f'<section class="slide{(" " + cls) if cls else ""}">{("<h2>" + t + "</h2>") if t else ""}{body}{CR}</section>')
+NQ = [0]
+def quiz(qhtml, opts, a, expl, src, pic=None, big=None, extra=''):
+    NQ[0] += 1; ks = 'abcd'
+    ob = ''.join(f'<button class="o" data-k="{ks[i]}"><b>{ks[i]}</b><span class="jp ot">{o}</span><i></i><em></em></button>' for i, o in enumerate(opts))
+    op = f'<div class="opts list" data-a="{ks[a]}">{ob}</div>'
+    if pic: body = f'<div class="qi"><img src="{pic}">{op}</div>'
+    elif big: body = f'<div class="qi"><div class="qbig">{big}</div>{op}</div>'
+    else: body = op
+    S.append(f'<section class="slide qz{" ls" if extra else ""}"><div class="kk2">Luyện tập {NQ[0]} <span class="src">{src}</span></div><h2 class="jp q">{qhtml}</h2>{extra}{body}<div class="ex{" lex" if extra else ""}"><b>Đáp án: {ks[a]}</b> — {expl}</div>{"<button class=lsb onclick=" + chr(34) + "this.previousElementSibling.classList.toggle(&quot;open&quot;)" + chr(34) + ">📄 Script</button>" if extra else ""}{CR}</section>')
+
+DICSS = ('<style>.dic{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 18px}.dic>div{background:#fff;border-radius:18px;padding:10px 12px 12px;box-shadow:0 6px 18px #0d2b4012;position:relative}'
+         '.dic img{width:100%;height:112px;object-fit:cover;border-radius:12px;display:block}.dic .dl{position:absolute;left:4px;top:4px;width:38px;height:38px;border-radius:50%;background:#c42f66;color:#fff;font:800 22px Quicksand,sans-serif;display:flex;align-items:center;justify-content:center}'
+         '.dic .dp{position:absolute;right:8px;top:80px;width:42px;height:42px;border-radius:50%;border:0;background:#0d5a8c;color:#fff;font-size:18px;cursor:pointer;box-shadow:0 3px 8px #0003}'
+         '.dic .wl{min-height:86px;border-bottom:3px dashed #c3d3e0;margin-top:6px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end}'
+         '.dic .wl .w{font-family:"Klee One",serif;font-weight:600;font-size:23px;line-height:1.45;color:#0d2b40}.dic .wl .w rt{font-size:.5em}.dic .wl .m{font-size:17px;font-weight:700;color:#c42f66;line-height:1.3;margin-bottom:4px}</style>')
+
+def shuf(right, wrong, seed):
+    opts = [right] + wrong[:3]; k = seed % len(opts); opts = opts[k:] + opts[:k]; return opts, opts.index(right)
+
+import os, html, json, base64, io, re
+from PIL import Image
+# ===== DỮ LIỆU BÀI 5 & 6 (いろどり 初級1 第5課 · 第6課)
+B = {5: R + 'src/tailieu_src/s1b05/', 6: R + 'src/tailieu_src/s1b06/'}
+def au_of(bai, t):
+    return 'data:audio/mpeg;base64,' + base64.b64encode(open(B[bai] + t + '.mp3', 'rb').read()).decode()
+def LS(bai, t):
+    return f'<div class="lsn"><audio controls preload="none" src="{au_of(bai, t)}"></audio></div>'
+def AU(bai, t, lab=''):
+    return f'<div class="aud"><span>🔊 {t}{(" · " + lab) if lab else ""}</span><audio controls preload="none" src="{au_of(bai, t)}"></audio></div>'
+def NOAU(t):
+    return f'<div class="exp st">Track {t} chưa có trong bộ audio của app: giáo viên đọc to cho lớp nghe rồi chữa.</div>'
+def IMG(path, w=520):
+    return fimg(path, w) if path and os.path.exists(path) else ''
+DOCIMG = lambda w: IMG(R + 'public/app/media/doc/' + w['img']) if w.get('img') else ''
+GR = {g['bai']: g for g in GRAM if g['lv'] == '初級1' and g['bai'] in (5, 6)}
+GP = {b: {p['no']: p for p in GR[b]['points'] if p.get('quiz')} for b in GR}
+V = {b: [w for w in DOCS['vocab']['初級1'] if w['b'] == b] for b in (5, 6)}
+LET = 'abcdefghijklmnop'
+def BL(x): return f'<span class="bl"><span class="st">{J(x)}</span></span>'
+
+def quiz9(qhtml, opts, a, expl, src, big=None, pic=None):
+    quiz(qhtml, opts, a, expl, src, pic=pic, big=big)
+
+def gq(b, no, i):
+    q = GP[b][no]['quiz'][i]
+    quiz(RB(q['q']).replace('（　）', '<u>（　　）</u>'), [RB(o) for o in q['o']], q['a'], RB(q.get('ex_vi', '')), f'文法ノート いろどり 初級1 第{b}課')
+
+def gslides(b, no):
+    p = GR[b]['points'][[x['no'] for x in GR[b]['points']].index(no)]
+    exs = [p['examples'][0]] + p.get('more_examples', [])[:2]
+    cards = ''.join(f'<figure class="pic"><div class="jpt">{RB(e["jp"])}</div><div class="vi st">{html.escape(e["vi"])}</div></figure>' for e in exs)
+    sl(f'Ngữ pháp {no} <small>{html.escape(p["meaning_vi"])} · 文法ノート 初級1 第{b}課</small>',
+       f'<div class="pat">{RB(p["pattern"])}</div><div class="pmean">{html.escape(p["meaning_vi"])}</div><div class="g3">{cards}</div>')
+    sl(f'Ngữ pháp {no} <small>Cách dùng</small>',
+       '<div class="exp st">' + '<br>'.join(html.escape(x) for x in p.get('explain_vi', [])[:3]) + '</div>')
+    if len(GP[b].get(no, {}).get('quiz', [])) >= 2:
+        gq(b, no, 0); gq(b, no, 1)
+
+def sec9(n, t, j, d, m):
+    sl('', f'<div class="sec"><div class="n">{n}</div><div class="t">{t}</div><div class="j">{j}</div><div class="d">{d}</div><div class="tm">{m} phút</div></div>')
+
+# ---- chữ Hán: mỗi chữ 1 slide (nét viết KanjiVG + Hán Việt + On/Kun + nghĩa + từ)
+DOCCH = {}
+for k in DOCS['kanji']['初級1']:
+    for c in k['chars']:
+        if c.get('k') and c['k'] not in DOCCH and c.get('on') is not None:
+            DOCCH[c['k']] = (c.get('hv') or '', c.get('on') or '–', c.get('kun') or '–', c.get('vi') or '')
+MAN = {
+ '緑': ('LỤC', 'リョク・ロク', 'みどり', 'màu xanh lá, cây xanh'), '冷': ('LÃNH', 'レイ', 'つめ.たい・ひ.える', 'lạnh'),
+ '田': ('ĐIỀN', 'デン', 'た', 'ruộng'), '舎': ('XÁ', 'シャ', 'や', 'nhà, chỗ ở'), '景': ('CẢNH', 'ケイ', 'けし.き', 'phong cảnh'),
+ '色': ('SẮC', 'ショク・シキ', 'いろ', 'màu sắc'), '会': ('HỘI', 'カイ・エ', 'あ.う', 'gặp gỡ, hội'),
+ '橋': ('KIỀU', 'キョウ', 'はし', 'cầu'), '信': ('TÍN', 'シン', '–', 'tin tưởng, tin tức'), '号': ('HIỆU', 'ゴウ', '–', 'số hiệu, tín hiệu'),
+ '横': ('HOÀNH', 'オウ', 'よこ', 'ngang, bên cạnh'), '断': ('ĐOẠN', 'ダン', 'ことわ.る・た.つ', 'cắt đứt, từ chối'),
+ '角': ('GIÁC', 'カク', 'かど・つの', 'góc, cạnh'), '交': ('GIAO', 'コウ', 'まじ.わる・か.わす', 'giao nhau, qua lại'),
+ '差': ('SAI', 'サ', 'さ.す', 'chênh lệch, khác biệt'), '点': ('ĐIỂM', 'テン', '–', 'điểm'),
+ '駐': ('TRÚ', 'チュウ', '–', 'đậu, đỗ (xe)'), '場': ('TRƯỜNG', 'ジョウ', 'ば', 'nơi, chỗ'),
+ '郵': ('BƯU', 'ユウ', '–', 'bưu (thư từ)'), '局': ('CỤC', 'キョク', '–', 'cục, văn phòng'),
+ '番': ('PHIÊN', 'バン', '–', 'số thứ tự, canh gác'), '黒': ('HẮC', 'コク', 'くろ', 'đen'),
+ '白': ('BẠCH', 'ハク', 'しろ', 'trắng'), '青': ('THANH', 'セイ・ショウ', 'あお', 'xanh dương, xanh lam'),
+ '優': ('ƯU', 'ユウ', 'やさ.しい', 'hiền, dịu dàng, tốt bụng'),
+}
+def chinfo(c):
+    return DOCCH.get(c) or MAN[c]
+
+WORDS5 = [('便利', 'べんり', 'tiện lợi'), ('不便', 'ふべん', 'bất tiện'), ('静か', 'しずか', 'yên tĩnh'), ('緑が多い', 'みどりがおおい', 'nhiều cây xanh'),
+          ('緑が少ない', 'みどりがすくない', 'ít cây xanh'), ('人が優しい', 'ひとがやさしい', 'người dân hiền'), ('人が冷たい', 'ひとがつめたい', 'người dân lạnh lùng'),
+          ('田舎', 'いなか', 'nông thôn, vùng quê'), ('都会', 'とかい', 'thành phố, đô thị'), ('景色', 'けしき', 'phong cảnh')]
+WORDS6 = [('道', 'みち', 'con đường'), ('橋', 'はし', 'cây cầu'), ('信号', 'しんごう', 'đèn giao thông'), ('横断歩道', 'おうだんほどう', 'vạch qua đường'),
+          ('角', 'かど', 'góc phố'), ('交差点', 'こうさてん', 'ngã tư, giao lộ'), ('駐車場', 'ちゅうしゃじょう', 'bãi đỗ xe'), ('公園', 'こうえん', 'công viên'),
+          ('郵便局', 'ゆうびんきょく', 'bưu điện'), ('交番', 'こうばん', 'đồn cảnh sát'), ('病院', 'びょういん', 'bệnh viện'), ('銀行', 'ぎんこう', 'ngân hàng'),
+          ('神社', 'じんじゃ', 'đền Thần đạo'), ('お寺', 'おてら', 'chùa'), ('学校', 'がっこう', 'trường học'), ('黒いビル', 'くろいビル', 'tòa nhà màu đen'),
+          ('白いビル', 'しろいビル', 'tòa nhà màu trắng'), ('青いビル', 'あおいビル', 'tòa nhà màu xanh dương')]
+WORDS = {5: WORDS5, 6: WORDS6}
+
+def kanji_list(words):
+    seen, out = set(), []
+    for w, r, vi in words:
+        for c in w:
+            if re.match(r'[一-鿿]', c) and c not in seen:
+                seen.add(c); out.append((c, w, r, vi))
+    return out
+
+def kanji_slides(b):
+    items = kanji_list(WORDS[b]); tot = len(items)
+    for ii, (c, w, r, vi) in enumerate(items):
+        hv, on, kun, mean = chinfo(c)
+        kb = f'<button class="kvr" onclick="kvPlay(this.parentNode.querySelector(&quot;.kvi&quot;),1)">▶ Viết lại</button><button class="kvr" onclick="kvPlay(this.parentNode.querySelector(&quot;.kvi&quot;),.45)">Chậm</button>'
+        body = (f'<div class="kd"><div class="kdl"><div class="kvi" data-w="{c}"></div>{kb}</div>'
+                f'<div class="kdr"><div class="kdh"><span class="kdw">{html.escape(c)}</span><span class="kdv">{html.escape(hv)}</span></div>'
+                f'<div class="st kdm"><span class="jp">On: {html.escape(on)}　Kun: {html.escape(kun)}</span></div>'
+                f'<div class="st kdm">Nghĩa: {html.escape(mean)}</div>'
+                f'<div class="st kdm">Từ: <span class="jp">{html.escape(w)}</span> ({html.escape(r)}) – {html.escape(vi)}</div>'
+                f'</div></div>')
+        sl(f'Chữ Hán <small>Bài {b} · {ii + 1}/{tot}</small>', body)
+
+def kanji_practice(b):
+    words = WORDS[b]
+    readings = [r for _, r, _ in words]
+    for i, (w, r, vi) in enumerate(words):
+        if not re.search(r'[一-鿿]', w):
+            continue
+        others = [x for x in readings if x != r]
+        k = i % len(others) if others else 0
+        wrong = (others[k:] + others[:k])[:3]
+        o, a = shuf(r, wrong, i + 1)
+        quiz(f'Từ này đọc thế nào?', o, a, f'{w} đọc là <b>{r}</b> – {html.escape(vi)}', f'Luyện chữ Hán · Bài {b}', big=w)
+    for i, (w, r, vi) in enumerate(words[:6]):
+        others = [x for x in words if x[0] != w]
+        k = (i * 2) % len(others)
+        opts_w = [w] + [x[0] for x in (others[k:] + others[:k])[:3]]
+        o, a = shuf(w, opts_w[1:], i + 3)
+        quiz(f'Từ nào có nghĩa là <b>「{html.escape(vi)}」</b>?', o, a, f'<b>{w}</b> ({r}) – {html.escape(vi)}', f'Nghĩa và chữ Hán · Bài {b}')
+
+# ===== 0. Bìa + kế hoạch
+S.append(f'''<section class="slide dark"><div class="cover"><img class="lg" src="{LOGO}"><div class="kk">LỚP CƠ BẢN · BUỔI 9 · いろどり 初級1 · 第5課・第6課</div>
+<h1>この町はどうですか<br><span>バス停はどこですか</span></h1><p>Thị trấn này thế nào? · Bến xe buýt ở đâu ạ? · Chủ đề: 私の町</p></div>{CR}</section>''')
+plan = [(15, 'Từ vựng', 'Bài 5: 11 từ · Bài 6: 8 cụm chỉ đường + 19 từ'), (25, 'Chữ Hán', 'Từng chữ: nét viết, Hán Việt, On/Kun, từ'),
+        (25, 'Ngữ pháp', 'Bài 5: ❶〜❸ · Bài 6: ❶〜❸'), (20, 'Nghe hiểu', 'Bài 5: 05-03 → 05-06 · Bài 6: 06-05 → 06-08 (bản đồ)'),
+        (20, 'Luyện tập', 'Đọc chữ Hán · chọn từ theo nghĩa · điền từ'), (10, 'Đề JFT', 'Câu đề dùng đúng chủ đề thị trấn và chỉ đường')]
+sl('Nội dung buổi 9 <small>120–150 phút · 2 bài: いろどり 初級1 第5課 + 第6課</small>',
+   '<div class="plan" style="grid-template-columns:repeat(3,1fr)">' + ''.join(f'<div><b>{m}′</b><h3>{h}</h3><p>{p}</p></div>' for m, h, p in plan) + '</div>')
+
+# =================== BÀI 5 ===================
+sl('Bài 5 · この町はどうですか <small>Thị trấn này thế nào? · 私の町</small>',
+   '<div class="kgr g2"><div class="kcd kb"><h3>Có thể</h3><ul class="ck"><li>Nói đơn giản cảm nhận về thị trấn mình đang sống</li><li>Hiểu người khác mô tả thị trấn của họ</li></ul></div>'
+   '<div class="kcd kp"><h3>Mẫu ngữ pháp</h3><ul class="ck"><li><span class="jp">〜で、〜／〜くて、〜</span> · nối hai câu</li><li><span class="jp">〜けど、〜</span> · nhưng</li><li><span class="jp">V-ることができます</span> · có thể làm</li></ul></div></div>')
+sec9('Bài 5', 'Từ vựng', 'ことば', 'Thị trấn như thế nào · bấm ô để hiện nghĩa', 8)
+dc5 = ''.join(
+    f'<div><img src="{DOCIMG(w)}"><span class="dl">{LET[i]}</span>'
+    f'<div class="wl" onclick="this.firstChild.style.visibility=&quot;visible&quot;"><div class="st" style="visibility:hidden"><div class="w">{w["wr"]}</div><div class="m">{html.escape(w["vi"])}</div></div></div></div>'
+    for i, w in enumerate(V[5]))
+sl('Từ vựng · Thị trấn <small>【どんな 町？】 · bấm ô để hiện từ và nghĩa</small>', DICSS + f'<div class="dic" style="grid-template-columns:repeat(6,1fr)">{dc5}</div>')
+kanji_slides(5)
+sl('Chữ Hán · Bài 5 <small>tổng hợp · đọc · Hán Việt · nghĩa</small>',
+   '<table class="tb2 ktb2"><tr><th>Chữ</th><th>On</th><th>Kun</th><th>Hán Việt</th><th>Nghĩa</th></tr>' + ''.join(
+       f'<tr><td class="jp" style="font-size:44px">{c}</td><td>{html.escape(chinfo(c)[1])}</td><td>{html.escape(chinfo(c)[2])}</td><td>{html.escape(chinfo(c)[0])}</td><td>{html.escape(chinfo(c)[3])}</td></tr>'
+       for c, _, _, _ in kanji_list(WORDS5)) + '</table>')
+sec9('Bài 5', 'Nghe hội thoại', 'かいわ', '4 người nói về thị trấn họ đang sống · 05-03 → 05-06', 12)
+ANS5 = [('05-03', 'c・a・f', 'にぎやか · 便利 · 緑が少ない'), ('05-04', 'g・k', '人がやさしい · 景色がきれい'), ('05-05', 'j・c・h', '都会 · にぎやか · 人が冷たい'), ('05-06', 'e・d・b', '緑が多い · 静か · 不便')]
+rows5 = ''.join(f'<figure class="pic" style="padding:8px 12px"><figcaption>Người {"①②③④"[i]}</figcaption>{LS(5, t)}'
+                f'<details style="font-size:24px;margin-top:6px"><summary style="cursor:pointer;color:#c42f66;font-weight:800">Đáp án</summary><div class="jp" style="font-size:34px;color:#0d5a8c;margin-top:4px">{a}</div><div class="st" style="font-size:22px">{v}</div></details></figure>'
+                for i, (t, a, v) in enumerate(ANS5))
+sl('Thị trấn của 4 người <small>05-03 → 05-06 · chọn từ a–k trong phần từ vựng · đáp án bấm xem</small>',
+   '<div class="g4" style="grid-template-columns:repeat(4,1fr)">' + rows5 + '</div>')
+sl('Điền từ · nối tính từ <small>形に注目 · nghe 05-07 (nếu có audio) rồi điền</small>',
+   '<div class="fill" style="font-size:31px;line-height:2">' + '<br>'.join([
+       J('とても にぎやか') + BL('で') + J('、便利です。'),
+       J('人も店も多') + BL('くて') + J('、にぎやかですね。'),
+       J('緑が多') + BL('くて') + J('、静か') + BL('で') + J('いいですね。')]) + '</div>'
+   '<div class="exp st" style="margin-top:14px">Quy tắc: danh từ / tính từ đuôi ナ → 〜で · tính từ đuôi イ → bỏ い + 〜くて.</div>')
+gslides(5, '❶')
+gslides(5, '❷')
+gslides(5, '❸')
+sl('Đọc đúng hay sai <small>ghi nhớ Bài 5 · nghe lại 05-03 → 05-06</small>',
+   '<div class="exp st">Nhớ mẫu: 〜で／〜くて để nối ý · 〜けど để nói ý trái ngược · 〜ことができます để nói có thể làm gì.</div>')
+sec9('Bài 5', 'Kết nối đề JFT', 'しけんにでる', 'Chủ đề thị trấn trong đề thi thật', 6)
+for i, (eid, qi) in enumerate([('jft-y3', 26), ('jft-f9', 24), ('jft-y5', 25)]):
+    exq(S, CR, eid, qi, f'Đề JFT {i + 1}', 'Nghe · thị trấn', bool(EXAMS[eid]['qs'][qi].get('au')))
+kanji_practice(5)
+
+# =================== BÀI 6 ===================
+sl('Bài 6 · バス停はどこですか <small>Bến xe buýt ở đâu ạ? · 道を聞く・教える</small>',
+   '<div class="kgr g2"><div class="kcd kb"><h3>Có thể</h3><ul class="ck"><li>Hỏi đường người khác và hiểu câu trả lời</li><li>Chỉ đường đơn giản với các chỉ dẫn trên bản đồ</li></ul></div>'
+   '<div class="kcd kp"><h3>Mẫu ngữ pháp</h3><ul class="ck"><li><span class="jp">〜に行きたいんですが…</span></li><li><span class="jp">V-て、〜</span> · làm rồi…</li><li><span class="jp">N1じゃなくて、N2</span> · không phải N1 mà là N2</li></ul></div></div>')
+sec9('Bài 6', 'Từ vựng', 'ことば', 'Những thứ có trên phố · cụm chỉ đường · bấm ô để hiện nghĩa', 10)
+img6 = [w for w in V[6] if w.get('img')]
+no6 = [w for w in V[6] if not w.get('img')]
+dc6 = ''.join(
+    f'<div><img src="{DOCIMG(w)}"><span class="dl">{LET[i]}</span>'
+    f'<div class="wl" onclick="this.firstChild.style.visibility=&quot;visible&quot;"><div class="st" style="visibility:hidden"><div class="w">{w["wr"]}</div><div class="m">{html.escape(w["vi"])}</div></div></div></div>'
+    for i, w in enumerate(img6[:10]))
+sl('Từ vựng · Trên phố <small>【町にあるもの】 · bấm ô để hiện từ và nghĩa</small>', DICSS + f'<div class="dic" style="grid-template-columns:repeat(5,1fr)">{dc6}</div>')
+dc6b = ''.join(
+    f'<div><img src="{DOCIMG(w)}"><span class="dl">{LET[i]}</span>'
+    f'<div class="wl" onclick="this.firstChild.style.visibility=&quot;visible&quot;"><div class="st" style="visibility:hidden"><div class="w">{w["wr"]}</div><div class="m">{html.escape(w["vi"])}</div></div></div></div>'
+    for i, w in enumerate(img6[10:]))
+sl('Từ vựng · Trên phố (tiếp) <small>bấm ô để hiện từ và nghĩa</small>', DICSS + f'<div class="dic" style="grid-template-columns:repeat(5,1fr)">{dc6b}</div>')
+sl('Chỉ đường <small>【道案内】 · nghe và chọn từ a–h (06-03, 06-04)</small>',
+   '<table class="tb2 ktb2"><tr><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>f</th><th>g</th><th>h</th></tr>'
+   '<tr><td>まっすぐ行く<br><small>đi thẳng</small></td><td>左に曲がる<br><small>rẽ trái</small></td><td>右に曲がる<br><small>rẽ phải</small></td><td>道を渡る<br><small>băng qua đường</small></td>'
+   '<td>橋を渡る<br><small>qua cầu</small></td><td>1つ目の角<br><small>góc thứ nhất</small></td><td>2つ目の角<br><small>góc thứ hai</small></td><td>3つ目の角<br><small>góc thứ ba</small></td></tr></table>'
+   + NOAU('06-03 · 06-04'))
+kanji_slides(6)
+sl('Chữ Hán · Bài 6 <small>tổng hợp · đọc · Hán Việt · nghĩa</small>',
+   '<table class="tb2 ktb2"><tr><th>Chữ</th><th>On</th><th>Kun</th><th>Hán Việt</th><th>Nghĩa</th></tr>' + ''.join(
+       f'<tr><td class="jp" style="font-size:44px">{c}</td><td>{html.escape(chinfo(c)[1])}</td><td>{html.escape(chinfo(c)[2])}</td><td>{html.escape(chinfo(c)[0])}</td><td>{html.escape(chinfo(c)[3])}</td></tr>'
+       for c, _, _, _ in kanji_list(WORDS6)) + '</table>')
+sec9('Bài 6', 'Nghe chỉ đường', 'みち', 'Hỏi đường đến 4 nơi trên bản đồ · 06-05 → 06-08', 12)
+ANS6 = [('06-05', 'd', 'Bến xe buýt'), ('06-06', 'b', 'Bưu điện'), ('06-07', 'c', 'Bách hóa Marui'), ('06-08', 'a', 'Bảo tàng khoa học')]
+rows6 = ''.join(f'<figure class="pic" style="padding:8px 12px"><figcaption>{"①②③④"[i]} · {v}</figcaption>{LS(6, t)}'
+                f'<details style="font-size:24px;margin-top:6px"><summary style="cursor:pointer;color:#c42f66;font-weight:800">Đáp án</summary><div class="jp" style="font-size:34px;color:#0d5a8c;margin-top:4px">{a}</div></details></figure>'
+                for i, (t, a, v) in enumerate(ANS6))
+sl('Nơi cần đến ① – ④ <small>bản đồ trong sách (a–d) · nghe 06-05 → 06-08 · đáp án bấm xem</small>',
+   '<div class="g4" style="grid-template-columns:repeat(4,1fr)">' + rows6 + '</div>')
+sl('Điền từ · hội thoại hỏi đường <small>形に注目 · 06-09 (nếu có audio) rồi điền</small>',
+   '<div class="fill" style="font-size:30px;line-height:1.95">' + '<br>'.join([
+       J('バス停は') + BL('どこ') + J('ですか？'),
+       J('郵便局は') + BL('どう') + J('行ったらいいですか？'),
+       J('マルイチデパートに行') + BL('きたいんですが……') + J('。'),
+       J('この道をまっすぐ') + BL('行って') + J('、2つ目の信号を左に') + BL('曲がって') + J('ください。'),
+       J('1つ目') + BL('じゃなくて') + J('、2つ目です。')]) + '</div>'
+   '<div class="exp st" style="margin-top:12px">Đáp án: どこ ／ どう ／ きたいんですが…… ／ 行って・曲がって ／ じゃなくて</div>')
+gslides(6, '❶')
+gslides(6, '❷')
+gslides(6, '❸')
+sec9('Bài 6', 'Kết nối đề JFT', 'しけんにでる', 'Hỏi đường và tìm nơi trong đề thi thật', 6)
+for i, (eid, qi) in enumerate([('jft-f7', 31), ('jft-y5', 26)]):
+    exq(S, CR, eid, qi, f'Đề JFT {i + 1}', 'Nghe · tìm nơi', bool(EXAMS[eid]['qs'][qi].get('au')))
+kanji_practice(6)
+
+# ===== Tổng kết
+sl('Tổng kết buổi 9', '<div class="kgr g2"><div class="kcd kb"><h3>Bài 5</h3><ul class="ck"><li>〜で／〜くて（nối tính từ）</li><li>〜けど（nhưng）</li><li>〜ことができます（có thể）</li><li>Từ: 便利・不便・静か・緑・田舎・都会</li></ul></div>'
+   '<div class="kcd kp"><h3>Bài 6</h3><ul class="ck"><li>〜んですが…（hoàn cảnh, nhờ vả）</li><li>V-て、〜（chỉ đường theo thứ tự）</li><li>N1じゃなくて、N2（đính chính）</li><li>Từ: 信号・交差点・角・橋・郵便局</li></ul></div></div>')
+S.append(f'''<section class="slide dark"><div class="cover"><img class="lg" src="{LOGO}"><div class="kk">おつかれさまでした！</div><h1>Hết buổi 9<br><span>Buổi sau: 初級1 第7課</span></h1><p>この町はどうですか · バス停はどこですか</p></div>{CR}</section>''')
+
+used = set(''.join(w for w,_,_ in WORDS5+WORDS6)) | set(MAN) | set(DOCCH)
+out = (HEAD2.replace('<title>Kính ngữ trong JFT-Basic</title>', '<title>Lớp cơ bản · Buổi 9 · いろどり 初級1 第5課・第6課</title>') + ''.join(S)
+       + '<script>window.KVG=' + json.dumps({c: KVG[c] for c in used if c in KVG}, ensure_ascii=False, separators=(',', ':')) + '</script>' + KVGJS + TAIL + VSTEP + '''<script>window.cloudMix=s=>{const w=s.querySelector('.clw');const a=[...w.children];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a.forEach(x=>{x.classList.remove('on','sh');w.appendChild(x)});
+const n=a.map((_,i)=>i+1);for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}a.forEach((x,i)=>x.querySelector('i').textContent=n[i])};
+(()=>{const _st=step;step=function(){const s=S[cur];const w=s&&s.querySelector('.clw.ckv');if(w){const h=w.querySelector('.cld:not(.sh)');if(h){h.classList.add('sh');return}}_st()}})();
+(()=>{const _st2=step;step=function(){const s=S[cur];const w=s&&s.querySelector('.rvw');if(w){const h=w.querySelector('.rv:not(.sh)');if(h){h.classList.add('sh');return}}_st2()}})();
+document.querySelectorAll('.clw').forEach(w=>{cloudMix(w.closest('.slide'));w.querySelectorAll('.cld').forEach(c=>c.onclick=e=>{e.stopPropagation();c.classList.toggle('on')})});</script>''')
+open(R + 'public/tailieu/Buoi09_Shokyu1_Bai05_06.html', 'w').write(out)
+print(len(S), 'slides', len(out) // 1024, 'KB')
+
