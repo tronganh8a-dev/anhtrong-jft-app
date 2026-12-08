@@ -309,7 +309,7 @@
 
 </section>
 </div></div>
-<div id="bar"><button id="pv" aria-label="Lùi">‹</button><span id="n"></span><button id="nx" aria-label="Tiếp">›</button><button id="fs" aria-label="Toàn màn hình">⛶</button></div>
+<style>#bar{display:none!important}</style><div id="bar"><button id="pv" aria-label="Lùi">‹</button><span id="n"></span><button id="nx" aria-label="Tiếp">›</button><button id="fs" aria-label="Toàn màn hình">⛶</button></div>
 <script>
 const W=[...document.querySelectorAll('.w')];let cur=0,step=0;
 const N=w=>{let m=0;w.querySelectorAll('[data-build-out],[data-build-in]').forEach(e=>{const k=parseInt((e.dataset.buildOut||e.dataset.buildIn).split(' ')[1])||1;if(k>m)m=k});return m};
