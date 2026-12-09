@@ -371,6 +371,26 @@ body.nofuri.reveal-on .slide.on .tg rt{visibility:visible}
 #help .in{background:#fff;color:#17222c;border-radius:14px;padding:26px 34px;font:500 16px var(--vi);line-height:1.9;max-width:92vw}
 #help b{display:inline-block;min-width:110px;font-weight:700}
 @media (prefers-reduced-motion:reduce){#bar,#ctrl{transition:none}}
+
+#pl{position:fixed;left:18px;bottom:14px;z-index:9;display:flex;gap:8px;align-items:center;background:#ffffffee;border:1px solid #c9d3da;border-radius:10px;padding:6px 10px;font:700 13px var(--vi);color:#17222c}
+#pl button{font:700 13px var(--vi);background:#fff;color:#17222c;border:1px solid #c9d3da;border-radius:8px;padding:6px 10px;cursor:pointer;min-width:38px}
+#pl input[type=range]{width:360px;accent-color:#0d5a8c;cursor:pointer}
+#pl .nm{color:#0d5a8c;min-width:44px}
+#pl .tm{font-variant-numeric:tabular-nums;min-width:96px;color:#5a6873}
+#pn{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:6px;align-items:center;background:#ffffffee;border:1px solid #c9d3da;border-radius:10px;padding:6px 10px;font:700 13px var(--vi);color:#17222c}
+#pn button{font:700 13px var(--vi);background:#fff;color:#17222c;border:1px solid #c9d3da;border-radius:8px;padding:6px 10px;cursor:pointer}
+#pn button[aria-pressed="true"]{background:#0d5a8c;color:#fff;border-color:#0d5a8c}
+#pn .cs{display:inline-flex;gap:5px;margin:0 4px}
+#pn .cs i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #9aa8b3;cursor:pointer;display:inline-block}
+#pn .cs i[aria-pressed="true"]{box-shadow:0 0 0 2px #0d2b40}
+#ink{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:8;overflow:visible}
+#ink{pointer-events:none}
+#ink *{pointer-events:none}
+#ink.on{cursor:crosshair;pointer-events:auto}
+#ink.on *{pointer-events:auto}
+#ink.er{cursor:cell}
+#ink.er path{pointer-events:stroke}
+#ctrl button[aria-pressed="true"]{background:#c42f66;border-color:#c42f66;color:#fff}
 </style>
 </head>
 <body>
@@ -704,7 +724,7 @@ body.nofuri.reveal-on .slide.on .tg rt{visibility:visible}
 <div class="mid"><h1 class="bi"><span class="jp">おつかれさまでした！</span><span class="vi">Cảm ơn cả lớp — hẹn gặp ở Bài 8</span></h1></div>
 <div class="bot"><span><ruby>出典<rt>しゅってん</rt></ruby>：<ruby>国際<rt>こくさい</rt></ruby><ruby>交流<rt>こうりゅう</rt></ruby><ruby>基金<rt>ききん</rt></ruby>『いろどり <ruby>生活<rt>せいかつ</rt></ruby>の<ruby>日本語<rt>にほんご</rt></ruby>』<ruby>初級<rt>しょきゅう</rt></ruby>1 <ruby>第<rt>だい</rt></ruby>7<ruby>課<rt>か</rt></ruby>。<ruby>本文<rt>ほんぶん</rt></ruby>・イラスト・<ruby>音声<rt>おんせい</rt></ruby>の<ruby>著作権<rt>ちょさくけん</rt></ruby>は<ruby>国際<rt>こくさい</rt></ruby><ruby>交流<rt>こうりゅう</rt></ruby><ruby>基金<rt>ききん</rt></ruby>に<ruby>帰属<rt>きぞく</rt></ruby>します。</span><span>© 2026 Anh Trọng Dạy JFT</span></div>
 </section>
-</div></div>
+<svg id="ink" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
 <div id="ctrl">
 <span class="cnt" id="cnt">1 / 28</span>
 <button id="bPrev" title="Slide trước (←)" type="button">◀</button>
@@ -713,9 +733,12 @@ body.nofuri.reveal-on .slide.on .tg rt{visibility:visible}
 <button aria-pressed="true" id="bVi" title="Tiếng Việt (V)" type="button">Tiếng Việt</button>
 <button aria-pressed="true" id="bFuri" title="Furigana (F)" type="button">ふりがな</button>
 <button id="bSpeed" title="Tốc độ audio" type="button">1.0×</button>
+<button aria-pressed="false" id="bPen" title="Bút giảng (B)" type="button">✎ Bút</button>
 <button id="bFull" title="Toàn màn hình (Z)" type="button">⛶</button>
 <button id="bHelp" title="Phím tắt (?)" type="button">?</button>
 </div>
+<div id="pl" hidden><button id="plB" title="Lùi 5 giây (J)" type="button">−5s</button><button id="plP" title="Phát / dừng" type="button">▶</button><button id="plF" title="Tới 5 giây (L)" type="button">+5s</button><input id="plR" type="range" min="0" max="1000" value="0" aria-label="Tua audio"><span class="tm" id="plT">0:00 / 0:00</span><span class="nm" id="plN"></span><button id="plX" title="Đóng audio" type="button">✕</button></div>
+<div id="pn" hidden><button data-t="pen" aria-pressed="true" type="button">✎ Bút</button><button data-t="hl" aria-pressed="false" type="button">▬ Tô sáng</button><button data-t="erase" aria-pressed="false" type="button">⌫ Tẩy</button><span class="cs"><i data-c="#c42f66" aria-pressed="true" style="background:#c42f66"></i><i data-c="#0d5a8c" aria-pressed="false" style="background:#0d5a8c"></i><i data-c="#1b1b1b" aria-pressed="false" style="background:#1b1b1b"></i><i data-c="#1f7a4d" aria-pressed="false" style="background:#1f7a4d"></i></span><button id="pnU" type="button">↶ Hoàn tác</button><button id="pnC" type="button">Xoá trang</button><button id="pnX" title="Tắt bút (Esc)" type="button">✕</button></div>
 <div hidden="" id="help"><div class="in">
 <div><b>← → / Space</b>Chuyển slide (bút trình chiếu cũng dùng được)</div>
 <div><b>A</b>Hiện / ẩn đáp án của slide đang chiếu</div>
@@ -763,15 +786,37 @@ body.nofuri.reveal-on .slide.on .tg rt{visibility:visible}
   /* audio */
   var audio=new Audio(); var cur=null; var rates=[1,0.8,0.6]; var ri=0;
   function reset(b){if(!b)return;b.classList.remove('playing');var p=b.querySelector('.pg');if(p)p.style.width='0'}
-  function stop(){audio.pause();reset(cur);cur=null}
+  function stop(){audio.pause();reset(cur);cur=null;plHide()}
   function play(b){
     var src=AUD[b.getAttribute('data-t')];
     if(cur===b){ if(audio.paused){audio.play().catch(function(){});b.classList.add('playing')}else{audio.pause();b.classList.remove('playing')} return }
-    stop(); cur=b; audio.src=src; audio.playbackRate=rates[ri];
+    stop(); cur=b; audio.src=src; audio.playbackRate=rates[ri]; plShow(b);
     audio.play().then(function(){b.classList.add('playing')}).catch(function(){b.classList.remove('playing')}); b.classList.add('playing');
   }
   audio.addEventListener('timeupdate',function(){if(!cur||!audio.duration)return;cur.querySelector('.pg').style.width=(audio.currentTime/audio.duration*100)+'%'});
   audio.addEventListener('ended',function(){reset(cur);cur=null});
+  /* tua audio: thanh tua, lùi/tới 5 giây, phím J / L */
+  var plEl=document.getElementById('pl'), plR=document.getElementById('plR'), plT=document.getElementById('plT'), plN=document.getElementById('plN'), plP=document.getElementById('plP');
+  function fmt(t){if(!isFinite(t)||t<0)t=0;var m=Math.floor(t/60),s2=Math.floor(t%60);return m+':'+(s2<10?'0':'')+s2}
+  function plShow(b){plEl.hidden=false;plN.textContent=b.getAttribute('data-t');plR.value=0;plT.textContent='0:00 / 0:00';plP.textContent='❚❚'}
+  function plHide(){plEl.hidden=true}
+  function plSync(){if(!cur)return;var d=audio.duration;if(d&&isFinite(d)){plR.value=Math.round(audio.currentTime/d*1000);plT.textContent=fmt(audio.currentTime)+' / '+fmt(d)}plP.textContent=audio.paused?'▶':'❚❚'}
+  function back5(){if(cur)audio.currentTime=Math.max(0,audio.currentTime-5)}
+  function fwd5(){if(cur&&audio.duration&&isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,audio.currentTime+5)}
+  audio.addEventListener('timeupdate',plSync);
+  audio.addEventListener('play',plSync);
+  audio.addEventListener('pause',plSync);
+  audio.addEventListener('loadedmetadata',plSync);
+  plR.addEventListener('input',function(){if(cur&&audio.duration&&isFinite(audio.duration))audio.currentTime=plR.value/1000*audio.duration});
+  plP.onclick=function(){if(!cur)return;if(audio.paused){audio.play().catch(function(){})}else{audio.pause()}};
+  document.getElementById('plB').onclick=back5;
+  document.getElementById('plF').onclick=fwd5;
+  document.getElementById('plX').onclick=function(){stop()};
+  document.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey||!cur)return;
+    if(e.key==='j'||e.key==='J'){e.preventDefault();back5()}
+    else if(e.key==='l'||e.key==='L'){e.preventDefault();fwd5()}
+  });
   document.addEventListener('click',function(e){var b=e.target.closest('.au');if(b){play(b);return}});
   document.getElementById('bPrev').onclick=function(){show(i-1)};
   document.getElementById('bNext').onclick=function(){show(i+1)};
@@ -811,5 +856,59 @@ body.nofuri.reveal-on .slide.on .tg rt{visibility:visible}
 })();
 </script>
 
+<script>
+/* bút giảng trên slide: nét lưu theo từng slide, mất khi tải lại trang */
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.getElementById('ink'), pn=document.getElementById('pn'), bPen=document.getElementById('bPen');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var on=false, tool='pen', col='#c42f66', cur=-1, drawing=null, erasing=false;
+  function grp(i){var g=svg.querySelector('g[data-i="'+i+'"]');if(!g){g=document.createElementNS(NS,'g');g.setAttribute('data-i',i);svg.appendChild(g)}return g}
+  function curIdx(){for(var k=0;k<slides.length;k++){if(slides[k].classList.contains('on'))return k}return 0}
+  function sync(){var c=curIdx();if(c===cur)return;cur=c;var gs=svg.querySelectorAll('g');for(var j=0;j<gs.length;j++){gs[j].style.display=(+gs[j].getAttribute('data-i')===cur)?'':'none'}grp(cur).style.display=''}
+  setInterval(sync,120);
+  function pt(e){var m=svg.getScreenCTM();var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse())}
+  function setPen(v){
+    on=v; svg.classList.toggle('on',on); svg.classList.toggle('er',on&&tool==='erase');
+    pn.hidden=!on; bPen.setAttribute('aria-pressed',on?'true':'false');
+  }
+  function setTool(t){
+    tool=t; svg.classList.toggle('er',on&&tool==='erase');
+    pn.querySelectorAll('[data-t]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===t?'true':'false')});
+  }
+  function setCol(c){col=c;pn.querySelectorAll('.cs i').forEach(function(i){i.setAttribute('aria-pressed',i.getAttribute('data-c')===c?'true':'false')});if(tool==='erase')setTool('pen')}
+  function undo(){var g=grp(cur);if(g.lastElementChild)g.removeChild(g.lastElementChild)}
+  function clearPage(){grp(cur).innerHTML=''}
+  svg.addEventListener('pointerdown',function(e){
+    if(!on)return;
+    if(tool==='erase'){erasing=true;if(e.target.tagName==='path')grp(cur).removeChild(e.target);return}
+    var p=pt(e);var el=document.createElementNS(NS,'path');
+    var hl=tool==='hl';
+    el.setAttribute('d','M'+p.x.toFixed(1)+' '+p.y.toFixed(1));
+    el.setAttribute('fill','none');el.setAttribute('stroke-linecap','round');el.setAttribute('stroke-linejoin','round');
+    el.setAttribute('stroke-width',hl?34:7);
+    el.setAttribute('stroke',hl?'#ffe04a':col);
+    if(hl)el.setAttribute('opacity','.45');
+    grp(cur).appendChild(el);drawing=el;
+    try{svg.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  svg.addEventListener('pointermove',function(e){
+    if(tool==='erase'){if(erasing&&e.target.tagName==='path'&&e.target.parentNode)e.target.parentNode.removeChild(e.target);return}
+    if(!drawing)return;var p=pt(e);drawing.setAttribute('d',drawing.getAttribute('d')+' L'+p.x.toFixed(1)+' '+p.y.toFixed(1));
+  });
+  window.addEventListener('pointerup',function(){drawing=null;erasing=false});
+  bPen.onclick=function(){setPen(!on)};
+  pn.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){setTool(b.getAttribute('data-t'))}});
+  pn.querySelectorAll('.cs i').forEach(function(i){i.onclick=function(){setCol(i.getAttribute('data-c'));setTool('pen')}});
+  document.getElementById('pnU').onclick=undo;
+  document.getElementById('pnC').onclick=clearPage;
+  document.getElementById('pnX').onclick=function(){setPen(false)};
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey){if((e.key==='z'||e.key==='Z')&&on){e.preventDefault();undo()}return}
+    if(e.key==='b'||e.key==='B'){setPen(!on)}
+    else if(e.key==='Escape'&&on){setPen(false)}
+  });
+})();
+</script>
 </body>
 </html>
