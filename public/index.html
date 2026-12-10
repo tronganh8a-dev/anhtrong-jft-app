@@ -928,7 +928,7 @@ main{min-width:0;max-width:1180px;width:100%;background:#fff;border-radius:30px;
 .hpic{min-height:440px}
 @media (max-width:760px){.toplbl,.topmenu{display:none}}
 
-.hero{display:block;position:relative;min-height:600px;padding:0;overflow:hidden;color:#fff;background:radial-gradient(640px 460px at 8% 12%,#f6b6d6 0,rgba(246,182,214,0) 70%),radial-gradient(700px 520px at 92% 8%,#a9c4f5 0,rgba(169,196,245,0) 70%),radial-gradient(620px 520px at 85% 100%,#c9a7ef 0,rgba(201,167,239,0) 70%),radial-gradient(560px 420px at 40% 100%,#fde6a2 0,rgba(253,230,162,0) 68%),linear-gradient(135deg,#9d8be6 0%,#b99fe9 45%,#d7aee6 100%);border:0;box-shadow:none;border-radius:30px}
+.hero{display:block;position:relative;min-height:660px;padding:0;overflow:hidden;color:#fff;background:radial-gradient(640px 460px at 8% 12%,#f6b6d6 0,rgba(246,182,214,0) 70%),radial-gradient(700px 520px at 92% 8%,#a9c4f5 0,rgba(169,196,245,0) 70%),radial-gradient(620px 520px at 85% 100%,#c9a7ef 0,rgba(201,167,239,0) 70%),radial-gradient(560px 420px at 40% 100%,#fde6a2 0,rgba(253,230,162,0) 68%),linear-gradient(135deg,#9d8be6 0%,#b99fe9 45%,#d7aee6 100%);border:0;box-shadow:none;border-radius:30px}
 .hero::after{display:none}
 .hero > .topmenu{position:absolute;top:22px;left:24px;right:24px;margin:0;z-index:3;box-shadow:0 8px 24px rgba(60,30,90,.12)}
 .hero .ht{position:absolute;left:44px;top:150px;width:46%;padding:0;z-index:2}
@@ -952,7 +952,7 @@ main{min-width:0;max-width:1180px;width:100%;background:#fff;border-radius:30px;
 .hcard b,.hvid b{display:block;font-size:20px;margin:4px 0 6px;color:#2a1f4a}
 .hcard p{margin:0 0 14px;font-size:14px;color:#5b5570}
 .hcard .hb,.hvid .hb{padding:9px 16px;font-size:14px}
-.hfx{min-height:92px;margin:6px 0 12px}
+.hfx{min-height:120px;margin:6px 0 12px}
 .hfx .hff{display:block}.hfx .hfv{display:none}
 .hcard.flip .hff{display:none}.hcard.flip .hfv{display:block}
 .hfx .jp{display:block;font-size:30px;font-weight:700;line-height:1.3;color:#2a1f4a}
@@ -961,6 +961,9 @@ main{min-width:0;max-width:1180px;width:100%;background:#fff;border-radius:30px;
 .hfa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .hfa .hb{padding:8px 14px;font-size:13px}
 .hfall{font-size:13px;color:#7a6fa0;margin-left:auto;text-decoration:underline}
+.hfx .hex{display:block;margin-top:10px;font-size:15px;line-height:1.5;color:#2a1f4a}
+.hfx .hex .jp{font-size:15px;font-weight:600;display:inline;color:#2a1f4a}
+@media (min-width:761px){.hero .cta{display:none}}
 .hvid{position:absolute;right:24px;bottom:24px;width:330px;display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.94);color:#2a1f4a;border-radius:24px;padding:12px;z-index:2;box-shadow:0 14px 34px rgba(40,20,80,.18)}
 .hvid img{width:110px;height:84px;object-fit:cover;border-radius:16px;flex:none}
 .hvid div{min-width:0}
@@ -2036,8 +2039,9 @@ setInterval(ck,60000);document.addEventListener('visibilitychange',()=>{if(!docu
 (function(){const fc=document.getElementById('hfc');if(!fc||!window.VOCAB||!VOCAB.words)return;const W=VOCAB.words.filter(w=>w.h&&w.v);if(!W.length)return;
 const F=document.getElementById('hfFront'),B=document.getElementById('hfBack');
 function show(){const w=W[Math.floor(Math.random()*W.length)];fc.classList.remove('flip');
-F.innerHTML=`<span class="jp">${rb(esc(w.h))}</span>${w.y&&w.y!==w.h?`<small>${esc(w.y)}</small>`:''}`;
-B.innerHTML=`<b>${esc(w.v)}</b>${w.hv?`<small>${esc(w.hv)}</small>`:''}`}
+const e=(w.x!=null&&VOCAB.ex&&VOCAB.ex[w.x])||null;
+F.innerHTML=`<span class="jp">${rb(esc(w.h))}</span>${w.y&&w.y!==w.h?`<small>${esc(w.y)}</small>`:''}${e?`<div class="hex"><span class="jp">${rb(esc(e[0]))}</span></div>`:''}`;
+B.innerHTML=`<b>${esc(w.v)}</b>${w.hv?`<small>${esc(w.hv)}</small>`:''}${e&&e[1]?`<div class="hex">${esc(e[1])}</div>`:''}`}
 document.getElementById('hfFlip').addEventListener('click',()=>fc.classList.toggle('flip'));
 document.getElementById('hfNext').addEventListener('click',show);show()})();
 </script>
