@@ -279,7 +279,7 @@ s = s.replace('</body>', "<script>(()=>{const H=" + json.dumps(DHV_HTML, ensure_
               "const re=window.renderExams;if(typeof re==='function')window.renderExams=function(){const r=re.apply(this,arguments);put();return r};put()})()</script>\n</body>", 1)
 s = s.replace('</body>', RL_JS + '</body>', 1)   # 23/11: khoá phần Đọc hiểu Đề 2, Đề 3
 # 21/11: tab "Học Gino" — link bản dùng thử của 5 ngành (tên worker lấy theo check-runs: gino-khachsan-trial, gino-vesinhtoanha-trial, gino-cbtp-app/trial, gino-xaydung/trial, gino-butsuryu-app/trial)
-GINO = [('Khách sạn', '宿泊', 'https://gino-khachsan-trial.tronganh8a.workers.dev/', '#0d7d4d', 'ks.jpg'),
+GINO = [('Khách sạn', '宿泊', 'https://khachsan.anhtrongtokuteigino.com/trial/', '#0d7d4d', 'ks.jpg'),
         ('Vệ sinh toà nhà', 'ビルクリーニング', 'https://gino-vesinhtoanha-trial.tronganh8a.workers.dev/', '#0d5a8c', 'vstn.jpg'),
         ('Chế biến thực phẩm', '飲食料品製造業', 'https://gino-cbtp-app.tronganh8a.workers.dev/trial/', '#c26a00', 'cbtp.jpg'),
         ('Xây dựng', '建設 · 土木・建築・ライフライン', 'https://gino-xaydung.tronganh8a.workers.dev/trial/', '#5b5f66', 'xd.jpg'),
