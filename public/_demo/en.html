@@ -957,14 +957,20 @@ main{min-width:0;max-width:1180px;width:100%;background:#fff;border-radius:30px;
 .hvid div{min-width:0}
 .hvid b{font-size:16px;margin:2px 0 8px}
 .hvid .hb{background:#2a1f4a;color:#fff}
-@media (max-width:1100px){.hero .ht{width:52%}.hst{width:210px}.hpic .tp{right:6%}.hvid{width:290px}}
+@media (max-width:1100px){.hero .ht{width:52%}.hst{width:210px}.hpic .tp{right:6%}.hbooks{transform:scale(.9);transform-origin:right bottom}}
+.hbooks{position:absolute;right:30px;bottom:26px;width:330px;height:180px;z-index:2;pointer-events:none}
+.hbooks img{position:absolute;bottom:0;width:116px;height:auto;border-radius:8px;box-shadow:0 16px 28px rgba(40,20,80,.3);transform-origin:50% 100%}
+.hbooks img:nth-child(1){left:0;transform:rotate(-7deg)}
+.hbooks img:nth-child(2){left:72px;transform:rotate(-2.5deg)}
+.hbooks img:nth-child(3){left:144px;transform:rotate(2.5deg)}
+.hbooks img:nth-child(4){left:214px;transform:rotate(7deg)}
 @media (max-width:760px){
   .hero{min-height:0;display:block;border-radius:22px}
   .hero > .topmenu{display:none}
   .hero .ht{position:static;width:auto;padding:26px 22px 8px}
   .hpic{position:relative;height:340px;inset:auto}
   .hpic .tp{right:50%;transform:translateX(50%);height:100%}
-  .hst,.hcard,.hvid{display:none}
+  .hst,.hcard,.hvid,.hbooks{display:none}
 }
 </style>
 <style>
@@ -1080,7 +1086,7 @@ main{min-width:0;max-width:1180px;width:100%;background:#fff;border-radius:30px;
       <div class="by"><img class="mk" src="app/media/brand/logo-mark.svg" alt=""><span>cùng <b>Anh Trọng Dạy JFT</b></span></div>
       <div class="cta"><button class="hb pri" data-go="learn" type="button">Bắt đầu học <span>→</span></button><button class="hb" data-go="exam" type="button">Làm đề thi thử</button></div>
     </div>
-    <div class="hpic"><img class="tp" src="app/media/gino/gv_chan_dung.jpg" alt="Thầy Trọng Anh"><div class="hst"><div><b>JLPT N1</b></div><div><b>Tốt nghiệp xuất sắc</b><small>ĐH Hà Nội</small></div><div><b>Học bổng MEXT</b><small>ĐH Giáo dục Osaka</small></div><div><b>5 năm</b><small>giảng dạy tiếng Nhật</small></div></div><div class="hcard"><small>Học mỗi ngày</small><b>Từ vựng theo bài</b><p>Flashcard, trọng âm, audio và ví dụ theo giáo trình いろどり.</p><button class="hb pri" data-go="vocab" type="button">Ôn từ vựng →</button></div><div class="hvid"><img src="app/media/cover/s1.jpg" alt=""><div><small>Video bài giảng</small><b>Xem bài giảng theo buổi</b><button class="hb" data-go="video" type="button">Mở video ↗</button></div></div></div>
+    <div class="hpic"><img class="tp" src="app/media/gino/gv_chan_dung.jpg" alt="Thầy Trọng Anh"><div class="hst"><div><b>JLPT N1</b></div><div><b>Tốt nghiệp xuất sắc</b><small>ĐH Hà Nội</small></div><div><b>Học bổng MEXT</b><small>ĐH Giáo dục Osaka</small></div><div><b>5 năm</b><small>giảng dạy tiếng Nhật</small></div></div><div class="hcard"><small>Học mỗi ngày</small><b>Từ vựng theo bài</b><p>Flashcard, trọng âm, audio và ví dụ theo giáo trình いろどり.</p><button class="hb pri" data-go="vocab" type="button">Ôn từ vựng →</button></div><div class="hbooks" aria-label="Giáo trình いろどり"><img src="app/media/cover/nyumon.jpg" alt="いろどり 入門"><img src="app/media/cover/s1.jpg" alt="いろどり 初級1"><img src="app/media/cover/s2.jpg" alt="いろどり 初級2"><img src="app/media/cover/sc.jpg" alt="いろどり 初中級"></div></div>
   </div>
   <div class="card tdc" id="tdCard"></div>
   <a class="promo" href="https://www.facebook.com/anh.trongg.2024/" target="_blank" rel="noopener">
