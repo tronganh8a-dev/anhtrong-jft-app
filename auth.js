@@ -180,7 +180,8 @@ h1 mark{background:#fde9a0;color:#2a1f4a;padding:0 10px;border-radius:8px;font-s
 .by{display:flex;align-items:center;gap:12px;font-size:17px}
 .by .mk{background:#fff;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;flex:none}
 .by .mk img{width:28px;height:28px}
-.books{position:absolute;left:0;right:0;bottom:0;height:250px;pointer-events:none}
+.face{position:absolute;right:-8px;bottom:-6px;width:300px;height:300px;object-fit:contain;z-index:0;filter:drop-shadow(0 18px 24px rgba(30,15,60,.3));pointer-events:none}
+.books{position:absolute;left:0;right:0;bottom:0;height:250px;pointer-events:none;z-index:1}
 .books img{position:absolute;bottom:26px;width:122px;height:auto;border-radius:8px;box-shadow:0 16px 28px rgba(40,20,80,.3);transform-origin:50% 100%}
 .books img:nth-child(1){left:40px;transform:rotate(-7deg)}
 .books img:nth-child(2){left:120px;transform:rotate(-2.5deg)}
@@ -212,6 +213,7 @@ small.cr{display:block;margin-top:24px;color:#8a84a0;font-size:11.5px;text-align
  .kick{font-size:11px;letter-spacing:.08em;white-space:nowrap}
  h1{font-size:36px;margin:14px 0 12px}
  .by{font-size:15px}
+ .face{width:190px;height:190px;right:-54px;bottom:4px}
  .books{position:relative;left:auto;right:auto;bottom:auto;height:170px;margin-top:18px}
  .books img{width:86px;bottom:14px}
  .books img:nth-child(1){left:18px}.books img:nth-child(2){left:76px}.books img:nth-child(3){left:134px}.books img:nth-child(4){left:192px}
@@ -225,6 +227,7 @@ small.cr{display:block;margin-top:24px;color:#8a84a0;font-size:11.5px;text-align
   <h1>Học và Luyện thi <mark>JFT</mark></h1>
   <div class="by"><span class="mk"><img src="/app/media/brand/logo-mark.svg" alt=""></span><span>cùng <b>Anh Trọng Dạy JFT</b></span></div>
  </div>
+ <img class="face" src="/app/media/gino/gv_cutout.webp" alt="Thầy Trọng Anh">
  <div class="books" aria-hidden="true"><img src="/app/media/cover/nyumon.jpg" alt=""><img src="/app/media/cover/s1.jpg" alt=""><img src="/app/media/cover/s2.jpg" alt=""><img src="/app/media/cover/sc.jpg" alt=""></div>
 </section>
 <main>
