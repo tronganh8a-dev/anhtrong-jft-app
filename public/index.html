@@ -899,6 +899,16 @@ main{min-width:0;max-width:1180px;width:100%;background:#fff;border-radius:30px;
   .hero{padding:22px 20px;border-radius:22px}
   #dgT{bottom:88px}
 }
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:stretch;min-height:360px;padding:0;overflow:hidden}
+.hero .ht{padding:34px 0 34px 34px;align-self:center}
+.hpic{position:relative;height:100%;min-height:360px}
+.hpic .tp{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom right}
+.hst{position:absolute;left:8px;bottom:14px;right:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hst div{background:rgba(255,255,255,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:16px;padding:10px 12px;color:#1f2430}
+.hst b{display:block;font-size:14px;line-height:1.2}.hst small{display:block;font-size:11.5px;color:#4a5562;line-height:1.3}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.hpic{display:none}.hero .ht{padding:24px}}
+@media (max-width:760px){.hero{min-height:0}.hero .ht{padding:22px 20px}}
 </style>
 </head>
 <body>
@@ -935,7 +945,7 @@ main{min-width:0;max-width:1180px;width:100%;background:#fff;border-radius:30px;
       <div class="by"><img class="mk" src="app/media/brand/logo-mark.svg" alt=""><span>cùng <b>Anh Trọng Dạy JFT</b></span></div>
       <div class="cta"><button class="hb pri" data-go="learn" type="button">Bắt đầu học <span>→</span></button><button class="hb" data-go="exam" type="button">Làm đề thi thử</button></div>
     </div>
-    <div class="covers" aria-hidden="true"><img src="app/media/cover/nyumon.jpg" alt=""><img src="app/media/cover/s1.jpg" alt=""><img src="app/media/cover/s2.jpg" alt=""><img src="app/media/cover/sc.jpg" alt=""></div>
+    <div class="hpic"><img class="tp" src="app/media/gino/gv.jpg" alt="Thầy Trọng Anh"><div class="hst"><div><b>JLPT N1</b></div><div><b>Tốt nghiệp xuất sắc</b><small>ĐH Hà Nội</small></div><div><b>Học bổng MEXT</b><small>ĐH Giáo dục Osaka</small></div><div><b>5 năm</b><small>giảng dạy tiếng Nhật</small></div></div></div>
   </div>
   <div class="card tdc" id="tdCard"></div>
   <a class="promo" href="https://www.facebook.com/anh.trongg.2024/" target="_blank" rel="noopener">
