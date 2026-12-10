@@ -952,6 +952,15 @@ main{min-width:0;max-width:1180px;width:100%;background:#fff;border-radius:30px;
 .hcard b,.hvid b{display:block;font-size:20px;margin:4px 0 6px;color:#2a1f4a}
 .hcard p{margin:0 0 14px;font-size:14px;color:#5b5570}
 .hcard .hb,.hvid .hb{padding:9px 16px;font-size:14px}
+.hfx{min-height:92px;margin:6px 0 12px}
+.hfx .hff{display:block}.hfx .hfv{display:none}
+.hcard.flip .hff{display:none}.hcard.flip .hfv{display:block}
+.hfx .jp{display:block;font-size:30px;font-weight:700;line-height:1.3;color:#2a1f4a}
+.hfx small{display:block;font-size:14px;color:#7a6fa0;margin-top:2px}
+.hfx b{display:block;font-size:19px;line-height:1.35;color:#2a1f4a}
+.hfa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hfa .hb{padding:8px 14px;font-size:13px}
+.hfall{font-size:13px;color:#7a6fa0;margin-left:auto;text-decoration:underline}
 .hvid{position:absolute;right:24px;bottom:24px;width:330px;display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.94);color:#2a1f4a;border-radius:24px;padding:12px;z-index:2;box-shadow:0 14px 34px rgba(40,20,80,.18)}
 .hvid img{width:110px;height:84px;object-fit:cover;border-radius:16px;flex:none}
 .hvid div{min-width:0}
@@ -1086,7 +1095,7 @@ main{min-width:0;max-width:1180px;width:100%;background:#fff;border-radius:30px;
       <div class="by"><img class="mk" src="app/media/brand/logo-mark.svg" alt=""><span>cùng <b>Anh Trọng Dạy JFT</b></span></div>
       <div class="cta"><button class="hb pri" data-go="learn" type="button">Bắt đầu học <span>→</span></button><button class="hb" data-go="exam" type="button">Làm đề thi thử</button></div>
     </div>
-    <div class="hpic"><img class="tp" src="app/media/gino/gv_cutout.webp" alt="Thầy Trọng Anh"><div class="hst"><div><b>JLPT N1</b></div><div><b>Tốt nghiệp xuất sắc</b><small>ĐH Hà Nội</small></div><div><b>Học bổng MEXT</b><small>ĐH Giáo dục Osaka</small></div><div><b>5 năm</b><small>giảng dạy tiếng Nhật</small></div></div><div class="hcard"><small>Học mỗi ngày</small><b>Từ vựng theo bài</b><p>Flashcard, trọng âm, audio và ví dụ theo giáo trình いろどり.</p><button class="hb pri" data-go="vocab" type="button">Ôn từ vựng →</button></div><div class="hbooks" aria-label="Giáo trình いろどり"><img src="app/media/cover/nyumon.jpg" alt="いろどり 入門"><img src="app/media/cover/s1.jpg" alt="いろどり 初級1"><img src="app/media/cover/s2.jpg" alt="いろどり 初級2"><img src="app/media/cover/sc.jpg" alt="いろどり 初中級"></div></div>
+    <div class="hpic"><img class="tp" src="app/media/gino/gv_cutout.webp" alt="Thầy Trọng Anh"><div class="hst"><div><b>JLPT N1</b></div><div><b>Tốt nghiệp xuất sắc</b><small>ĐH Hà Nội</small></div><div><b>Học bổng MEXT</b><small>ĐH Giáo dục Osaka</small></div><div><b>5 năm</b><small>giảng dạy tiếng Nhật</small></div></div><div class="hcard" id="hfc"><small>Flashcard · いろどり</small><div class="hfx"><div class="hff" id="hfFront"></div><div class="hfv" id="hfBack"></div></div><div class="hfa"><button class="hb pri" id="hfFlip" type="button">Lật thẻ</button><button class="hb" id="hfNext" type="button">Từ khác →</button><a href="#" data-go="vocab" class="hfall">Ôn đầy đủ</a></div></div><div class="hbooks" aria-label="Giáo trình いろどり"><img src="app/media/cover/nyumon.jpg" alt="いろどり 入門"><img src="app/media/cover/s1.jpg" alt="いろどり 初級1"><img src="app/media/cover/s2.jpg" alt="いろどり 初級2"><img src="app/media/cover/sc.jpg" alt="いろどり 初中級"></div></div>
   </div>
   <div class="card tdc" id="tdCard"></div>
   <a class="promo" href="https://www.facebook.com/anh.trongg.2024/" target="_blank" rel="noopener">
@@ -2099,6 +2108,14 @@ size();ui();penSync(($('.screen.on')||{}).id);
 /* 1 tài khoản = 1 thiết bị: định kỳ hỏi máy chủ; bị máy khác đăng nhập thay thì về trang đăng nhập */
 (function(){let t=0;async function ck(){if(Date.now()-t<15000)return;t=Date.now();try{const r=await fetch('/api/phien',{cache:'no-store',credentials:'same-origin'});if(r.status===401){const d=await r.json().catch(()=>({}));if(d&&d.kick)location.replace('/login?kick=1')}}catch(e){}}
 setInterval(ck,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ck()});setTimeout(ck,3000)})();
+/* Flashcard trên trang chủ: từ vựng thật lấy từ VOCAB */
+(function(){const fc=document.getElementById('hfc');if(!fc||!window.VOCAB||!VOCAB.words)return;const W=VOCAB.words.filter(w=>w.h&&w.v);if(!W.length)return;
+const F=document.getElementById('hfFront'),B=document.getElementById('hfBack');
+function show(){const w=W[Math.floor(Math.random()*W.length)];fc.classList.remove('flip');
+F.innerHTML=`<span class="jp">${rb(esc(w.h))}</span>${w.y&&w.y!==w.h?`<small>${esc(w.y)}</small>`:''}`;
+B.innerHTML=`<b>${esc(w.v)}</b>${w.hv?`<small>${esc(w.hv)}</small>`:''}`}
+document.getElementById('hfFlip').addEventListener('click',()=>fc.classList.toggle('flip'));
+document.getElementById('hfNext').addEventListener('click',show);show()})();
 </script>
 <div id="dmodal"><div class="dlock"><button class="x" type="button" aria-label="Close">×</button><div class="ic">🔒</div><b>Available in the full course</b><p>This free trial includes <b>6 complete tests</b> with answers and explanations. The full course unlocks every mock test and listening test. Message the teacher to join.</p><div class="cta"><a href="https://www.facebook.com/anh.trongg.2024/" target="_blank" rel="noopener">💬 Message on Facebook</a><a class="tt" href="https://www.tiktok.com/@anhtrong.daygino" target="_blank" rel="noopener">♪ TikTok @anhtrong.daygino</a></div></div></div>
 <script>window.DOPEN={"les":{"s1":[1,2,3,4,5,6],"s2":[1,2,3,4,5,6],"sc":[1,2]},"gram":{"入門":[3,4,5,6,7,8],"初級1":[1,2,3,4,5,6],"初級2":[1,2,3,4,5,6],"初中級":[1,2,3,4,5,6]},"voc":{"初級1":[1,2,3,4,5,6],"初級2":[1,2,3,4,5,6],"入門":[1,2,3,4,5,6]},"dv":{"入門":[4,5,6,7,8],"初級1":[1,2,3,4,5,6],"初級2":[1,2,3,4,5,6]},"dk":{"入門":2,"初級1":3,"初級2":3},"vid":["captoc-08","captoc-09","captoc-15","captoc-16","coban-06","coban-09"],"hw":[1,2,3,4,5,6,7,8,9],"buoi":["100|0","106|0","107|0","108|0","109|0","105|0","104|0","103|0","102|0","101|0","101|1"],"ex":6};(()=>{const PANEL=`<div class="dlock"><div class="ic">🔒</div><b>Available in the full course</b><p>This free trial includes <b>6 complete tests</b> with answers and explanations. The full course unlocks every mock test and listening test. Message the teacher to join.</p><div class="cta"><a href="https://www.facebook.com/anh.trongg.2024/" target="_blank" rel="noopener">💬 Message on Facebook</a><a class="tt" href="https://www.tiktok.com/@anhtrong.daygino" target="_blank" rel="noopener">♪ TikTok @anhtrong.daygino</a></div></div>`;const M=document.getElementById('dmodal');
