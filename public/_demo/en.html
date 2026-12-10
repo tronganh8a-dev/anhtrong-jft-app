@@ -909,6 +909,24 @@ main{min-width:0;max-width:1180px;width:100%;background:#fff;border-radius:30px;
 .hst b{display:block;font-size:14px;line-height:1.2}.hst small{display:block;font-size:11.5px;color:#4a5562;line-height:1.3}
 @media (max-width:900px){.hero{grid-template-columns:1fr}.hpic{display:none}.hero .ht{padding:24px}}
 @media (max-width:760px){.hero{min-height:0}.hero .ht{padding:22px 20px}}
+
+.toplbl{display:flex;justify-content:space-between;align-items:center;padding:14px 34px 0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4a4a3e}
+.toplbl span:last-child{letter-spacing:.06em;text-transform:none}
+.topmenu{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px;margin:0 0 18px;box-shadow:0 6px 20px rgba(60,50,20,.08)}
+.topmenu button{border:0;background:none;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;font-size:14.5px;color:#1f2430;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;column-gap:4px;line-height:1.1;text-align:left}
+.topmenu button small{font-size:10.5px;font-weight:600;color:#7b7566;letter-spacing:.04em;flex-basis:100%}
+.topmenu button i{font-style:normal;font-size:12px;color:#7b7566;margin-left:4px}
+.topmenu button:hover{background:#f4f1e6}
+.topmenu .tpri{margin-left:auto;background:#1f2430;color:#fff;flex-direction:row;align-items:center;gap:6px;padding:11px 20px}
+.topmenu .tpri span{color:#F6B93B}
+.topmenu .tpri:hover{background:#2e3644}
+.side .nav.on{background:none;color:#1f2430}
+.side .nav.on .ic{background:#1f2430;color:#fff;border-radius:50%;width:38px;height:38px;padding:7px;box-sizing:border-box}
+.hero{min-height:440px;border-radius:30px}
+.hero .ht{padding:44px 0 44px 40px}
+.hero h2{font-size:clamp(38px,5.2vw,62px);line-height:1.04}
+.hpic{min-height:440px}
+@media (max-width:760px){.toplbl,.topmenu{display:none}}
 </style>
 <style>
 .lockd{position:relative;opacity:.55;filter:grayscale(.35);cursor:pointer!important}.lockd *{pointer-events:none}
@@ -999,6 +1017,7 @@ main{min-width:0;max-width:1180px;width:100%;background:#fff;border-radius:30px;
   </form>
 </div>
 <header class="vhead"><img src="app/media/brand/logo-ngang.svg" alt="Anh Trọng Dạy JFT" width="224" height="57"><div class="vsoc"><a class="vs-fb" href="https://www.facebook.com/anh.trongg.2024/" target="_blank" rel="noopener" aria-label="Facebook">f</a><a class="vs-tt" href="https://www.tiktok.com/@anhtrong.daygino" target="_blank" rel="noopener" aria-label="TikTok">♪</a></div></header>
+<div class="toplbl"><span>Anh Trọng Dạy JFT</span><span>JFT-Basic · いろどり</span></div>
 <div class="app">
 <aside class="side" aria-label="Main navigation">
   <div class="brand"><img src="app/media/brand/logo-ngang.svg" alt="Anh Trọng Dạy JFT" width="224" height="57"><img class="bm" src="app/media/brand/logo-mark.svg" alt="" width="46" height="46"><small>JFT-Basic practice tests</small></div>
@@ -1014,6 +1033,7 @@ main{min-width:0;max-width:1180px;width:100%;background:#fff;border-radius:30px;
 <main><div class="dct ic"><a class="fb" href="https://www.facebook.com/anh.trongg.2024/" target="_blank" rel="noopener" title="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></a><a class="tt" href="https://www.tiktok.com/@anhtrong.daygino" target="_blank" rel="noopener" title="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 3h-3.1v12.2a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.4a5.8 5.8 0 1 0 5 5.8V9a7.3 7.3 0 0 0 4.3 1.4V7.3A4.3 4.3 0 0 1 16.6 3z"/></svg></a></div>
 <!-- HOME -->
 <section class="screen on" id="home">
+  <nav class="topmenu" aria-label="Mục chính"><button type="button" data-go="learn"><small>教材</small>Tài liệu <i>⌄</i></button><button type="button" data-go="exam"><small>模擬試験</small>Làm đề <i>⌄</i></button><button type="button" data-go="video"><small>授業動画</small>Video <i>⌄</i></button><button class="tpri" type="button" data-go="exam">Thi thử <span>↗</span></button></nav>
   <div class="hero">
     <div class="ht">
       <div class="kick"><i></i><i></i><i></i><i></i><span>Giáo trình <span class="jp">いろどり</span> · JFT-Basic</span></div>
