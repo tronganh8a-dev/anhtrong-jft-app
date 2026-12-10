@@ -180,13 +180,13 @@ h1 mark{background:#fde9a0;color:#2a1f4a;padding:0 10px;border-radius:8px;font-s
 .by{display:flex;align-items:center;gap:12px;font-size:17px}
 .by .mk{background:#fff;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;flex:none}
 .by .mk img{width:28px;height:28px}
-.face{position:absolute;right:-8px;bottom:-6px;width:300px;height:300px;object-fit:contain;z-index:0;filter:drop-shadow(0 18px 24px rgba(30,15,60,.3));pointer-events:none}
+.face{position:absolute;right:-24px;bottom:-6px;width:300px;height:300px;object-fit:contain;z-index:0;filter:drop-shadow(0 18px 24px rgba(30,15,60,.3));pointer-events:none}
 .books{position:absolute;left:0;right:0;bottom:0;height:250px;pointer-events:none;z-index:1}
 .books img{position:absolute;bottom:26px;width:122px;height:auto;border-radius:8px;box-shadow:0 16px 28px rgba(40,20,80,.3);transform-origin:50% 100%}
-.books img:nth-child(1){left:40px;transform:rotate(-7deg)}
-.books img:nth-child(2){left:120px;transform:rotate(-2.5deg)}
-.books img:nth-child(3){left:200px;transform:rotate(2.5deg)}
-.books img:nth-child(4){left:280px;transform:rotate(7deg)}
+.books img:nth-child(1){left:24px;transform:rotate(-7deg)}
+.books img:nth-child(2){left:96px;transform:rotate(-2.5deg)}
+.books img:nth-child(3){left:168px;transform:rotate(2.5deg)}
+.books img:nth-child(4){left:240px;transform:rotate(7deg)}
 main{display:grid;place-items:center;padding:40px 36px}
 form{width:100%;max-width:380px}
 form h2{font-size:30px;margin:0 0 6px;font-weight:700}
@@ -213,10 +213,10 @@ small.cr{display:block;margin-top:24px;color:#8a84a0;font-size:11.5px;text-align
  .kick{font-size:11px;letter-spacing:.08em;white-space:nowrap}
  h1{font-size:36px;margin:14px 0 12px}
  .by{font-size:15px}
- .face{width:190px;height:190px;right:-54px;bottom:4px}
+ .face{width:200px;height:200px;right:-34px;bottom:40px}
  .books{position:relative;left:auto;right:auto;bottom:auto;height:170px;margin-top:18px}
  .books img{width:86px;bottom:14px}
- .books img:nth-child(1){left:18px}.books img:nth-child(2){left:76px}.books img:nth-child(3){left:134px}.books img:nth-child(4){left:192px}
+ .books img:nth-child(1){left:6px}.books img:nth-child(2){left:60px}.books img:nth-child(3){left:114px}.books img:nth-child(4){left:168px}
  main{padding:24px 22px 34px}
 }
 </style></head><body>
