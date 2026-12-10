@@ -162,67 +162,77 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 function loginPage(err = '', user = '', next = '/', origin = '') {
   return new Response(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Đăng nhập · Anh Trọng Dạy JFT</title><link rel="icon" href="/app/media/brand/icon.svg" type="image/svg+xml"><link rel="icon" href="/app/media/brand/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/app/media/brand/apple-touch-icon.png"><link rel="manifest" href="/app/media/brand/site.webmanifest"><meta name="theme-color" content="#0d5a8c"><meta name="description" content="Học và luyện thi JFT-Basic theo giáo trình いろどり cùng Anh Trọng Dạy JFT."><meta property="og:title" content="Anh Trọng Dạy JFT · Học & luyện thi JFT-Basic"><meta property="og:description" content="Học và luyện thi JFT-Basic theo giáo trình いろどり: bài học, đề thi thử giống máy thi, video chữa đề."><meta property="og:type" content="website"><meta property="og:image" content="${origin}/app/media/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet"><meta name="robots" content="noindex"><meta name="theme-color" content="#0a4670">
+<title>Đăng nhập · Anh Trọng Dạy JFT</title><link rel="icon" href="/app/media/brand/icon.svg" type="image/svg+xml"><link rel="icon" href="/app/media/brand/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/app/media/brand/apple-touch-icon.png"><link rel="manifest" href="/app/media/brand/site.webmanifest"><meta name="theme-color" content="#9d8be6"><meta name="description" content="Học và luyện thi JFT-Basic theo giáo trình いろどり cùng Anh Trọng Dạy JFT."><meta property="og:title" content="Anh Trọng Dạy JFT · Học & luyện thi JFT-Basic"><meta property="og:description" content="Học và luyện thi JFT-Basic theo giáo trình いろどり: bài học, đề thi thử giống máy thi, video chữa đề."><meta property="og:type" content="website"><meta property="og:image" content="${origin}/app/media/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"><meta name="robots" content="noindex">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{min-height:100vh;display:grid;grid-template-columns:1.15fr 1fr;font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Segoe UI",system-ui,sans-serif;color:#17222c;background:#f3f6f8}
-.jp{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif}
-.side{position:relative;overflow:hidden;color:#fff;padding:48px 56px;display:flex;flex-direction:column;background:radial-gradient(900px 600px at 90% 0%,#1a78b4 0%,rgba(26,120,180,0) 60%),linear-gradient(140deg,#0b3d60 0%,#0d5a8c 55%,#0a4670 100%)}
-.side::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 80%);pointer-events:none}
-.brand{position:relative;z-index:1}.brand img{display:block;width:230px;height:auto}
-.logo{width:42px;height:42px;border-radius:11px;background:#c42f66;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}
-.side h1{position:relative;z-index:1;font-size:46px;line-height:1.2;margin:56px 0 22px;letter-spacing:-.01em;font-weight:800}
-.side h1 span{color:#ffd166;white-space:nowrap}
-.side p.lead{position:relative;z-index:1;margin:0;font-size:17px;color:#d4e6f3;max-width:470px;line-height:1.55}
-.chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chips span{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 14px;font-size:13.5px;font-weight:600}
-.books{position:relative;z-index:1;margin-top:auto;height:260px}
-.books img{position:absolute;bottom:-70px;width:150px;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.45);transform-origin:50% 100%;transform:rotate(var(--r));animation:wob 3s ease-in-out infinite;animation-delay:var(--d)}
-.books img:nth-child(1){left:0;--r:-13deg;--d:0s}.books img:nth-child(2){left:105px;bottom:-52px;--r:-4deg;--d:-.75s}
-.books img:nth-child(3){left:210px;bottom:-52px;--r:5deg;--d:-1.5s}.books img:nth-child(4){left:315px;--r:13deg;--d:-2.25s}
-@keyframes wob{0%,100%{transform:rotate(var(--r)) translateY(0)}20%{transform:rotate(calc(var(--r) - 3deg)) translateY(-7px)}40%{transform:rotate(calc(var(--r) + 2.5deg)) translateY(-2px)}60%{transform:rotate(calc(var(--r) - 1.5deg)) translateY(-8px)}80%{transform:rotate(calc(var(--r) + 1deg)) translateY(-1px)}}
-@media (prefers-reduced-motion:reduce){.books img{animation:none}}
-main{display:grid;place-items:center;padding:32px 20px}
-form{background:#fff;border-radius:20px;padding:34px 32px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(13,40,60,.14);border:1px solid #e3e9ee}
-form h2{font-size:24px;margin:0 0 4px}
-form p{margin:0 0 20px;color:#5a6873;font-size:14.5px}
-label{display:block;font-weight:600;font-size:13px;margin:14px 0 6px;color:#2a3a47}
+body{min-height:100vh;font-family:"Quicksand","Segoe UI",system-ui,sans-serif;color:#2a1f4a;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(circle at 8% 14%,#f6c1dc 0,rgba(246,193,220,0) 42%),radial-gradient(circle at 92% 10%,#cfe2fb 0,rgba(207,226,251,0) 44%),radial-gradient(circle at 86% 92%,#fbe7a6 0,rgba(251,231,166,0) 40%),radial-gradient(circle at 10% 92%,#cdeab4 0,rgba(205,234,180,0) 38%),#f5f1fb}
+.jp{font-family:"Klee One","Hiragino Mincho ProN","Yu Mincho",serif}
+.wrap{width:100%;max-width:1080px;background:#fff;border-radius:30px;display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;box-shadow:0 24px 60px rgba(40,20,80,.14)}
+.hero{position:relative;margin:12px;border-radius:24px;min-height:540px;padding:44px 40px;color:#fff;overflow:hidden;background:radial-gradient(60% 50% at 20% 10%,#f6b6d6 0%,rgba(246,182,214,0) 70%),radial-gradient(55% 50% at 90% 20%,#a9c4f5 0%,rgba(169,196,245,0) 70%),radial-gradient(60% 55% at 80% 95%,#fde6a2 0%,rgba(253,230,162,0) 70%),linear-gradient(135deg,#9d8be6,#b99fe9,#d7aee6)}
+.txt{position:relative;z-index:1}
+.kick{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.kick i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.kick i:nth-child(1){background:#ec6f9b}.kick i:nth-child(2){background:#f2a93b}.kick i:nth-child(3){background:#f2cf2a}.kick i:nth-child(4){background:#9cc44a}
+.kick .jp{letter-spacing:.04em;margin:0 4px}
+h1{font-size:52px;line-height:1.1;margin:22px 0 18px;font-weight:700;letter-spacing:-.01em}
+h1 mark{background:#fde9a0;color:#2a1f4a;padding:0 10px;border-radius:8px;font-style:normal}
+.by{display:flex;align-items:center;gap:12px;font-size:17px}
+.by .mk{background:#fff;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;flex:none}
+.by .mk img{width:28px;height:28px}
+.books{position:absolute;left:0;right:0;bottom:0;height:250px;pointer-events:none}
+.books img{position:absolute;bottom:26px;width:122px;height:auto;border-radius:8px;box-shadow:0 16px 28px rgba(40,20,80,.3);transform-origin:50% 100%}
+.books img:nth-child(1){left:40px;transform:rotate(-7deg)}
+.books img:nth-child(2){left:120px;transform:rotate(-2.5deg)}
+.books img:nth-child(3){left:200px;transform:rotate(2.5deg)}
+.books img:nth-child(4){left:280px;transform:rotate(7deg)}
+main{display:grid;place-items:center;padding:40px 36px}
+form{width:100%;max-width:380px}
+form h2{font-size:30px;margin:0 0 6px;font-weight:700}
+form>p{margin:0 0 20px;color:#5b5570;font-size:15px}
+label{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;color:#2a1f4a}
 .f{position:relative}
-input{width:100%;border:1.5px solid #dbe2e7;border-radius:12px;padding:13px 14px;font:inherit;font-size:16px;background:#f8fafb;transition:border-color .15s,box-shadow .15s,background .15s}
-input:focus{outline:0;border-color:#0d5a8c;background:#fff;box-shadow:0 0 0 4px rgba(13,90,140,.12)}
-.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:#5a6873;font-family:inherit;font-weight:600;font-size:12.5px;padding:6px 8px;cursor:pointer;border-radius:8px}
-.err{color:#b3261e;font-size:13.5px;min-height:20px;margin-top:12px;font-weight:600}
-button.go{width:100%;margin-top:4px;border:0;border-radius:12px;background:linear-gradient(135deg,#0d5a8c,#0a4670);color:#fff;font-family:inherit;font-weight:700;font-size:16.5px;padding:14px;cursor:pointer;box-shadow:0 8px 20px rgba(13,90,140,.28);transition:transform .15s,box-shadow .15s}
-button.go:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(13,90,140,.34)}
-.help{margin-top:16px;font-size:13px;color:#5a6873;text-align:center}
-.soc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.soc a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;text-decoration:none;color:#fff;transition:transform .15s,box-shadow .15s}
-.soc a:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,.15)}
-.soc svg{width:22px;height:22px;flex:none}.soc span{display:flex;flex-direction:column;line-height:1.2;min-width:0}.soc b{font-size:14px}.soc small{font-size:11.5px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.soc .fb{background:#1877f2}.soc .tt{background:#111}
-small.cr{display:block;margin-top:22px;color:#9aa6b0;font-size:11.5px;text-align:center;line-height:1.5}
-@media (max-width:880px){
- body{grid-template-columns:1fr}
- .side{padding:24px 20px 0;min-height:auto}
- .brand img{width:180px}.side h1{font-size:28px;margin:22px 0 8px}.side p.lead{font-size:14.5px}.chips{display:none}
- .books{height:150px;margin-top:18px;align-self:center;width:330px}
- .books img{width:96px;bottom:-44px}.books img:nth-child(2){left:70px;bottom:-34px}.books img:nth-child(3){left:140px;bottom:-34px}.books img:nth-child(4){left:210px}
- main{padding:22px 16px 32px}form{padding:26px 22px;margin-top:-8px}
+input{width:100%;border:1.5px solid #e6e1f2;border-radius:16px;padding:13px 16px;font:inherit;font-size:16px;background:#faf8ff;color:#2a1f4a;transition:border-color .15s,box-shadow .15s,background .15s}
+input:focus{outline:0;border-color:#9d8be6;background:#fff;box-shadow:0 0 0 4px rgba(157,139,230,.18)}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:#7a6fa0;font:inherit;font-weight:700;font-size:13px;padding:6px 8px;cursor:pointer;border-radius:8px}
+.err{color:#b3261e;font-size:14px;min-height:20px;margin-top:12px;font-weight:700}
+button.go{width:100%;margin-top:6px;border:0;border-radius:999px;background:#2a1f4a;color:#fff;font:inherit;font-weight:700;font-size:16px;padding:14px;cursor:pointer;transition:background .15s,transform .15s}
+button.go:hover{background:#3b2d63;transform:translateY(-1px)}
+.help{margin:22px 0 12px;font-size:13.5px;color:#5b5570;text-align:center}
+.soc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.soc a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;text-decoration:none;color:#2a1f4a;background:#f3f0fb;border:1px solid #e6e1f2;transition:background .15s}
+.soc a:hover{background:#ebe5f8}
+.soc svg{width:22px;height:22px;flex:none}.soc .fb svg{color:#1877f2}.soc .tt svg{color:#111}
+.soc span{display:flex;flex-direction:column;line-height:1.2;min-width:0}.soc b{font-size:14px}.soc small{font-size:12px;color:#7a6fa0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+small.cr{display:block;margin-top:24px;color:#8a84a0;font-size:11.5px;text-align:center;line-height:1.5}
+@media (max-width:860px){
+ body{padding:10px}
+ .wrap{grid-template-columns:1fr;border-radius:26px}
+ .hero{min-height:0;padding:26px 24px 8px;margin:8px 8px 0}
+ .kick{font-size:11px;letter-spacing:.08em;white-space:nowrap}
+ h1{font-size:36px;margin:14px 0 12px}
+ .by{font-size:15px}
+ .books{position:relative;left:auto;right:auto;bottom:auto;height:170px;margin-top:18px}
+ .books img{width:86px;bottom:14px}
+ .books img:nth-child(1){left:18px}.books img:nth-child(2){left:76px}.books img:nth-child(3){left:134px}.books img:nth-child(4){left:192px}
+ main{padding:24px 22px 34px}
 }
 </style></head><body>
-<aside class="side">
- <div class="brand"><img src="/app/media/brand/logo-ngang-trang.svg" alt="Anh Trọng Dạy JFT" width="224" height="57"></div>
- <h1>Học và Luyện thi <span>JFT-Basic</span></h1>
- <div class="chips"><span class="jp">入門 A1</span><span class="jp">初級1 A2</span><span class="jp">初級2 A2</span><span class="jp">初中級 A2/B1</span></div>
+<div class="wrap">
+<section class="hero">
+ <div class="txt">
+  <div class="kick"><i></i><i></i><i></i><i></i><span>Giáo trình <span class="jp">いろどり</span> · JFT-Basic</span></div>
+  <h1>Học và Luyện thi <mark>JFT</mark></h1>
+  <div class="by"><span class="mk"><img src="/app/media/brand/logo-mark.svg" alt=""></span><span>cùng <b>Anh Trọng Dạy JFT</b></span></div>
+ </div>
  <div class="books" aria-hidden="true"><img src="/app/media/cover/nyumon.jpg" alt=""><img src="/app/media/cover/s1.jpg" alt=""><img src="/app/media/cover/s2.jpg" alt=""><img src="/app/media/cover/sc.jpg" alt=""></div>
-</aside>
+</section>
 <main>
 <form method="post" action="/login">
  <h2>Đăng nhập</h2><p>Dùng tài khoản lớp học được cấp.</p>
  <input type="hidden" name="next" value="${esc(next)}">
  <label for="u">Tài khoản</label><div class="f"><input id="u" name="u" autocomplete="username" value="${esc(user)}" required autofocus></div>
- <label for="p">Mật khẩu</label><div class="f"><input id="p" name="p" type="password" autocomplete="current-password" required style="padding-right:64px"><button class="eye" type="button" onclick="const i=document.getElementById('p');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Hiện':'Ẩn'">Hiện</button></div>
+ <label for="p">Mật khẩu</label><div class="f"><input id="p" name="p" type="password" autocomplete="current-password" required style="padding-right:70px"><button class="eye" type="button" onclick="const i=document.getElementById('p');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Hiện':'Ẩn'">Hiện</button></div>
  <div class="err" role="alert">${esc(err)}</div>
  <button class="go" type="submit">Vào học →</button>
  <div class="help">Chưa có tài khoản? Nhắn Anh Trọng Dạy JFT để được cấp:</div>
@@ -230,6 +240,7 @@ small.cr{display:block;margin-top:22px;color:#9aa6b0;font-size:11.5px;text-align
  <small class="cr">© 2026 Anh Trọng Dạy JFT · 出典：国際交流基金「いろどり 生活の日本語」。表紙の著作権は国際交流基金に帰属します。</small>
 </form>
 </main>
+</div>
 </body></html>`,
     { status: err ? 401 : 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 }
