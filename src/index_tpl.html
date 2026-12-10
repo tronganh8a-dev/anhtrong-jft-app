@@ -927,6 +927,45 @@ main{min-width:0;max-width:1180px;width:100%;background:#fff;border-radius:30px;
 .hero h2{font-size:clamp(38px,5.2vw,62px);line-height:1.04}
 .hpic{min-height:440px}
 @media (max-width:760px){.toplbl,.topmenu{display:none}}
+
+.hero{display:block;position:relative;min-height:600px;padding:0;overflow:hidden;color:#fff;background:radial-gradient(640px 460px at 8% 12%,#f6b6d6 0,rgba(246,182,214,0) 70%),radial-gradient(700px 520px at 92% 8%,#a9c4f5 0,rgba(169,196,245,0) 70%),radial-gradient(620px 520px at 85% 100%,#c9a7ef 0,rgba(201,167,239,0) 70%),radial-gradient(560px 420px at 40% 100%,#fde6a2 0,rgba(253,230,162,0) 68%),linear-gradient(135deg,#9d8be6 0%,#b99fe9 45%,#d7aee6 100%);border:0;box-shadow:none;border-radius:30px}
+.hero::after{display:none}
+.hero > .topmenu{position:absolute;top:22px;left:24px;right:24px;margin:0;z-index:3;box-shadow:0 8px 24px rgba(60,30,90,.12)}
+.hero .ht{position:absolute;left:44px;top:150px;width:46%;padding:0;z-index:2}
+.hero .kick{color:#fff;opacity:.92}
+.hero .kick span{color:#fff}
+.hero h2{color:#fff;font-size:clamp(40px,5.6vw,68px);line-height:1.04;font-weight:800;letter-spacing:-.02em;margin:14px 0 10px}
+.hero h2 mark{background:linear-gradient(transparent 58%,#fde38a 58%,#fde38a 92%,transparent 92%);color:#2a1f4a}
+.hero .by{color:#f4eefc}.hero .by b{color:#fff}
+.hero .by .mk{filter:brightness(0) invert(1)}
+.hero .cta{margin-top:24px}
+.hero .hb{border:0;background:#fff;color:#2a1f4a;box-shadow:0 6px 14px rgba(40,20,80,.15)}
+.hero .hb.pri{background:#2a1f4a;color:#fff}
+.hero .hb:not(.pri):hover{background:#fff}
+.hpic{position:absolute;inset:0;min-height:0;height:auto}
+.hpic .tp{position:absolute;right:16%;bottom:0;left:auto;top:auto;width:auto;height:88%;max-width:none;border-radius:0;box-shadow:none;object-fit:contain;object-position:bottom center;-webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 46%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 58% 62% at 50% 46%,#000 62%,transparent 100%)}
+.hst{position:absolute;right:24px;top:96px;left:auto;bottom:auto;width:250px;display:flex;flex-direction:column;gap:10px;z-index:2}
+.hst div{background:rgba(255,255,255,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:12px 16px;color:#2a1f4a}
+.hst b{color:#2a1f4a;font-size:15px}.hst small{color:#4a4370}
+.hcard{position:absolute;left:24px;bottom:24px;width:300px;background:#fff;color:#2a1f4a;border-radius:24px;padding:20px 22px;z-index:2;box-shadow:0 14px 34px rgba(40,20,80,.18)}
+.hcard small,.hvid small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7a6fa0}
+.hcard b,.hvid b{display:block;font-size:20px;margin:4px 0 6px;color:#2a1f4a}
+.hcard p{margin:0 0 14px;font-size:14px;color:#5b5570}
+.hcard .hb,.hvid .hb{padding:9px 16px;font-size:14px}
+.hvid{position:absolute;right:24px;bottom:24px;width:330px;display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.94);color:#2a1f4a;border-radius:24px;padding:12px;z-index:2;box-shadow:0 14px 34px rgba(40,20,80,.18)}
+.hvid img{width:110px;height:84px;object-fit:cover;border-radius:16px;flex:none}
+.hvid div{min-width:0}
+.hvid b{font-size:16px;margin:2px 0 8px}
+.hvid .hb{background:#2a1f4a;color:#fff}
+@media (max-width:1100px){.hero .ht{width:52%}.hst{width:210px}.hpic .tp{right:6%}.hvid{width:290px}}
+@media (max-width:760px){
+  .hero{min-height:0;display:block;border-radius:22px}
+  .hero > .topmenu{display:none}
+  .hero .ht{position:static;width:auto;padding:26px 22px 8px}
+  .hpic{position:relative;height:340px;inset:auto}
+  .hpic .tp{right:50%;transform:translateX(50%);height:100%}
+  .hst,.hcard,.hvid{display:none}
+}
 </style>
 </head>
 <body class="locked">
@@ -957,15 +996,15 @@ main{min-width:0;max-width:1180px;width:100%;background:#fff;border-radius:30px;
 <main>
 <!-- HOME -->
 <section class="screen on" id="home">
-  <nav class="topmenu" aria-label="Mục chính"><button type="button" data-go="learn"><small>教材</small>Tài liệu <i>⌄</i></button><button type="button" data-go="exam"><small>模擬試験</small>Làm đề <i>⌄</i></button><button type="button" data-go="video"><small>授業動画</small>Video <i>⌄</i></button><button class="tpri" type="button" data-go="exam">Thi thử <span>↗</span></button></nav>
   <div class="hero">
+    <nav class="topmenu" aria-label="Mục chính"><button type="button" data-go="learn"><small>教材</small>Tài liệu <i>⌄</i></button><button type="button" data-go="exam"><small>模擬試験</small>Làm đề <i>⌄</i></button><button type="button" data-go="video"><small>授業動画</small>Video <i>⌄</i></button><button class="tpri" type="button" data-go="exam">Thi thử <span>↗</span></button></nav>
     <div class="ht">
       <div class="kick"><i></i><i></i><i></i><i></i><span>Giáo trình <span class="jp">いろどり</span> · JFT-Basic</span></div>
       <h2>Học và Luyện thi <mark>JFT</mark></h2>
       <div class="by"><img class="mk" src="app/media/brand/logo-mark.svg" alt=""><span>cùng <b>Anh Trọng Dạy JFT</b></span></div>
       <div class="cta"><button class="hb pri" data-go="learn" type="button">Bắt đầu học <span>→</span></button><button class="hb" data-go="exam" type="button">Làm đề thi thử</button></div>
     </div>
-    <div class="hpic"><img class="tp" src="app/media/gino/gv_chan_dung.jpg" alt="Thầy Trọng Anh"><div class="hst"><div><b>JLPT N1</b></div><div><b>Tốt nghiệp xuất sắc</b><small>ĐH Hà Nội</small></div><div><b>Học bổng MEXT</b><small>ĐH Giáo dục Osaka</small></div><div><b>5 năm</b><small>giảng dạy tiếng Nhật</small></div></div></div>
+    <div class="hpic"><img class="tp" src="app/media/gino/gv_chan_dung.jpg" alt="Thầy Trọng Anh"><div class="hst"><div><b>JLPT N1</b></div><div><b>Tốt nghiệp xuất sắc</b><small>ĐH Hà Nội</small></div><div><b>Học bổng MEXT</b><small>ĐH Giáo dục Osaka</small></div><div><b>5 năm</b><small>giảng dạy tiếng Nhật</small></div></div><div class="hcard"><small>Học mỗi ngày</small><b>Từ vựng theo bài</b><p>Flashcard, trọng âm, audio và ví dụ theo giáo trình いろどり.</p><button class="hb pri" data-go="vocab" type="button">Ôn từ vựng →</button></div><div class="hvid"><img src="app/media/cover/s1.jpg" alt=""><div><small>Video bài giảng</small><b>Xem bài giảng theo buổi</b><button class="hb" data-go="video" type="button">Mở video ↗</button></div></div></div>
   </div>
   <div class="card tdc" id="tdCard"></div>
   <a class="promo" href="https://www.facebook.com/anh.trongg.2024/" target="_blank" rel="noopener">
