@@ -276,12 +276,12 @@ DHV_CSS += """<style>
 </style>"""
 # 2026-12-11: Làm đề bản dùng thử vẽ lại theo trang chủ (nền xanh trời, chữ trắng, nút bo tròn): tiêu đề + sách + mạng xã hội gom vào 1 khối hero
 def _hero():
-    books = ''.join(f'<a class="dhr-bk" href="/app/media/sach/{k}_Irodori_DungThu.pdf" download="{k}_Irodori_DungThu.pdf"><img src="/app/media/sach/{k}.jpg" alt=""><span><b>{v}</b><small>{j} · 10 trang đầu · PDF</small></span></a>' for k, v, j in SACH)
+    books = ''.join(f'<button type="button" class="dhr-bk" data-pdf="/app/media/sach/{k}_Irodori_DungThu.pdf" data-pt="{v}"><img src="/app/media/sach/{k}.jpg" alt=""><span><b>{v}</b><small>{j} · 10 trang đầu · xem trực tiếp</small></span></button>' for k, v, j in SACH)
     return ('<div id="dHero" class="dhr"><div class="dhr-k"><i></i><i></i><i></i><i></i><span>Bản dùng thử · <span class="jp">模擬試験</span></span></div>'
             '<h2>Làm đề thi thử <mark>JFT-Basic</mark></h2>'
             '<p class="dhr-p">Làm thử miễn phí · chấm điểm ngay · xem giải thích từng câu</p>'
             f'<div class="dhr-soc"><a href="{FB}" target="_blank" rel="noopener">Facebook</a><a href="{TT}" target="_blank" rel="noopener">TikTok</a></div>'
-            '<div class="dhr-bh">⬇ Tải sách PDF</div><div class="dhr-books">' + books + '</div></div>')
+            '<div class="dhr-bh">📖 Xem sách PDF</div><div class="dhr-books">' + books + '</div></div>')
 HERO_HTML = _hero()
 DESIGN_CSS = """<style>
 #exam .topbar{display:none!important}
@@ -300,6 +300,17 @@ main:has(#exam.on) > .dct.ic{display:none!important}
 .dhr-books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .dhr-bk{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:10px 12px;text-decoration:none;color:#2a1f4a;min-width:0;transition:background .15s,transform .15s}
 .dhr-bk:hover{background:rgba(255,255,255,.88);transform:translateY(-1px)}
+button.dhr-bk{font:inherit;cursor:pointer;text-align:left}
+#dPdf{position:fixed;inset:0;z-index:2147483100;background:rgba(15,23,42,.6);display:none;align-items:center;justify-content:center;padding:14px}
+#dPdf.on{display:flex}
+#dPdf .box{width:min(980px,100%);height:min(92vh,100%);background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#dPdf .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(160deg,#9cc3ee,#7fb0e6 55%,#a8cdf2);color:#2a1f4a}
+#dPdf .bar b{flex:1;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dPdf .bar a{background:#fff;color:#2a1f4a;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap}
+#dPdf .bar button{border:0;background:#2a1f4a;color:#fff;border-radius:999px;width:34px;height:34px;font-size:18px;cursor:pointer;flex:none}
+#dPdf iframe{flex:1;width:100%;border:0;background:#f2f5f7}
+#dPdf .fb{padding:10px 14px;font-size:13px;color:#5a6873;text-align:center}
+@media(max-width:760px){#dPdf{padding:0}#dPdf .box{height:100%;border-radius:0}#dPdf .bar a{display:none}}
 .dhr-bk img{width:46px;height:64px;object-fit:cover;border-radius:6px;box-shadow:0 4px 10px rgba(40,20,80,.22);flex:none}
 .dhr-bk b{display:block;font-size:15px}.dhr-bk small{display:block;font-size:12px;color:#4a4370;margin-top:2px;line-height:1.35}
 .exgh{display:flex;align-items:center;gap:9px;font-size:1.1rem;font-weight:800;color:#2a1f4a;margin:26px 0 12px}
@@ -322,7 +333,19 @@ s = s.replace('</head>', DESIGN_CSS + '</head>', 1)
 s = s.replace('</head>', DHV_CSS + '</head>', 1)
 s = s.replace('</body>', "<script>(()=>{const H=" + json.dumps(DHV_HTML, ensure_ascii=False) + ";const AD=" + json.dumps(AD_HTML, ensure_ascii=False) + ";const SC=" + json.dumps(SACH_HTML, ensure_ascii=False) + ";const HR=" + json.dumps(HERO_HTML, ensure_ascii=False) + ";const EN=location.pathname==='/en'||location.pathname==='/en/'||location.pathname.endsWith('en.html');const put=()=>{const g=document.querySelector('#examList .exg');if(!g)return;if(!g.classList.contains('free')){g.classList.add('free');g.querySelectorAll('.exb').forEach(b=>{const l=b.getAttribute('aria-label')||'',n=(l.match(/\\d+/)||[''])[0],m=b.querySelector('.num');const E=/(^\\/en(\\/|$)|en\\.html$)/.test(location.pathname),t=/nghe|listening/i.test(l)?'ln':b.classList.contains('rv')?'rv':'mk';b.classList.add('fr-'+t);if(m)m.innerHTML=t==='rv'?'<b>語</b>':(t==='ln'?'<em>🎧</em>':'')+'<b>'+n+'</b>';const c=document.createElement('span');c.className='fl';c.textContent=E?(t==='rv'?'Vocab · Kanji':t==='ln'?'Listening '+n:'Test '+n):(t==='rv'?'Từ vựng · Hán tự':t==='ln'?'Đề nghe '+n:'Đề '+n);b.appendChild(c)})}const h=g.previousElementSibling&&/exgh/.test(g.previousElementSibling.className)?g.previousElementSibling:g;if(EN){if(!document.getElementById('dSach'))h.insertAdjacentHTML('beforebegin',SC)}else{if(!document.getElementById('dHero')){const L0=document.getElementById('examList');if(L0)L0.insertAdjacentHTML('beforebegin',HR)}}if(!document.getElementById('dhVid'))g.insertAdjacentHTML('afterend',H);const v=document.getElementById('dhVid');if(v&&!document.getElementById('dAd'))v.insertAdjacentHTML('afterend',AD)};"
               "const re=window.renderExams;if(typeof re==='function')window.renderExams=function(){const r=re.apply(this,arguments);put();return r};put()})()</script>\n</body>", 1)
-s = s.replace('</body>', RL_JS + '</body>', 1)   # 23/11: khoá phần Đọc hiểu Đề 2, Đề 3
+s = s.replace('</body>', RL_JS + '</body>', 1)
+PDF_JS = ("<div id=\"dPdf\"><div class=\"box\"><div class=\"bar\"><b id=\"dPdfT\">Sách PDF</b>"
+          "<a id=\"dPdfO\" href=\"#\" target=\"_blank\" rel=\"noopener\">Mở tab mới</a><button type=\"button\" id=\"dPdfX\" aria-label=\"Đóng\">×</button></div>"
+          "<iframe id=\"dPdfF\" title=\"Xem sách PDF\"></iframe>"
+          "<div class=\"fb\">Nếu trang không hiện sách, bấm “Mở tab mới” ở trên.</div></div></div>"
+          "<script>(()=>{const M=document.getElementById('dPdf'),F=document.getElementById('dPdfF');"
+          "const close=()=>{M.classList.remove('on');F.src='about:blank'};"
+          "document.getElementById('dPdfX').onclick=close;M.onclick=e=>{if(e.target===M)close()};"
+          "document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});"
+          "document.addEventListener('click',e=>{const b=e.target.closest('[data-pdf]');if(!b)return;e.preventDefault();"
+          "const u=b.getAttribute('data-pdf');document.getElementById('dPdfT').textContent=b.getAttribute('data-pt')||'Sách PDF';"
+          "document.getElementById('dPdfO').href=u;F.src=u+'#view=FitH';M.classList.add('on')})})()</script>")
+s = s.replace('</body>', PDF_JS + '</body>', 1)   # 23/11: khoá phần Đọc hiểu Đề 2, Đề 3
 # 21/11: tab "Học Gino" — link bản dùng thử của 5 ngành (tên worker lấy theo check-runs: gino-khachsan-trial, gino-vesinhtoanha-trial, gino-cbtp-app/trial, gino-xaydung/trial, gino-butsuryu-app/trial)
 GINO = [('Khách sạn', '宿泊', 'https://khachsan.anhtrongtokuteigino.com/trial/', '#0d7d4d', 'ks.jpg'),
         ('Vệ sinh toà nhà', 'ビルクリーニング', 'https://gino-vesinhtoanha-trial.tronganh8a.workers.dev/', '#0d5a8c', 'vstn.jpg'),
