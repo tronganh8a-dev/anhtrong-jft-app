@@ -1,0 +1,141 @@
+{
+"title": "Kiểm tra Bài 7–8",
+"secs": [
+{
+"name": "Từ vựng",
+"n": 10
+},
+{
+"name": "Chữ Hán",
+"n": 6
+},
+{
+"name": "Ngữ pháp",
+"n": 8
+}
+],
+"key": [
+{
+"a": 3,
+"ex": "<b class=\"jp\"><ruby>受付<rt>うけつけ</rt></ruby></b> – Quầy lễ tân (Bài 7)"
+},
+{
+"a": 2,
+"ex": "<b class=\"jp\">トイレに<ruby>行<rt>い</rt></ruby>く</b> – Đi vệ sinh (Bài 8)"
+},
+{
+"a": 0,
+"ex": "<b class=\"jp\"><ruby>展覧会<rt>てんらんかい</rt></ruby></b> – Triển lãm (Bài 8)"
+},
+{
+"a": 0,
+"ex": "<b class=\"jp\">レストラン</b> – Nhà hàng (Bài 8)"
+},
+{
+"a": 0,
+"ex": "<b class=\"jp\">プロレス</b> – Đấu vật chuyên nghiệp (Bài 8)"
+},
+{
+"a": 2,
+"ex": "<b class=\"jp\"><ruby>駅<rt>えき</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby></b> – Cổng soát vé ở ga (Bài 7)"
+},
+{
+"a": 0,
+"ex": "<b class=\"jp\"><ruby>動物園<rt>どうぶつえん</rt></ruby></b> – Sở thú (Bài 8)"
+},
+{
+"a": 2,
+"ex": "<b class=\"jp\">ちょっと<ruby>休<rt>やす</rt></ruby>む</b> – Nghỉ một chút (Bài 8)"
+},
+{
+"a": 0,
+"ex": "<b class=\"jp\"><ruby>野球<rt>やきゅう</rt></ruby></b> – Bóng chày (Bài 8)"
+},
+{
+"a": 3,
+"ex": "<b class=\"jp\">ホール</b> – Sảnh / hội trường (Bài 7)"
+},
+{
+"a": 3,
+"ex": "<b class=\"jp\"><ruby>受付<rt>うけつけ</rt></ruby></b> – Quầy lễ tân"
+},
+{
+"a": 0,
+"ex": "<b class=\"jp\">トイレに<ruby>行<rt>い</rt></ruby>く</b> – Đi vệ sinh"
+},
+{
+"a": 0,
+"ex": "<b class=\"jp\"><ruby>展覧会<rt>てんらんかい</rt></ruby></b> – Triển lãm"
+},
+{
+"a": 1,
+"ex": "<b class=\"jp\"><ruby>駅<rt>えき</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby></b> – Cổng soát vé ở ga"
+},
+{
+"a": 2,
+"ex": "<b class=\"jp\"><ruby>動物園<rt>どうぶつえん</rt></ruby></b> – Sở thú"
+},
+{
+"a": 0,
+"ex": "<b class=\"jp\">ちょっと<ruby>休<rt>やす</rt></ruby>む</b> – Nghỉ một chút"
+},
+{
+"a": 0,
+"ex": "A hỏi sau khi xem phim sẽ làm gì, nên đề xuất một việc làm sau đó là hợp lý. Các câu còn lại không trả lời đúng câu hỏi."
+},
+{
+"a": 3,
+"ex": "Nói kinh nghiệm “đã từng một lần mặc kimono” dùng thể た + ことがあります: <ruby>着<rt>き</rt></ruby>たことがあります. <ruby>着<rt>き</rt></ruby>ます → thể た là <ruby>着<rt>き</rt></ruby>た (không phải <ruby>着<rt>き</rt></ruby>った); thể て và thể ます không đứng trước こと."
+},
+{
+"a": 3,
+"ex": "Trước <ruby>前<rt>まえ</rt></ruby>に luôn là thể từ điển: <ruby>食<rt>た</rt></ruby>べる<ruby>前<rt>まえ</rt></ruby>に. Thể た, thể て, dạng bỏ ます đều sai."
+},
+{
+"a": 3,
+"ex": "Danh từ ＋ のあとで = sau N. あとを, あとが, あとの không tạo thành trạng ngữ thời gian ở đây."
+},
+{
+"a": 2,
+"ex": "Danh từ ＋ の<ruby>前<rt>まえ</rt></ruby>に: <ruby>朝<rt>あさ</rt></ruby>ごはんの<ruby>前<rt>まえ</rt></ruby>に (trước bữa sáng). Các lựa chọn khác dùng sai trợ từ."
+},
+{
+"a": 0,
+"ex": "「Chưa xem」 là まだ<ruby>見<rt>み</rt></ruby>ていません. まだ không đi với <ruby>見<rt>み</rt></ruby>ました; 「はい、まだです」 mâu thuẫn; 「まだ<ruby>見<rt>み</rt></ruby>ています」 nghĩa là 「vẫn đang xem」."
+},
+{
+"a": 1,
+"ex": "Có すみません nên đây là lời từ chối khéo: その<ruby>日<rt>ひ</rt></ruby>はちょっと…. いいですね và はい、どうぞ là đồng ý, mâu thuẫn với すみません."
+},
+{
+"a": 3,
+"ex": "Việc đã xong rồi nên 「もう<ruby>終<rt>お</rt></ruby>わりました」. まだ không đi với ました khẳng định; これから và あとで chỉ tương lai, không hợp với <ruby>終<rt>お</rt></ruby>わりました."
+}
+],
+"qs": [
+"「Quầy lễ tân」",
+"「Đi vệ sinh」",
+"「Triển lãm」",
+"「Nhà hàng」",
+"「Đấu vật chuyên nghiệp」",
+"「Cổng soát vé ở ga」",
+"「Sở thú」",
+"「Nghỉ một chút」",
+"「Bóng chày」",
+"「Sảnh / hội trường」",
+"受付",
+"トイレに行く",
+"展覧会",
+"駅の改札",
+"動物園",
+"ちょっと休む",
+"A：映画の あとで、どうしますか。B：＿＿＿",
+"日本で 一度 着物を ＿＿＿ ことが あります。",
+"ごはんを ＿＿＿前に、手を 洗います。",
+"授業の＿＿＿、先生に 質問しました。",
+"A：いつ シャワーを あびますか。B：＿＿＿、あびます。",
+"A：その 映画、もう 見ましたか。B：＿＿＿",
+"A：日曜日は どうですか。B：すみません、その 日は ＿＿＿。",
+"仕事は ＿＿＿ 終わりました。これから 帰ります。"
+]
+}
