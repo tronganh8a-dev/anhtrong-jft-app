@@ -274,8 +274,53 @@ DHV_CSS += """<style>
 .dsci img{width:22px;height:31px;object-fit:cover;border-radius:3px;box-shadow:0 1px 3px #0d2b4040}
 @media(max-width:640px){.dsc{justify-content:flex-start}.dsch{width:100%}}
 </style>"""
+# 2026-12-11: Làm đề bản dùng thử vẽ lại theo trang chủ (nền xanh trời, chữ trắng, nút bo tròn): tiêu đề + sách + mạng xã hội gom vào 1 khối hero
+def _hero():
+    books = ''.join(f'<a class="dhr-bk" href="/app/media/sach/{k}_Irodori_DungThu.pdf" download="{k}_Irodori_DungThu.pdf"><img src="/app/media/sach/{k}.jpg" alt=""><span><b>{v}</b><small>{j} · 10 trang đầu · PDF</small></span></a>' for k, v, j in SACH)
+    return ('<div id="dHero" class="dhr"><div class="dhr-k"><i></i><i></i><i></i><i></i><span>Bản dùng thử · <span class="jp">模擬試験</span></span></div>'
+            '<h2>Làm đề thi thử <mark>JFT-Basic</mark></h2>'
+            '<p class="dhr-p">Làm thử miễn phí · chấm điểm ngay · xem giải thích từng câu</p>'
+            f'<div class="dhr-soc"><a href="{FB}" target="_blank" rel="noopener">Facebook</a><a href="{TT}" target="_blank" rel="noopener">TikTok</a></div>'
+            '<div class="dhr-bh">⬇ Tải sách PDF</div><div class="dhr-books">' + books + '</div></div>')
+HERO_HTML = _hero()
+DESIGN_CSS = """<style>
+#exam .topbar{display:none!important}
+main:has(#exam.on) > .dct.ic{display:none!important}
+.dhr{position:relative;overflow:hidden;color:#fff;border-radius:28px;padding:30px 32px 26px;margin:0 0 22px;background:radial-gradient(520px 300px at 62% 40%,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 70%),radial-gradient(640px 460px at 8% 12%,#8db8ec 0,rgba(141,184,236,0) 70%),radial-gradient(700px 520px at 92% 8%,#b6d4f5 0,rgba(182,212,245,0) 70%),radial-gradient(620px 520px at 85% 100%,#7fb0e6 0,rgba(127,176,230,0) 70%),linear-gradient(160deg,#9cc3ee 0%,#7fb0e6 55%,#a8cdf2 100%);box-shadow:0 14px 34px #0d2b4026}
+.dhr-k{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.dhr-k i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dhr-k i:nth-child(1){background:#ec6f9b}.dhr-k i:nth-child(2){background:#f2a93b}.dhr-k i:nth-child(3){background:#f2cf2a}.dhr-k i:nth-child(4){background:#9cc443;margin-right:6px}
+.dhr h2{color:#fff;font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:12px 0 8px}
+.dhr h2 mark{white-space:nowrap;background:linear-gradient(transparent 58%,#fde38a 58%,#fde38a 92%,transparent 92%);color:#2a1f4a;padding:0 .06em;border-radius:2px}
+.dhr-p{margin:0;font-size:16px;font-weight:600;color:#f4f8fd}
+.dhr-soc{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.dhr-soc a{background:#fff;color:#2a1f4a;border-radius:999px;padding:9px 18px;font-weight:800;text-decoration:none;font-size:14.5px;box-shadow:0 6px 14px rgba(40,20,80,.15);transition:transform .15s}
+.dhr-soc a:hover{transform:translateY(-1px)}
+.dhr-bh{margin:24px 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.dhr-books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dhr-bk{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:10px 12px;text-decoration:none;color:#2a1f4a;min-width:0;transition:background .15s,transform .15s}
+.dhr-bk:hover{background:rgba(255,255,255,.88);transform:translateY(-1px)}
+.dhr-bk img{width:46px;height:64px;object-fit:cover;border-radius:6px;box-shadow:0 4px 10px rgba(40,20,80,.22);flex:none}
+.dhr-bk b{display:block;font-size:15px}.dhr-bk small{display:block;font-size:12px;color:#4a4370;margin-top:2px;line-height:1.35}
+.exgh{display:flex;align-items:center;gap:9px;font-size:1.1rem;font-weight:800;color:#2a1f4a;margin:26px 0 12px}
+.exgh::before{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#7fb0e6,#0d5a8c);flex:none}
+.exg.free .num{background:linear-gradient(135deg,#7fb0e6,#0d5a8c);box-shadow:0 6px 14px #0d5a8c40}
+.exg.free .fr-ln .num{background:linear-gradient(135deg,#5cc3b0,#1f7a8c);box-shadow:0 6px 14px #1f7a8c40}
+.exg.free .fr-rv .num{background:linear-gradient(135deg,#f7b3cc,#c42f66);box-shadow:0 6px 14px #c42f6640}
+.exg.free .exb{border-radius:20px!important;padding:18px 8px 14px!important}
+.exg.free .exb:hover{border-color:#7fb0e6!important;box-shadow:0 12px 26px #0d5a8c26!important}
+.exg.free .fl{font-size:14px;color:#1f2430}
+.drvi{border:0;border-radius:20px;box-shadow:0 10px 26px #0d2b4018}
+.drvp i{background:#0d5a8cd9}
+.drvi small{background:#e5eff6;color:#0d5a8c}
+.dad{background:linear-gradient(160deg,#9cc3ee,#7fb0e6 55%,#a8cdf2);color:#2a1f4a;box-shadow:0 14px 34px #0d2b4026}
+.dad a{background:#2a1f4a;color:#fff}
+.dadt b{color:#2a1f4a}
+@media(max-width:760px){.dhr-books{grid-template-columns:1fr}.dhr h2 mark{white-space:normal}}
+</style>"""
+s = s.replace('</head>', DESIGN_CSS + '</head>', 1)
 s = s.replace('</head>', DHV_CSS + '</head>', 1)
-s = s.replace('</body>', "<script>(()=>{const H=" + json.dumps(DHV_HTML, ensure_ascii=False) + ";const AD=" + json.dumps(AD_HTML, ensure_ascii=False) + ";const SC=" + json.dumps(SACH_HTML, ensure_ascii=False) + ";const put=()=>{const g=document.querySelector('#examList .exg');if(!g)return;if(!g.classList.contains('free')){g.classList.add('free');g.querySelectorAll('.exb').forEach(b=>{const l=b.getAttribute('aria-label')||'',n=(l.match(/\\d+/)||[''])[0],m=b.querySelector('.num');const E=/(^\\/en(\\/|$)|en\\.html$)/.test(location.pathname),t=/nghe|listening/i.test(l)?'ln':b.classList.contains('rv')?'rv':'mk';b.classList.add('fr-'+t);if(m)m.innerHTML=t==='rv'?'<b>語</b>':(t==='ln'?'<em>🎧</em>':'')+'<b>'+n+'</b>';const c=document.createElement('span');c.className='fl';c.textContent=E?(t==='rv'?'Vocab · Kanji':t==='ln'?'Listening '+n:'Test '+n):(t==='rv'?'Từ vựng · Hán tự':t==='ln'?'Đề nghe '+n:'Đề '+n);b.appendChild(c)})}const h=g.previousElementSibling&&/exgh/.test(g.previousElementSibling.className)?g.previousElementSibling:g;if(!document.getElementById('dSach'))h.insertAdjacentHTML('beforebegin',SC);if(!document.getElementById('dhVid'))g.insertAdjacentHTML('afterend',H);const v=document.getElementById('dhVid');if(v&&!document.getElementById('dAd'))v.insertAdjacentHTML('afterend',AD)};"
+s = s.replace('</body>', "<script>(()=>{const H=" + json.dumps(DHV_HTML, ensure_ascii=False) + ";const AD=" + json.dumps(AD_HTML, ensure_ascii=False) + ";const SC=" + json.dumps(SACH_HTML, ensure_ascii=False) + ";const HR=" + json.dumps(HERO_HTML, ensure_ascii=False) + ";const EN=location.pathname==='/en'||location.pathname==='/en/'||location.pathname.endsWith('en.html');const put=()=>{const g=document.querySelector('#examList .exg');if(!g)return;if(!g.classList.contains('free')){g.classList.add('free');g.querySelectorAll('.exb').forEach(b=>{const l=b.getAttribute('aria-label')||'',n=(l.match(/\\d+/)||[''])[0],m=b.querySelector('.num');const E=/(^\\/en(\\/|$)|en\\.html$)/.test(location.pathname),t=/nghe|listening/i.test(l)?'ln':b.classList.contains('rv')?'rv':'mk';b.classList.add('fr-'+t);if(m)m.innerHTML=t==='rv'?'<b>語</b>':(t==='ln'?'<em>🎧</em>':'')+'<b>'+n+'</b>';const c=document.createElement('span');c.className='fl';c.textContent=E?(t==='rv'?'Vocab · Kanji':t==='ln'?'Listening '+n:'Test '+n):(t==='rv'?'Từ vựng · Hán tự':t==='ln'?'Đề nghe '+n:'Đề '+n);b.appendChild(c)})}const h=g.previousElementSibling&&/exgh/.test(g.previousElementSibling.className)?g.previousElementSibling:g;if(EN){if(!document.getElementById('dSach'))h.insertAdjacentHTML('beforebegin',SC)}else{if(!document.getElementById('dHero')){const L0=document.getElementById('examList');if(L0)L0.insertAdjacentHTML('beforebegin',HR)}}if(!document.getElementById('dhVid'))g.insertAdjacentHTML('afterend',H);const v=document.getElementById('dhVid');if(v&&!document.getElementById('dAd'))v.insertAdjacentHTML('afterend',AD)};"
               "const re=window.renderExams;if(typeof re==='function')window.renderExams=function(){const r=re.apply(this,arguments);put();return r};put()})()</script>\n</body>", 1)
 s = s.replace('</body>', RL_JS + '</body>', 1)   # 23/11: khoá phần Đọc hiểu Đề 2, Đề 3
 # 21/11: tab "Học Gino" — link bản dùng thử của 5 ngành (tên worker lấy theo check-runs: gino-khachsan-trial, gino-vesinhtoanha-trial, gino-cbtp-app/trial, gino-xaydung/trial, gino-butsuryu-app/trial)
