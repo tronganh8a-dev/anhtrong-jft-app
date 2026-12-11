@@ -279,7 +279,7 @@ DHV_CSS += """<style>
 </style>"""
 # 2026-12-11: Làm đề bản dùng thử vẽ lại theo trang chủ (nền xanh trời, chữ trắng, nút bo tròn): tiêu đề + sách + mạng xã hội gom vào 1 khối hero
 def _hero():
-    books = ''.join(f'<button type="button" class="dhr-bk" data-pdf="/app/media/sach/{k}_Irodori_DungThu.pdf" data-pt="{v}"><img src="/app/media/sach/{k}.jpg" alt=""><span><b>{v}</b><small>{j} · 10 trang đầu · xem trực tiếp</small></span></button>' for k, v, j in SACH)
+    books = ''.join(f'<button type="button" class="dhr-bk" data-pdf="/app/media/sach/{k}_Irodori_DungThu.pdf" data-pt="{v}"><img src="/app/media/sach/{k}.webp" alt=""><span><b>{v}</b><small>{j} · 10 trang đầu · xem trực tiếp</small></span></button>' for k, v, j in SACH)
     teacher = ('<div class="dhr-t"><img class="dhr-tp" src="/app/media/gino/gv_cutout.webp" alt="Thầy Vương Trọng Anh">'
                '<div class="dhr-tc"><b>Vương Trọng Anh</b><small>Trọng Anh sensei · Luyện thi JFT-Basic &amp; Tokutei Gino</small>'
                '<ul><li>JLPT N1 · Boki 3 · IT Passport</li><li>Học bổng MEXT · ĐH Giáo dục Osaka</li><li>Tốt nghiệp xuất sắc · ĐH Hà Nội</li></ul></div></div>')
