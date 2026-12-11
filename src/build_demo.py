@@ -277,10 +277,14 @@ DHV_CSS += """<style>
 # 2026-12-11: Làm đề bản dùng thử vẽ lại theo trang chủ (nền xanh trời, chữ trắng, nút bo tròn): tiêu đề + sách + mạng xã hội gom vào 1 khối hero
 def _hero():
     books = ''.join(f'<button type="button" class="dhr-bk" data-pdf="/app/media/sach/{k}_Irodori_DungThu.pdf" data-pt="{v}"><img src="/app/media/sach/{k}.jpg" alt=""><span><b>{v}</b><small>{j} · 10 trang đầu · xem trực tiếp</small></span></button>' for k, v, j in SACH)
-    return ('<div id="dHero" class="dhr"><div class="dhr-k"><i></i><i></i><i></i><i></i><span>Bản dùng thử · <span class="jp">模擬試験</span></span></div>'
+    teacher = ('<div class="dhr-t"><img class="dhr-tp" src="/app/media/gino/gv_cutout.webp" alt="Thầy Vương Trọng Anh">'
+               '<div class="dhr-tc"><b>Vương Trọng Anh</b><small>Trọng Anh sensei · Luyện thi JFT-Basic &amp; Tokutei Gino</small>'
+               '<ul><li>JLPT N1 · Boki 3 · IT Passport</li><li>Học bổng MEXT · ĐH Giáo dục Osaka</li><li>Tốt nghiệp xuất sắc · ĐH Hà Nội</li></ul></div></div>')
+    return ('<div id="dHero" class="dhr"><div class="dhr-g"><div class="dhr-l"><div class="dhr-k"><i></i><i></i><i></i><i></i><span>Bản dùng thử · <span class="jp">模擬試験</span></span></div>'
             '<h2>Làm đề thi thử <mark>JFT-Basic</mark></h2>'
             '<p class="dhr-p">Làm thử miễn phí · chấm điểm ngay · xem giải thích từng câu</p>'
-            f'<div class="dhr-soc"><a href="{FB}" target="_blank" rel="noopener">Facebook</a><a href="{TT}" target="_blank" rel="noopener">TikTok</a></div>'
+            f'<div class="dhr-soc"><a href="{FB}" target="_blank" rel="noopener">Facebook</a><a href="{TT}" target="_blank" rel="noopener">TikTok</a></div></div>'
+            + teacher + '</div>'
             '<div class="dhr-bh">📖 Xem sách PDF</div><div class="dhr-books">' + books + '</div></div>')
 HERO_HTML = _hero()
 DESIGN_CSS = """<style>
@@ -327,7 +331,16 @@ button.dhr-bk{font:inherit;cursor:pointer;text-align:left}
 .dad{background:linear-gradient(160deg,#9cc3ee,#7fb0e6 55%,#a8cdf2);color:#2a1f4a;box-shadow:0 14px 34px #0d2b4026}
 .dad a{background:#2a1f4a;color:#fff}
 .dadt b{color:#2a1f4a}
-@media(max-width:760px){.dhr-books{grid-template-columns:1fr}.dhr h2 mark{white-space:normal}}
+.dhr-g{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:end}
+.dhr-l{align-self:start}
+.dhr-t{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.dhr-tp{align-self:center;height:230px;width:auto;max-width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 14px 18px rgba(30,15,60,.28));margin-bottom:-6px}
+.dhr-tc{background:rgba(255,255,255,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:12px 14px;color:#2a1f4a}
+.dhr-tc b{display:block;font-size:16px}.dhr-tc small{display:block;font-size:12px;color:#4a4370;margin-top:2px;line-height:1.35}
+.dhr-tc ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.dhr-tc li{font-size:12.5px;font-weight:700;color:#2a1f4a;padding-left:12px;position:relative}
+.dhr-tc li::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:#c42f66}
+@media(max-width:760px){.dhr-g{grid-template-columns:1fr}.dhr-t{flex-direction:column;align-items:stretch;margin-top:10px}.dhr-tp{height:170px;align-self:center;margin:0 0 -6px;flex:none}.dhr-tc{flex:none}.dhr-books{grid-template-columns:1fr}.dhr h2 mark{white-space:normal}}
 </style>"""
 s = s.replace('</head>', DESIGN_CSS + '</head>', 1)
 s = s.replace('</head>', DHV_CSS + '</head>', 1)
