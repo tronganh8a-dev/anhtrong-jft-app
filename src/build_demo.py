@@ -7,6 +7,9 @@ A = os.path.dirname(os.path.abspath(__file__)) + '/'
 P = A + '../public/'; D = A + '../demo/public/'
 if os.path.exists(D): shutil.rmtree(D)
 os.makedirs(D + 'app/data')
+# 2026-12-11: worker bản dùng thử lấy file tĩnh từ demo/public → phải có sẵn ảnh bìa, logo, ảnh giáo viên, sách PDF (trước đây thiếu nên ảnh bị vỡ)
+for _d in ('app/media/cover', 'app/media/brand', 'app/media/gino', 'app/media/sach', 'app/media/news'):
+    if os.path.isdir(P + _d): shutil.copytree(P + _d, D + _d, dirs_exist_ok=True)
 def load(f):
     s = open(P + 'app/data/' + f, encoding='utf-8').read()
     return s[s.index('=') + 1:s.index(';window.EXTLINKS') if 'EXTLINKS' in s else s.rindex(';')]
