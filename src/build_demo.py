@@ -370,7 +370,7 @@ PDF_JS = ("<div id=\"dPdf\"><div class=\"box\"><div class=\"bar\"><b id=\"dPdfT\
           "document.getElementById('dPdfX').onclick=close;M.onclick=e=>{if(e.target===M)close()};"
           "document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});"
           "document.addEventListener('click',e=>{const b=e.target.closest('[data-pdf]');if(!b)return;e.preventDefault();"
-          "const u=b.getAttribute('data-pdf');document.getElementById('dPdfT').textContent=b.getAttribute('data-pt')||'Sách PDF';"
+          "const u=b.getAttribute('data-pdf');if(matchMedia('(max-width:760px)').matches||/iPad|iPhone|iPod|Android/.test(navigator.userAgent)){window.open(u,'_blank');return}document.getElementById('dPdfT').textContent=b.getAttribute('data-pt')||'Sách PDF';"
           "document.getElementById('dPdfO').href=u;F.src=u+'#view=FitH';M.classList.add('on')})})()</script>")
 s = s.replace('</body>', PDF_JS + '</body>', 1)   # 23/11: khoá phần Đọc hiểu Đề 2, Đề 3
 # 21/11: tab "Học Gino" — link bản dùng thử của 5 ngành (tên worker lấy theo check-runs: gino-khachsan-trial, gino-vesinhtoanha-trial, gino-cbtp-app/trial, gino-xaydung/trial, gino-butsuryu-app/trial)
