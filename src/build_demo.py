@@ -320,6 +320,17 @@ button.dhr-bk{font:inherit;cursor:pointer;text-align:left}
 @media(max-width:760px){#dPdf{padding:0}#dPdf .box{height:100%;border-radius:0}#dPdf .bar a{display:none}}
 .dhr-bk img{width:46px;height:64px;object-fit:cover;border-radius:6px;box-shadow:0 4px 10px rgba(40,20,80,.22);flex:none}
 .dhr-bk b{display:block;font-size:15px}.dhr-bk small{display:block;font-size:12px;color:#4a4370;margin-top:2px;line-height:1.35}
+/* 2026-12-11: dấu hiệu bấm được — nút tròn ›, sách rung nhẹ và viền sáng lặp lại */
+.dhr-bk{position:relative;overflow:visible;box-shadow:0 6px 16px rgba(40,20,80,.12)}
+.dhr-bk span{flex:1;min-width:0}
+.dhr-bk::after{content:"›";flex:none;width:30px;height:30px;border-radius:50%;background:#c42f66;color:#fff;font-size:22px;line-height:28px;text-align:center;font-weight:800;box-shadow:0 4px 10px rgba(196,47,102,.35);margin-left:auto;animation:dhrNudge 2.4s ease-in-out infinite}
+.dhr-bk:nth-child(2)::after{animation-delay:.3s}.dhr-bk:nth-child(3)::after{animation-delay:.6s}
+.dhr-bk img{animation:dhrGlow 2.4s ease-in-out infinite}
+.dhr-bk:nth-child(2) img{animation-delay:.3s}.dhr-bk:nth-child(3) img{animation-delay:.6s}
+@keyframes dhrNudge{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(4px)}90%{transform:translateX(0)}}
+@keyframes dhrGlow{0%,70%,100%{box-shadow:0 4px 10px rgba(40,20,80,.22)}80%{box-shadow:0 0 0 4px rgba(255,255,255,.9),0 0 0 7px rgba(196,47,102,.55)}}
+@media(max-width:760px){.dhr-bk::after{width:24px;height:24px;font-size:18px;line-height:22px}}
+@media(prefers-reduced-motion:reduce){.dhr-bk::after,.dhr-bk img{animation:none}}
 .exgh{display:flex;align-items:center;gap:9px;font-size:1.1rem;font-weight:800;color:#2a1f4a;margin:26px 0 12px}
 .exgh::before{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#7fb0e6,#0d5a8c);flex:none}
 .exg.free .num{background:linear-gradient(135deg,#7fb0e6,#0d5a8c);box-shadow:0 6px 14px #0d5a8c40}
