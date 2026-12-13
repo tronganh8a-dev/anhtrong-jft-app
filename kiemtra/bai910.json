@@ -1,0 +1,117 @@
+{
+"title": "Kiểm tra đầu giờ · Bài 9–10",
+"secs": [
+{
+"name": "Văn tự · Từ vựng",
+"n": 10
+},
+{
+"name": "Hội thoại · Mẫu câu",
+"n": 10
+}
+],
+"key": [
+{
+"a": 1,
+"ex": "練習（れんしゅう）nghĩa là luyện tập. Chú ý trường âm う ở cuối."
+},
+{
+"a": 2,
+"ex": "発音（はつおん）nghĩa là phát âm. Không có âm ngắt っ."
+},
+{
+"a": 0,
+"ex": "苦手 là không giỏi, không có sở trường về một việc. Trái nghĩa với 得意."
+},
+{
+"a": 1,
+"ex": "説明する（せつめいする）nghĩa là giải thích."
+},
+{
+"a": 0,
+"ex": "教える là chỉ dạy cho người khác, 借りる là mượn, 習う là học từ người khác."
+},
+{
+"a": 2,
+"ex": "参加（さんか）nghĩa là tham gia. 参加する thường đi với trợ từ に."
+},
+{
+"a": 0,
+"ex": "公民館（こうみんかん）là nhà văn hoá cộng đồng, nơi thường tổ chức lớp học và hoạt động địa phương."
+},
+{
+"a": 2,
+"ex": "申し込み là việc đăng ký tham gia một lớp học hay khoá học."
+},
+{
+"a": 1,
+"ex": "無料 là miễn phí, 有料 là có tính phí, 半額 là nửa giá."
+},
+{
+"a": 1,
+"ex": "書道 là thư đạo, nghệ thuật viết chữ bằng bút lông. 合気道 là võ Aikido, 茶道 là trà đạo."
+},
+{
+"a": 2,
+"ex": "どこで hỏi địa điểm thực hiện hành động. Cần trả lời nơi học, không phải thời gian hay tần suất học."
+},
+{
+"a": 0,
+"ex": "そんなことないです là cách đáp khiêm tốn khi được khen. まだまだです nghĩa là bản thân vẫn còn phải học nhiều."
+},
+{
+"a": 1,
+"ex": "でも thể hiện sự tương phản. Chữ Hán khó nhưng nói là sở trường nên chọn 得意です."
+},
+{
+"a": 2,
+"ex": "～てもらえませんか là mẫu nhờ vả lịch sự. いいですよ thể hiện sự đồng ý, rồi yêu cầu cho xem email."
+},
+{
+"a": 0,
+"ex": "どうやって hỏi phương pháp. アプリを使って nghĩa là bằng cách dùng ứng dụng."
+},
+{
+"a": 1,
+"ex": "～てみたいんですが dùng để nói mong muốn thử làm gì rồi mở đầu lời nhờ hoặc hỏi. Câu trả lời phải trả lời có hay không có lớp học gần đây."
+},
+{
+"a": 0,
+"ex": "月に何回 hỏi tần suất trong một tháng. 月に4回 nghĩa là 4 lần mỗi tháng."
+},
+{
+"a": 2,
+"ex": "～たことがあります diễn tả kinh nghiệm đã từng làm. Vì chưa từng học nên chọn mong muốn học trong tương lai."
+},
+{
+"a": 1,
+"ex": "～ましょうか dùng để chủ động đề nghị giúp đỡ."
+},
+{
+"a": 0,
+"ex": "いつから hỏi thời điểm bắt đầu. ～ています thể hiện việc học vẫn tiếp tục đến hiện tại."
+}
+],
+"qs": [
+"「練習」の読み方はどれですか。",
+"「発音」の読み方はどれですか。",
+"日本語の文法はわかりますが、話すのはあまり上手じゃありません。会話は（ ）です。",
+"「説明する」の読み方はどれですか。",
+"この漢字が読めません。読み方を（ ）ください。",
+"「参加」の読み方はどれですか。",
+"「公民館」の読み方はどれですか。",
+"日本語教室に参加したいです。まず、電話で（ ）をします。",
+"この料理教室の参加費は0円です。（ ）で参加できます。",
+"筆を使って、漢字などをきれいに書くことを何と言いますか。",
+"A：日本語はどこで勉強しましたか。B：（ ）",
+"A：日本語が上手ですね。B：（ ）。まだまだです。",
+"A：日本語の勉強はどうですか。B：漢字は難しいです。でも、話すのは（ ）。",
+"A：すみません。このメールの日本語をチェックしてもらえませんか。B：（ ）",
+"A：どうやって日本語の発音を練習していますか。B：（ ）",
+"A：書道をやってみたいんですが、近くに教室がありますか。B：（ ）",
+"A：日本語のクラスは月に何回ありますか。B：（ ）",
+"A：日本の料理を習ったことがありますか。B：いいえ、まだありません。でも、（ ）。",
+"A：日本語教室に参加したいんですが、申し込みの仕方がわかりません。B：じゃあ、私が（ ）。",
+"A：いつから日本語を勉強していますか。B：（ ）"
+]
+}
