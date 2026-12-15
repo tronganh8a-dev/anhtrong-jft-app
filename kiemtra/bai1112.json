@@ -1,0 +1,141 @@
+{
+"title": "Kiểm tra Bài 11–12",
+"secs": [
+{
+"name": "Từ vựng",
+"n": 10
+},
+{
+"name": "Chữ Hán",
+"n": 6
+},
+{
+"name": "Ngữ pháp",
+"n": 8
+}
+],
+"key": [
+{
+"a": 3,
+"ex": "<b class=\"jp\">おにぎり</b> – Cơm nắm (Bài 11)"
+},
+{
+"a": 3,
+"ex": "<b class=\"jp\"><ruby>果物<rt>くだもの</rt></ruby></b> – Trái cây (Bài 11)"
+},
+{
+"a": 2,
+"ex": "<b class=\"jp\">ソフトドリンク</b> – Nước ngọt / đồ uống không cồn (Bài 11)"
+},
+{
+"a": 0,
+"ex": "<b class=\"jp\">まずい</b> – Dở / không ngon (Bài 12)"
+},
+{
+"a": 0,
+"ex": "<b class=\"jp\"><ruby>焼肉<rt>やきにく</rt></ruby>のたれ・ソース</b> – Nước sốt thịt nướng / sốt (Bài 11)"
+},
+{
+"a": 0,
+"ex": "<b class=\"jp\">わりばし</b> – Đũa dùng một lần (Bài 11)"
+},
+{
+"a": 1,
+"ex": "<b class=\"jp\">お<ruby>皿<rt>さら</rt></ruby></b> – Đĩa (Bài 11)"
+},
+{
+"a": 1,
+"ex": "<b class=\"jp\"><ruby>肉<rt>にく</rt></ruby></b> – Thịt (Bài 11)"
+},
+{
+"a": 1,
+"ex": "<b class=\"jp\">おいしい</b> – Ngon (Bài 12)"
+},
+{
+"a": 2,
+"ex": "<b class=\"jp\">お<ruby>酒<rt>さけ</rt></ruby></b> – Rượu / đồ uống có cồn (Bài 11)"
+},
+{
+"a": 2,
+"ex": "<b class=\"jp\"><ruby>果物<rt>くだもの</rt></ruby></b> – Trái cây"
+},
+{
+"a": 0,
+"ex": "<b class=\"jp\"><ruby>焼肉<rt>やきにく</rt></ruby>のたれ・ソース</b> – Nước sốt thịt nướng / sốt"
+},
+{
+"a": 1,
+"ex": "<b class=\"jp\">お<ruby>皿<rt>さら</rt></ruby></b> – Đĩa"
+},
+{
+"a": 3,
+"ex": "<b class=\"jp\"><ruby>肉<rt>にく</rt></ruby></b> – Thịt"
+},
+{
+"a": 2,
+"ex": "<b class=\"jp\">お<ruby>酒<rt>さけ</rt></ruby></b> – Rượu / đồ uống có cồn"
+},
+{
+"a": 3,
+"ex": "<b class=\"jp\"><ruby>牛乳<rt>ぎゅうにゅう</rt></ruby></b> – Sữa"
+},
+{
+"a": 2,
+"ex": "A đề nghị mang gì đó, B nhờ mang bánh kẹo: <ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>ってください. Các câu khác sai thì hoặc sai trợ từ."
+},
+{
+"a": 3,
+"ex": "Phủ định của tính từ đuôi い khi nối câu: <ruby>辛<rt>つら</rt></ruby>くない → <ruby>辛<rt>つら</rt></ruby>くなくて. Các dạng khác sai cách chia."
+},
+{
+"a": 0,
+"ex": "Nghe giới thiệu rồi quyết định dùng thử: <ruby>使<rt>つか</rt></ruby>ってみます. <ruby>使<rt>つか</rt></ruby>ってあります, <ruby>使<rt>つか</rt></ruby>ってなります không hợp ngữ cảnh."
+},
+{
+"a": 3,
+"ex": "Có を và là lời nhờ người khác làm, nên dùng tha động từ つける: つけてください. ついて là tự động từ, không đi với を."
+},
+{
+"a": 0,
+"ex": "Uống gì cũng được: <ruby>何<rt>なん</rt></ruby>でもいいです. <ruby>何<rt>なに</rt></ruby>も đi với phủ định, <ruby>何<rt>なに</rt></ruby>か là 「cái gì đó」, <ruby>何<rt>なに</rt></ruby>がいいです không tự nhiên."
+},
+{
+"a": 3,
+"ex": "Đúng mẫu là N の ほう が いいです. Các lựa chọn khác sai trợ từ hoặc thiếu いい."
+},
+{
+"a": 3,
+"ex": "Đáp lại <ruby>行<rt>い</rt></ruby>ってきます là いってらっしゃい. おかえりなさい đáp lại ただいま khi về; ただいま, いってきます là câu của người đi/về."
+},
+{
+"a": 1,
+"ex": "Danh từ ＋ の ＋ ほう: お<ruby>茶<rt>ちゃ</rt></ruby>のほうがいいです. が, を, な không nối danh từ với ほう."
+}
+],
+"qs": [
+"「Cơm nắm」",
+"「Trái cây」",
+"「Nước ngọt / đồ uống không cồn」",
+"「Dở / không ngon」",
+"「Nước sốt thịt nướng / sốt」",
+"「Đũa dùng một lần」",
+"「Đĩa」",
+"「Thịt」",
+"「Ngon」",
+"「Rượu / đồ uống có cồn」",
+"果物",
+"焼肉のたれ・ソース",
+"お皿",
+"肉",
+"お酒",
+"牛乳",
+"A：あしたの 花見、何か 持って 行きましょうか。B：じゃあ、＿＿＿。",
+"この カレーは 辛く＿＿＿、おいしいです。",
+"A：この アプリ、便利ですよ。B：そうですか。じゃあ、使って ＿＿＿。",
+"暗いですね。電気を ＿＿＿ ください。",
+"A：何を 飲みますか。B：＿＿＿",
+"A：ビールと ワイン、どっちが いいですか。B：＿＿＿",
+"A：じゃあ、行ってきます。B：＿＿＿",
+"A：温かい お茶と 冷たい お茶、どっちが いいですか。B：冷たい お茶＿＿＿ ほうが いいです。"
+]
+}
