@@ -51163,5 +51163,884 @@
     "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">日本語教師になり</span></div><div class=\"vk\"><div class=\"vkw jp\"><ruby>日本語教師になる<rt>にほんごきょうしになる</rt></ruby></div><div class=\"vkm\"><span class=\"vkp\">Động từ</span><span class=vkh>NHẬT BẢN NGỮ GIÁO SƯ</span><b>Trở thành giáo viên tiếng Nhật</b></div></div><span class=\"lb\">DỊCH</span><div>Khi về nước, tôi muốn trở thành giáo viên dạy tiếng Nhật cho người Việt ở trường.</div><span class=\"lb\">GIẢI THÍCH</span><div>日本語教師になる là trở thành giáo viên tiếng Nhật. Dạy tiếng Nhật ở trường (日本語を教える) là việc của giáo viên. 通訳 là phiên dịch viên; ガイド là hướng dẫn viên; 職人 là thợ lành nghề, không dạy học ở trường.</div>"
    }
   ]
+ },
+ {
+  "id": "tongon-s1-1-12",
+  "group": "Tổng ôn · 初級1",
+  "title": "Tổng ôn Bài 1–12",
+  "sub": "30 câu · 文字と語彙 · 会話と表現 · 読解 (không có phần nghe)",
+  "time": 30,
+  "qs": [
+   {
+    "s": "文字と語彙",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "下線の ことばの 読み方として いちばん いい ものを えらんでください。<br><br>「<u><ruby>果物<rt>くだもの</rt></ruby></u>を 買いました。」",
+    "o": [
+     {
+      "t": "かだもの"
+     },
+     {
+      "t": "くだもの"
+     },
+     {
+      "t": "くたもの"
+     },
+     {
+      "t": "かぶつ"
+     }
+    ],
+    "a": [
+     1
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">くだもの</span></div><span class=\"lb\">DỊCH</span><div>Tôi đã mua trái cây.</div><span class=\"lb\">GIẢI THÍCH</span><div>«果物|くだもの» là trái cây. Không đọc là かだもの (âm đầu か thay vì く).</div>"
+   },
+   {
+    "s": "文字と語彙",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "下線の ことばの 読み方として いちばん いい ものを えらんでください。<br><br>「数学は <u><ruby>苦手<rt>にがて</rt></ruby></u>です。」",
+    "o": [
+     {
+      "t": "にがい"
+     },
+     {
+      "t": "くて"
+     },
+     {
+      "t": "にがて"
+     },
+     {
+      "t": "にかて"
+     }
+    ],
+    "a": [
+     2
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">にがて</span></div><span class=\"lb\">DỊCH</span><div>Tôi không giỏi môn toán.</div><span class=\"lb\">GIẢI THÍCH</span><div>«苦手|にがて» là không giỏi, không sở trường. Đừng nhầm với «苦|にが»い (đắng).</div>"
+   },
+   {
+    "s": "文字と語彙",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "下線の ことばの 読み方として いちばん いい ものを えらんでください。<br><br>「カレーは <u><ruby>辛<rt>から</rt></ruby>い</u>です。」",
+    "o": [
+     {
+      "t": "つらい"
+     },
+     {
+      "t": "からい"
+     },
+     {
+      "t": "かろい"
+     },
+     {
+      "t": "はやい"
+     }
+    ],
+    "a": [
+     1
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">からい</span></div><span class=\"lb\">DỊCH</span><div>Cà ri thì cay.</div><span class=\"lb\">GIẢI THÍCH</span><div>«辛い|からい» là cay. つらい (đau khổ, vất vả) là nghĩa khác, dễ nhầm vì cùng chữ 辛.</div>"
+   },
+   {
+    "s": "文字と語彙",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "下線の ことばの 読み方として いちばん いい ものを えらんでください。<br><br>「<u><ruby>寒<rt>さむ</rt></ruby>い</u>ので コートを 着ます。」",
+    "o": [
+     {
+      "t": "さむし"
+     },
+     {
+      "t": "さむい"
+     },
+     {
+      "t": "あつい"
+     },
+     {
+      "t": "かんい"
+     }
+    ],
+    "a": [
+     1
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">さむい</span></div><span class=\"lb\">DỊCH</span><div>Trời lạnh nên tôi mặc áo khoác.</div><span class=\"lb\">GIẢI THÍCH</span><div>«寒い|さむい» là lạnh. あつい là nóng (trái nghĩa).</div>"
+   },
+   {
+    "s": "文字と語彙",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "下線の ことばの 読み方として いちばん いい ものを えらんでください。<br><br>「あの <u><ruby>交差点<rt>こうさてん</rt></ruby></u>で 右に 曲がって ください。」",
+    "o": [
+     {
+      "t": "こうさえん"
+     },
+     {
+      "t": "こうさてん"
+     },
+     {
+      "t": "こうしゃてん"
+     },
+     {
+      "t": "こうせきてん"
+     }
+    ],
+    "a": [
+     1
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">こうさてん</span></div><span class=\"lb\">DỊCH</span><div>Hãy rẽ phải ở ngã tư đằng kia.</div><span class=\"lb\">GIẢI THÍCH</span><div>«交差点|こうさてん» là ngã tư, giao lộ. Chú ý âm てん (点), không phải えん.</div>"
+   },
+   {
+    "s": "文字と語彙",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "下線の ことばの 読み方として いちばん いい ものを えらんでください。<br><br>「<u><ruby>写真<rt>しゃしん</rt></ruby></u>を 撮りましょう。」",
+    "o": [
+     {
+      "t": "しゃじん"
+     },
+     {
+      "t": "しゃいん"
+     },
+     {
+      "t": "しゃしん"
+     },
+     {
+      "t": "しゃしゅん"
+     }
+    ],
+    "a": [
+     2
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">しゃしん</span></div><span class=\"lb\">DỊCH</span><div>Chúng ta chụp ảnh nhé.</div><span class=\"lb\">GIẢI THÍCH</span><div>«写真|しゃしん» là ảnh. «社員|しゃいん» là nhân viên công ty, rất dễ nhầm vì cùng chữ しゃ.</div>"
+   },
+   {
+    "s": "文字と語彙",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "下線の ことばの 読み方として いちばん いい ものを えらんでください。<br><br>「<u><ruby>旅行<rt>りょこう</rt></ruby></u>が 好きです。」",
+    "o": [
+     {
+      "t": "りょうこう"
+     },
+     {
+      "t": "りょこう"
+     },
+     {
+      "t": "たびこう"
+     },
+     {
+      "t": "りょこ"
+     }
+    ],
+    "a": [
+     1
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">りょこう</span></div><span class=\"lb\">DỊCH</span><div>Tôi thích đi du lịch.</div><span class=\"lb\">GIẢI THÍCH</span><div>«旅行|りょこう» là du lịch. Âm dài đúng là りょ・こ・う.</div>"
+   },
+   {
+    "s": "文字と語彙",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "次の ことばを 漢字で 書いたとき、いちばん いい ものを えらんでください。<br><br>「おさら」",
+    "o": [
+     {
+      "t": "血"
+     },
+     {
+      "t": "皿"
+     },
+     {
+      "t": "冊"
+     },
+     {
+      "t": "皮"
+     }
+    ],
+    "a": [
+     1
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">皿</span></div><span class=\"lb\">DỊCH</span><div>Cái đĩa.</div><span class=\"lb\">GIẢI THÍCH</span><div>«お皿|おさら» viết là 皿 (mãnh/đĩa). 血 là máu (ち), đọc khác.</div>"
+   },
+   {
+    "s": "文字と語彙",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "次の ことばを 漢字で 書いたとき、いちばん いい ものを えらんでください。<br><br>「ぎゅうにゅう」",
+    "o": [
+     {
+      "t": "午乳"
+     },
+     {
+      "t": "牛乳"
+     },
+     {
+      "t": "牛入"
+     },
+     {
+      "t": "中乳"
+     }
+    ],
+    "a": [
+     1
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">牛乳</span></div><span class=\"lb\">DỊCH</span><div>Sữa.</div><span class=\"lb\">GIẢI THÍCH</span><div>«牛乳|ぎゅうにゅう» là sữa. 午 (ngọ) đọc ご, không phải ぎゅう.</div>"
+   },
+   {
+    "s": "文字と語彙",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "（　　）に入れるのに いちばん いい ものを えらんでください。<br><br>ここは 田舎なので、（　　）が 多いです。",
+    "o": [
+     {
+      "t": "都会"
+     },
+     {
+      "t": "緑"
+     },
+     {
+      "t": "交番"
+     },
+     {
+      "t": "銀行"
+     }
+    ],
+    "a": [
+     1
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">緑</span></div><span class=\"lb\">DỊCH</span><div>Ở đây là vùng quê nên có nhiều cây xanh.</div><span class=\"lb\">GIẢI THÍCH</span><div>«緑が多い|みどりがおおい» là nhiều cây xanh, đúng với bối cảnh vùng quê. 都会 là thành phố, trái với 田舎.</div>"
+   },
+   {
+    "s": "会話と表現",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "A：ケーキと コーヒー、（　　）が いいですか？<br>B：コーヒーの ほうが いいです。",
+    "o": [
+     {
+      "t": "どっち"
+     },
+     {
+      "t": "どこ"
+     },
+     {
+      "t": "だれ"
+     },
+     {
+      "t": "どんな"
+     }
+    ],
+    "a": [
+     0
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">どっち</span></div><span class=\"lb\">DỊCH</span><div>A: Bánh kem và cà phê, bạn muốn cái nào? B: Tôi muốn cà phê hơn.</div><span class=\"lb\">GIẢI THÍCH</span><div>Hỏi chọn giữa hai thứ: どっち. どこ là hỏi nơi chốn.</div>"
+   },
+   {
+    "s": "会話と表現",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "A：この かばん、重そうですね。<br>B：ありがとうございます。（　　）。",
+    "o": [
+     {
+      "t": "持ちましょうか"
+     },
+     {
+      "t": "持ってもらえますか"
+     },
+     {
+      "t": "持ちたいです"
+     },
+     {
+      "t": "持ってきました"
+     }
+    ],
+    "a": [
+     0
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">持ちましょうか</span></div><span class=\"lb\">DỊCH</span><div>A: Cái cặp này trông nặng nhỉ. B: Cảm ơn. (A): Để tôi cầm giúp nhé?</div><span class=\"lb\">GIẢI THÍCH</span><div>〜ましょうか = đề nghị làm giúp người khác. 〜てもらえますか là nhờ người khác làm, ngược hướng.</div>"
+   },
+   {
+    "s": "会話と表現",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "「すみません、写真を（　　）。」",
+    "o": [
+     {
+      "t": "撮ってもらえませんか"
+     },
+     {
+      "t": "撮りましょうか"
+     },
+     {
+      "t": "撮ったことがあります"
+     },
+     {
+      "t": "撮りたくないです"
+     }
+    ],
+    "a": [
+     0
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">撮ってもらえませんか</span></div><span class=\"lb\">DỊCH</span><div>Xin lỗi, anh/chị có thể chụp giúp tôi tấm ảnh được không?</div><span class=\"lb\">GIẢI THÍCH</span><div>〜てもらえませんか là nhờ vả lịch sự. 撮りましょうか là người nói đề nghị làm, không phải nhờ.</div>"
+   },
+   {
+    "s": "会話と表現",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "寝る（　　）に、歯を 磨きます。",
+    "o": [
+     {
+      "t": "前"
+     },
+     {
+      "t": "あと"
+     },
+     {
+      "t": "とき"
+     },
+     {
+      "t": "ところ"
+     }
+    ],
+    "a": [
+     0
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">前</span></div><span class=\"lb\">DỊCH</span><div>Trước khi ngủ, tôi đánh răng.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜前に = trước khi làm việc gì. あとで là sau khi, đối nghĩa.</div>"
+   },
+   {
+    "s": "会話と表現",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "A：北海道へ 行った ことが ありますか。<br>B：はい、（　　）。",
+    "o": [
+     {
+      "t": "一度 あります"
+     },
+     {
+      "t": "一度 行きます"
+     },
+     {
+      "t": "一度 行くつもりです"
+     },
+     {
+      "t": "まだ 行きません"
+     }
+    ],
+    "a": [
+     0
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">一度 あります</span></div><span class=\"lb\">DỊCH</span><div>A: Bạn đã từng đến Hokkaido chưa? B: Vâng, tôi đã đi một lần rồi.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜たことがあります = đã từng làm. Đáp án dùng あります để trả lời cho câu hỏi kinh nghiệm.</div>"
+   },
+   {
+    "s": "会話と表現",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "（　　）、電話して ください。",
+    "o": [
+     {
+      "t": "暇な とき"
+     },
+     {
+      "t": "暇だ けど"
+     },
+     {
+      "t": "暇で"
+     },
+     {
+      "t": "暇に"
+     }
+    ],
+    "a": [
+     0
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">暇な とき</span></div><span class=\"lb\">DỊCH</span><div>Khi nào rảnh, hãy gọi điện cho tôi.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜とき (khi) với tính từ な: 暇な とき. 暇だけど là \"nhưng rảnh\", không đúng cấu trúc thời điểm.</div>"
+   },
+   {
+    "s": "会話と表現",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "A：どちらの 店が いいですか。<br>B：（　　）。",
+    "o": [
+     {
+      "t": "この 店の ほうが いいです"
+     },
+     {
+      "t": "この 店が ほうが いいです"
+     },
+     {
+      "t": "この 店に ほうが いいです"
+     },
+     {
+      "t": "この 店は いいの ほう"
+     }
+    ],
+    "a": [
+     0
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">この 店の ほうが いいです</span></div><span class=\"lb\">DỊCH</span><div>A: Quán nào tốt hơn? B: Quán này tốt hơn.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜のほうがいいです = cái này tốt hơn (so với cái kia). Không dùng が trước ほう.</div>"
+   },
+   {
+    "s": "会話と表現",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "私は 早く 起きる（　　）が 苦手です。",
+    "o": [
+     {
+      "t": "の"
+     },
+     {
+      "t": "こと"
+     },
+     {
+      "t": "ため"
+     },
+     {
+      "t": "よう"
+     }
+    ],
+    "a": [
+     0
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">の</span></div><span class=\"lb\">DỊCH</span><div>Tôi không giỏi việc dậy sớm.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜のが 苦手です = không giỏi việc làm V. Dùng の để danh từ hoá động từ.</div>"
+   },
+   {
+    "s": "会話と表現",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "このケーキ、（　　）ですね。",
+    "o": [
+     {
+      "t": "おいしそう"
+     },
+     {
+      "t": "おいしいそう"
+     },
+     {
+      "t": "おいしくそう"
+     },
+     {
+      "t": "おいしそうで"
+     }
+    ],
+    "a": [
+     0
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">おいしそう</span></div><span class=\"lb\">DỊCH</span><div>Chiếc bánh này trông ngon nhỉ.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜そう (trông có vẻ): bỏ い rồi thêm そう. おいしいそう là sai.</div>"
+   },
+   {
+    "s": "会話と表現",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "ドアが（　　）。",
+    "o": [
+     {
+      "t": "開きました"
+     },
+     {
+      "t": "開けました"
+     },
+     {
+      "t": "開けて"
+     },
+     {
+      "t": "開く"
+     }
+    ],
+    "a": [
+     0
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">開きました</span></div><span class=\"lb\">DỊCH</span><div>Cửa đã mở.</div><span class=\"lb\">GIẢI THÍCH</span><div>開きます là tự động từ (tự mở, không cần người tác động). 開けます là tha động từ, phải có người mở.</div>"
+   },
+   {
+    "s": "読解",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "次の 文を 読んで、しつもんに 答えてください。<br><br>【図書館への道】<br>駅を出て、まっすぐ行きます。2つ目の角を右に曲がってください。銀行の前を通ります。図書館は公園のとなりにあります。<br><br>しつもん：図書館へ行くとき、最初にどこで曲がりますか。",
+    "o": [
+     {
+      "t": "1つ目の角を左"
+     },
+     {
+      "t": "2つ目の角を右"
+     },
+     {
+      "t": "3つ目の角を右"
+     },
+     {
+      "t": "銀行の前で左"
+     }
+    ],
+    "a": [
+     1
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">2つ目の角を右</span></div><span class=\"lb\">DỊCH</span><div>Khi đi đến thư viện, đầu tiên rẽ phải ở góc đường thứ hai.</div><span class=\"lb\">GIẢI THÍCH</span><div>Đọc hướng dẫn: đi thẳng, rẽ phải ở góc thứ hai. Tiêu đề ghi 図書館への道 nên không có rẽ trái.</div>"
+   },
+   {
+    "s": "読解",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "次の 文を 読んで、しつもんに 答えてください。<br><br>明日は雨が降りそうです。写真を撮るのは今日の午後にしましょう。<br><br>しつもん：写真を撮るのはいつですか。",
+    "o": [
+     {
+      "t": "今日の午後"
+     },
+     {
+      "t": "明日の午後"
+     },
+     {
+      "t": "今日の朝"
+     },
+     {
+      "t": "明日の朝"
+     }
+    ],
+    "a": [
+     0
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">今日の午後</span></div><span class=\"lb\">DỊCH</span><div>Chụp ảnh vào chiều nay.</div><span class=\"lb\">GIẢI THÍCH</span><div>Người viết đề nghị chụp hôm nay buổi chiều vì ngày mai trời có thể mưa.</div>"
+   },
+   {
+    "s": "読解",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "次の 文を 読んで、しつもんに 答えてください。<br><br>【博物館のお知らせ】<br>開館時間：9時〜17時<br>休館日：毎週月曜日<br>※入館は閉館の30分前までです。<br><br>しつもん：月曜日に博物館へ行けますか。",
+    "o": [
+     {
+      "t": "行けない"
+     },
+     {
+      "t": "行ける"
+     },
+     {
+      "t": "8時に行ける"
+     },
+     {
+      "t": "閉館後に行ける"
+     }
+    ],
+    "a": [
+     0
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">行けない</span></div><span class=\"lb\">DỊCH</span><div>Không đến được vào thứ Hai.</div><span class=\"lb\">GIẢI THÍCH</span><div>Thông báo ghi 休館日: 毎週月曜日 nên thứ Hai đóng cửa.</div>"
+   },
+   {
+    "s": "読解",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "次の 文を 読んで、しつもんに 答えてください。<br><br>【メモ】<br>わたしの趣味は料理です。毎週日曜日は友だちと公園で料理をします。<br><br>しつもん：日曜日、わたしは何をしますか。",
+    "o": [
+     {
+      "t": "旅行をする"
+     },
+     {
+      "t": "料理をする"
+     },
+     {
+      "t": "映画を見る"
+     },
+     {
+      "t": "ジョギングをする"
+     }
+    ],
+    "a": [
+     1
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">料理をする</span></div><span class=\"lb\">DỊCH</span><div>Chủ nhật tôi nấu ăn.</div><span class=\"lb\">GIẢI THÍCH</span><div>Đoạn văn nói sở thích là nấu ăn, và mỗi chủ nhật làm món với bạn ở công viên.</div>"
+   },
+   {
+    "s": "読解",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "次の 文を 読んで、しつもんに 答えてください。<br><br>この店は味がうすいので、しょうゆを入れる人が多いです。<br><br>しつもん：この店の料理はどんな味ですか。",
+    "o": [
+     {
+      "t": "味がこい"
+     },
+     {
+      "t": "味がうすい"
+     },
+     {
+      "t": "すっぱい"
+     },
+     {
+      "t": "しょっぱい"
+     }
+    ],
+    "a": [
+     1
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">味がうすい</span></div><span class=\"lb\">DỊCH</span><div>Món ăn ở đây có vị nhạt.</div><span class=\"lb\">GIẢI THÍCH</span><div>Vì 味がうすい nên nhiều người cho thêm nước tương (しょうゆ). Đừng chọn しょっぱい (mặn) chỉ vì có nước tương.</div>"
+   },
+   {
+    "s": "読解",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "次の 文を 読んで、しつもんに 答えてください。<br><br>私は工場で働いています。仕事は大変ですが、同僚（どうりょう）が親切です。<br><br>しつもん：同僚はどうですか。",
+    "o": [
+     {
+      "t": "冷たい"
+     },
+     {
+      "t": "親切"
+     },
+     {
+      "t": "にぎやか"
+     },
+     {
+      "t": "苦手"
+     }
+    ],
+    "a": [
+     1
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">親切</span></div><span class=\"lb\">DỊCH</span><div>Đồng nghiệp thân thiện, tử tế.</div><span class=\"lb\">GIẢI THÍCH</span><div>Câu ghi 同僚が親切です. 冷たい là lạnh lùng, nghĩa trái.</div>"
+   },
+   {
+    "s": "読解",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "次の 文を 読んで、しつもんに 答えてください。<br><br>今日は疲れたので、先に寝ます。冷蔵庫に牛乳がありますから、飲んでください。<br><br>しつもん：冷蔵庫に何がありますか。",
+    "o": [
+     {
+      "t": "お酒"
+     },
+     {
+      "t": "卵"
+     },
+     {
+      "t": "牛乳"
+     },
+     {
+      "t": "お茶"
+     }
+    ],
+    "a": [
+     2
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">牛乳</span></div><span class=\"lb\">DỊCH</span><div>Trong tủ lạnh có sữa.</div><span class=\"lb\">GIẢI THÍCH</span><div>Người viết nói 冷蔵庫に牛乳がありますから. Các món khác không được nhắc.</div>"
+   },
+   {
+    "s": "読解",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "次の 文を 読んで、しつもんに 答えてください。<br><br>会議は10時からです。資料を忘れないでください。コピーは受付でできます。<br><br>しつもん：コピーはどこでできますか。",
+    "o": [
+     {
+      "t": "会議室"
+     },
+     {
+      "t": "受付"
+     },
+     {
+      "t": "駅の改札"
+     },
+     {
+      "t": "会社の門"
+     }
+    ],
+    "a": [
+     1
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">受付</span></div><span class=\"lb\">DỊCH</span><div>Có thể photo ở quầy lễ tân.</div><span class=\"lb\">GIẢI THÍCH</span><div>Đoạn văn ghi コピーは受付でできます.</div>"
+   },
+   {
+    "s": "読解",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "次の 文を 読んで、しつもんに 答えてください。<br><br>あしたはくもりでしょう。夜は雨が降るかもしれません。<br><br>しつもん：明日の夜の天気はどうですか。",
+    "o": [
+     {
+      "t": "晴れ"
+     },
+     {
+      "t": "くもり"
+     },
+     {
+      "t": "雨が降るかもしれない"
+     },
+     {
+      "t": "雪が降る"
+     }
+    ],
+    "a": [
+     2
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">雨が降るかもしれない</span></div><span class=\"lb\">DỊCH</span><div>Buổi tối mai có thể mưa.</div><span class=\"lb\">GIẢI THÍCH</span><div>Ban ngày có mây, buổi tối có thể mưa. Câu hỏi hỏi về buổi tối.</div>"
+   },
+   {
+    "s": "読解",
+    "ins": "",
+    "gset": null,
+    "gimg": null,
+    "gau": null,
+    "imgs": [],
+    "img": null,
+    "au": null,
+    "t": "次の 文を 読んで、しつもんに 答えてください。<br><br>焼肉のたれは甘いものとからいものがあります。卵と牛乳は、アレルギーの人は注意してください。<br><br>しつもん：アレルギーの人が注意するものはどれですか。",
+    "o": [
+     {
+      "t": "焼肉のたれ"
+     },
+     {
+      "t": "卵と牛乳"
+     },
+     {
+      "t": "お茶とジュース"
+     },
+     {
+      "t": "果物"
+     }
+    ],
+    "a": [
+     1
+    ],
+    "ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">卵と牛乳</span></div><span class=\"lb\">DỊCH</span><div>Người bị dị ứng cần chú ý trứng và sữa.</div><span class=\"lb\">GIẢI THÍCH</span><div>Đoạn văn yêu cầu người dị ứng chú ý 卵と牛乳. Nước sốt thịt nướng chỉ có vị ngọt và cay.</div>"
+   }
+  ]
  }
 ]
