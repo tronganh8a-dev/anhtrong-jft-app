@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Bài kiểm tra tổng ôn Bài 1–12 初級1 · 60 phút · 42 câu (文字と語彙 · 会話と表現 · 聴解 · 読解).
+# Bài kiểm tra tổng ôn Bài 1–12 初級1 · 60 phút · 156 câu (文字と語彙 · 会話と表現 · 聴解 · 読解).
 # Câu lấy từ bộ đề trong app: Tổng ôn Bài 1–12 (src/raw/jft_exams.json, id tongon-s1-1-12) + 12 câu 聴解 của Đề 25 (jft-y1).
 # Sinh: public/kiemtra/tongon12.html (không có đáp án) + kiemtra/tongon12.json (đáp án) + kiemtra/tests.js.
 import json, os, glob
@@ -16,7 +16,7 @@ def fix_au(p):
     return 'au/' + os.path.basename(p)
 
 secs_src = {
-    '文字と語彙': ('文字・語彙', 'Chọn đáp án đúng cho mỗi câu.'),
+    '文字と語彙': ('文字・語彙', 'Chọn cách đọc đúng của từ có chữ Hán được gạch chân.'),
     '会話と表現': ('会話・表現', 'Chọn câu trả lời phù hợp nhất.'),
     '聴解': ('聴解', 'Nghe đoạn ghi âm rồi chọn đáp án đúng. Mỗi câu có thể bấm nghe lại.'),
     '読解': ('読解', 'Đọc đoạn văn rồi chọn đáp án đúng.'),
@@ -24,8 +24,23 @@ secs_src = {
 order = ['文字と語彙', '会話と表現', '聴解', '読解']
 groups = {k: [] for k in order}
 for q in tongon:
+    if q['s'] == '文字と語彙':
+        continue  # thay bằng bộ đọc chữ Hán đủ 12 bài bên dưới
     assert is_empty(q.get('imgs')) and is_empty(q.get('img')), 'câu có hình, cần xử lý riêng'
     groups[q['s']].append(q)
+
+# 文字と語彙: hỏi cách đọc của MỌI từ có chữ Hán trong Bài 1–12 (đáp án nhiễu = cách đọc gần giống, lấy từ app)
+import random
+rng = random.Random(12)
+KANJI = json.load(open(R + 'src/kiemtra/data/kanji1112.json', encoding='utf-8'))
+KANJI.sort(key=lambda x: (x['b'], x['r']))
+for w in KANJI:
+    opts = [w['r']] + w['rd'][:3]
+    rng.shuffle(opts)
+    groups['文字と語彙'].append(dict(
+        s='文字と語彙', t=f"Từ <u>{w['w']}</u> đọc là gì?<br><span class=\"jp\" style=\"font-size:14px;color:#5a6873\">（Bài {w['b']}）</span>",
+        o=[{'t': o} for o in opts], a=[opts.index(w['r'])], au=None,
+        ex=f"<div class=\"ans\">Đáp án đúng: <span class=\"jp\">{w['r']}</span></div><div>{w['w']} ({w['vi']}) – Bài {w['b']}.</div>"))
 for q in listen:
     groups['聴解'].append(q)
 
@@ -40,7 +55,7 @@ for s in order:
         a = q['a'][0] if isinstance(q['a'], list) else q['a']
         KEY.append(dict(a=a, ex=q['ex']))
 
-PUB = dict(id='tongon12', title='Kiểm tra tổng ôn Bài 1–12', sub='いろどり 初級1 · Bài 1–12 · 42 câu · 60 phút',
+PUB = dict(id='tongon12', title='Kiểm tra tổng ôn Bài 1–12', sub='いろどり 初級1 · Bài 1–12 · 60 phút',
            min=60, secs=PUB_SECS)
 
 import re

@@ -3,7 +3,7 @@
 "secs": [
 {
 "name": "文字・語彙",
-"n": 10
+"n": 124
 },
 {
 "name": "会話・表現",
@@ -20,44 +20,500 @@
 ],
 "key": [
 {
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">かいごのしごとをする</span></div><div>介護の仕事をする (Làm công việc điều dưỡng) – Bài 1.</div>"
+},
+{
 "a": 1,
-"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">くだもの</span></div><span class=\"lb\">DỊCH</span><div>Tôi đã mua trái cây.</div><span class=\"lb\">GIẢI THÍCH</span><div>«果物|くだもの» là trái cây. Không đọc là かだもの (âm đầu か thay vì く).</div>"
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">けんせつのしごとをする</span></div><div>建設の仕事をする (Làm công việc xây dựng) – Bài 1.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">こうじょうではたらく</span></div><div>工場で働く (Làm việc ở nhà máy) – Bài 1.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">しゅふ / しゅふ</span></div><div>主婦/主夫 (Nội trợ) – Bài 1.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">せんもんがっこうにかよう</span></div><div>専門学校に通う (Theo học trường chuyên môn) – Bài 1.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">にほんごがっこうでべんきょうする</span></div><div>日本語学校で勉強する (Học ở trường tiếng Nhật) – Bài 1.</div>"
 },
 {
 "a": 2,
-"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">にがて</span></div><span class=\"lb\">DỊCH</span><div>Tôi không giỏi môn toán.</div><span class=\"lb\">GIẢI THÍCH</span><div>«苦手|にがて» là không giỏi, không sở trường. Đừng nhầm với «苦|にが»い (đắng).</div>"
-},
-{
-"a": 1,
-"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">からい</span></div><span class=\"lb\">DỊCH</span><div>Cà ri thì cay.</div><span class=\"lb\">GIẢI THÍCH</span><div>«辛い|からい» là cay. つらい (đau khổ, vất vả) là nghĩa khác, dễ nhầm vì cùng chữ 辛.</div>"
-},
-{
-"a": 1,
-"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">さむい</span></div><span class=\"lb\">DỊCH</span><div>Trời lạnh nên tôi mặc áo khoác.</div><span class=\"lb\">GIẢI THÍCH</span><div>«寒い|さむい» là lạnh. あつい là nóng (trái nghĩa).</div>"
-},
-{
-"a": 1,
-"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">こうさてん</span></div><span class=\"lb\">DỊCH</span><div>Hãy rẽ phải ở ngã tư đằng kia.</div><span class=\"lb\">GIẢI THÍCH</span><div>«交差点|こうさてん» là ngã tư, giao lộ. Chú ý âm てん (点), không phải えん.</div>"
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">やさいをつくる</span></div><div>野菜を作る (Trồng rau) – Bài 1.</div>"
 },
 {
 "a": 2,
-"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">しゃしん</span></div><span class=\"lb\">DỊCH</span><div>Chúng ta chụp ảnh nhé.</div><span class=\"lb\">GIẢI THÍCH</span><div>«写真|しゃしん» là ảnh. «社員|しゃいん» là nhân viên công ty, rất dễ nhầm vì cùng chữ しゃ.</div>"
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ホテルではたらく</span></div><div>ホテルで働く (Làm việc ở khách sạn) – Bài 1.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">レストランではたらく</span></div><div>レストランで働く (Làm việc ở nhà hàng) – Bài 1.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">えいがをみる</span></div><div>映画を見る (Xem phim) – Bài 2.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">おいしいものをたべる</span></div><div>おいしいものを食べる (Ăn món ngon) – Bài 2.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">おんがくをきく</span></div><div>音楽を聞く (Nghe nhạc) – Bài 2.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">しゃしんをとる</span></div><div>写真を撮る (Chụp ảnh) – Bài 2.</div>"
 },
 {
 "a": 1,
-"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">りょこう</span></div><span class=\"lb\">DỊCH</span><div>Tôi thích đi du lịch.</div><span class=\"lb\">GIẢI THÍCH</span><div>«旅行|りょこう» là du lịch. Âm dài đúng là りょ・こ・う.</div>"
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ねる</span></div><div>寝る (Ngủ) – Bài 2.</div>"
 },
 {
 "a": 1,
-"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">皿</span></div><span class=\"lb\">DỊCH</span><div>Cái đĩa.</div><span class=\"lb\">GIẢI THÍCH</span><div>«お皿|おさら» viết là 皿 (mãnh/đĩa). 血 là máu (ち), đọc khác.</div>"
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ほんをよむ</span></div><div>本を読む (Đọc sách) – Bài 2.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">りょうりをする</span></div><div>料理をする (Nấu ăn) – Bài 2.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">りょこうをする</span></div><div>旅行をする (Đi du lịch) – Bài 2.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ピアノ / ギターをひく</span></div><div>ピアノ/ギターを弾く (Chơi đàn piano / guitar) – Bài 2.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">あたたかい</span></div><div>暖かい (Ấm áp) – Bài 3.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">あつい</span></div><div>暑い (Nóng) – Bài 3.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">あめがふる</span></div><div>雨が降る (Trời mưa / mưa rơi) – Bài 3.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">さくらのはながさく</span></div><div>桜の花が咲く (Hoa anh đào nở) – Bài 3.</div>"
 },
 {
 "a": 1,
-"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">牛乳</span></div><span class=\"lb\">DỊCH</span><div>Sữa.</div><span class=\"lb\">GIẢI THÍCH</span><div>«牛乳|ぎゅうにゅう» là sữa. 午 (ngọ) đọc ご, không phải ぎゅう.</div>"
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">さむい</span></div><div>寒い (Lạnh) – Bài 3.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">じめじめする / むしあつい</span></div><div>じめじめする/蒸し暑い (Ẩm ướt, oi bức / nóng ẩm) – Bài 3.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ゆきがふる</span></div><div>雪が降る (Trời có tuyết / tuyết rơi) – Bài 3.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">セミがなく</span></div><div>セミが鳴く (Ve kêu) – Bài 3.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">あめ / あめがふる</span></div><div>雨/雨が降る (Mưa / trời mưa) – Bài 4.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">かぜ / かぜがふく</span></div><div>風/風が吹く (Gió / gió thổi) – Bài 4.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">かみなり / かみなりがなる</span></div><div>雷/雷が鳴る (Sấm / sấm kêu) – Bài 4.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">はれ / はれる / いいてんき</span></div><div>晴れ/晴れる/いい天気 (Trời nắng / trời quang / thời tiết đẹp) – Bài 4.</div>"
 },
 {
 "a": 1,
-"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">緑</span></div><span class=\"lb\">DỊCH</span><div>Ở đây là vùng quê nên có nhiều cây xanh.</div><span class=\"lb\">GIẢI THÍCH</span><div>«緑が多い|みどりがおおい» là nhiều cây xanh, đúng với bối cảnh vùng quê. 都会 là thành phố, trái với 田舎.</div>"
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ゆき / ゆきがふる</span></div><div>雪/雪が降る (Tuyết / tuyết rơi) – Bài 4.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">いなか</span></div><div>田舎 (Nông thôn / vùng quê) – Bài 5.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">けしきがきれい(な)</span></div><div>景色がきれい(な) (Phong cảnh đẹp) – Bài 5.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">しずか(な)</span></div><div>静か(な) (Yên tĩnh) – Bài 5.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">とかい</span></div><div>都会 (Thành phố / đô thị) – Bài 5.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ひとがつめたい</span></div><div>人が冷たい (Con người lạnh lùng / không thân thiện) – Bài 5.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ひとがやさしい / しんせつ(な)</span></div><div>人がやさしい/親切(な) (Con người thân thiện / tử tế) – Bài 5.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ふべん(な)</span></div><div>不便(な) (Bất tiện) – Bài 5.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">べんり(な)</span></div><div>便利(な) (Tiện lợi) – Bài 5.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">みどりがおおい</span></div><div>緑が多い (Nhiều cây xanh) – Bài 5.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">みどりがすくない</span></div><div>緑が少ない (Ít cây xanh) – Bài 5.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">あおいビル</span></div><div>青いビル (Tòa nhà màu xanh dương) – Bài 6.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">おうだんほどう</span></div><div>横断歩道 (Vạch qua đường) – Bài 6.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">おてら</span></div><div>お寺 (Chùa) – Bài 6.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">かど</span></div><div>角 (Góc đường) – Bài 6.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">がっこう</span></div><div>学校 (Trường học) – Bài 6.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ぎんこう</span></div><div>銀行 (Ngân hàng) – Bài 6.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">くろいビル</span></div><div>黒いビル (Tòa nhà màu đen) – Bài 6.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">こうえん</span></div><div>公園 (Công viên) – Bài 6.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">こうさてん</span></div><div>交差点 (Ngã tư / giao lộ) – Bài 6.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">こうばん</span></div><div>交番 (Đồn cảnh sát) – Bài 6.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">しろいビル</span></div><div>白いビル (Tòa nhà màu trắng) – Bài 6.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">しんごう</span></div><div>信号 (Đèn giao thông) – Bài 6.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">じんじゃ</span></div><div>神社 (Đền Thần đạo) – Bài 6.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ちゅうしゃじょう</span></div><div>駐車場 (Bãi đỗ xe) – Bài 6.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">はし</span></div><div>橋 (Cầu) – Bài 6.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">はしをわたる</span></div><div>橋を渡る (Qua cầu) – Bài 6.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ひだりにまがる</span></div><div>左に曲がる (Rẽ trái) – Bài 6.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ひとつめのかど</span></div><div>1つ目の角 (Góc đường thứ nhất) – Bài 6.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">びょういん</span></div><div>病院 (Bệnh viện) – Bài 6.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ふたつめのかど</span></div><div>2つ目の角 (Góc đường thứ hai) – Bài 6.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">まっすぐいく</span></div><div>まっすぐ行く (Đi thẳng) – Bài 6.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">みぎにまがる</span></div><div>右に曲がる (Rẽ phải) – Bài 6.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">みち</span></div><div>道 (Đường) – Bài 6.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">みちをわたる</span></div><div>道を渡る (Băng qua đường) – Bài 6.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">みっつめのかど</span></div><div>3つ目の角 (Góc đường thứ ba) – Bài 6.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ゆうびんきょく</span></div><div>郵便局 (Bưu điện) – Bài 6.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">うけつけ</span></div><div>受付 (Quầy lễ tân) – Bài 7.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">えきのかいさつ</span></div><div>駅の改札 (Cổng soát vé ở ga) – Bài 7.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">かいしゃのもん</span></div><div>会社の門 (Cổng công ty) – Bài 7.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">えいが</span></div><div>映画 (Phim / điện ảnh) – Bài 8.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">えいがをみる</span></div><div>映画を見る (Xem phim) – Bài 8.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">おかねをおろす</span></div><div>お金をおろす (Rút tiền) – Bài 8.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">おしろ</span></div><div>お城 (Lâu đài) – Bài 8.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">しょくじをする</span></div><div>食事をする (Ăn uống / dùng bữa) – Bài 8.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ちょっとやすむ</span></div><div>ちょっと休む (Nghỉ một chút) – Bài 8.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">てんらんかい</span></div><div>展覧会 (Triển lãm) – Bài 8.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">どうぶつえん</span></div><div>動物園 (Sở thú) – Bài 8.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">はくぶつかん</span></div><div>博物館 (Bảo tàng) – Bài 8.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">やきゅう</span></div><div>野球 (Bóng chày) – Bài 8.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ジョギングシューズをかう</span></div><div>ジョギングシューズを買う (Mua giày chạy bộ) – Bài 8.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">トイレにいく</span></div><div>トイレに行く (Đi vệ sinh) – Bài 8.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">かいわ</span></div><div>会話 (Hội thoại / giao tiếp) – Bài 9.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">かみにかく</span></div><div>紙に書く (Viết lên giấy) – Bài 9.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">かんじをおしえる</span></div><div>漢字を教える (Dạy chữ Kanji) – Bài 9.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">かんたん(な)</span></div><div>簡単(な) (Đơn giản / dễ) – Bài 9.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">かんたんなことばでいう</span></div><div>簡単なことばで言う (Nói bằng từ ngữ đơn giản) – Bài 9.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">こうこう</span></div><div>高校 (Trường cấp 3) – Bài 9.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">じしょをかす</span></div><div>辞書を貸す (Cho mượn từ điển) – Bài 9.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">せつめいする</span></div><div>説明する (Giải thích) – Bài 9.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">たいへん(な)</span></div><div>大変(な) (Vất vả) – Bài 9.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ちがう</span></div><div>違う (Khác / khác nhau) – Bài 9.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">とくい(な)</span></div><div>得意(な) (Giỏi / sở trường) – Bài 9.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">にがて(な)</span></div><div>苦手(な) (Không giỏi / không sở trường) – Bài 9.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">にている</span></div><div>似ている (Giống / tương tự) – Bài 9.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">にほんごがっこう</span></div><div>日本語学校 (Trường tiếng Nhật) – Bài 9.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">にほんごをチェックする</span></div><div>日本語をチェックする (Kiểm tra tiếng Nhật) – Bài 9.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">はつおん</span></div><div>発音 (Phát âm) – Bài 9.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ほん</span></div><div>本 (Sách) – Bài 9.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ほんをみせる</span></div><div>本を見せる (Cho xem sách) – Bài 9.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">むずかしい</span></div><div>難しい (Khó) – Bài 9.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">もじ</span></div><div>文字 (Chữ viết / ký tự) – Bài 9.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ゆっくりはなす</span></div><div>ゆっくり話す (Nói chậm) – Bài 9.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">おかし</span></div><div>お菓子 (Bánh kẹo / đồ ăn vặt) – Bài 11.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">おさけ</span></div><div>お酒 (Rượu / đồ uống có cồn) – Bài 11.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">おさら</span></div><div>お皿 (Đĩa) – Bài 11.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">おちゃ・ジュース</span></div><div>お茶・ジュース (Trà, nước ép / nước trái cây) – Bài 11.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ぎゅうにゅう</span></div><div>牛乳 (Sữa) – Bài 11.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">くだもの</span></div><div>果物 (Trái cây) – Bài 11.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">こむぎ / こむぎこ</span></div><div>小麦/小麦粉 (Lúa mì / bột mì) – Bài 11.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ごみぶくろ</span></div><div>ごみ袋 (Túi rác) – Bài 11.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">そば / そばこ</span></div><div>そば/そば粉 (Mì soba / bột kiều mạch) – Bài 11.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">たまご</span></div><div>卵 (Trứng) – Bài 11.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">にく</span></div><div>肉 (Thịt) – Bài 11.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">にゅうせいひん</span></div><div>乳製品 (Sản phẩm từ sữa) – Bài 11.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">やきそば</span></div><div>焼きそば (Mì xào yakisoba) – Bài 11.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">やきにくのたれ・ソース</span></div><div>焼肉のたれ・ソース (Nước sốt thịt nướng / sốt) – Bài 11.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">やさい</span></div><div>野菜 (Rau / rau củ) – Bài 11.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ピーナッツ / らっかせい</span></div><div>ピーナッツ/落花生 (Đậu phộng / lạc) – Bài 11.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">あじがうすい</span></div><div>味がうすい (Vị nhạt) – Bài 12.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">あじがこい</span></div><div>味がこい (Vị đậm) – Bài 12.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">あまい</span></div><div>甘い (Ngọt) – Bài 12.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">からい</span></div><div>辛い (Cay) – Bài 12.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">にがい</span></div><div>苦い (Đắng) – Bài 12.</div>"
 },
 {
 "a": 0,
@@ -189,16 +645,130 @@
 }
 ],
 "qs": [
-"下線の ことばの 読み方として いちばん いい ものを えらんでください。「果物を 買いました。」",
-"下線の ことばの 読み方として いちばん いい ものを えらんでください。「数学は 苦手です。」",
-"下線の ことばの 読み方として いちばん いい ものを えらんでください。「カレーは 辛いです。」",
-"下線の ことばの 読み方として いちばん いい ものを えらんでください。「寒いので コートを 着ます。」",
-"下線の ことばの 読み方として いちばん いい ものを えらんでください。「あの 交差点で 右に 曲がって ください。」",
-"下線の ことばの 読み方として いちばん いい ものを えらんでください。「写真を 撮りましょう。」",
-"下線の ことばの 読み方として いちばん いい ものを えらんでください。「旅行が 好きです。」",
-"次の ことばを 漢字で 書いたとき、いちばん いい ものを えらんでください。「おさら」",
-"次の ことばを 漢字で 書いたとき、いちばん いい ものを えらんでください。「ぎゅうにゅう」",
-"（　　）に入れるのに いちばん いい ものを えらんでください。ここは 田舎なので、（　　）が 多いです。",
+"Từ 介護の仕事をする đọc là gì?（Bài 1）",
+"Từ 建設の仕事をする đọc là gì?（Bài 1）",
+"Từ 工場で働く đọc là gì?（Bài 1）",
+"Từ 主婦/主夫 đọc là gì?（Bài 1）",
+"Từ 専門学校に通う đọc là gì?（Bài 1）",
+"Từ 日本語学校で勉強する đọc là gì?（Bài 1）",
+"Từ 野菜を作る đọc là gì?（Bài 1）",
+"Từ ホテルで働く đọc là gì?（Bài 1）",
+"Từ レストランで働く đọc là gì?（Bài 1）",
+"Từ 映画を見る đọc là gì?（Bài 2）",
+"Từ おいしいものを食べる đọc là gì?（Bài 2）",
+"Từ 音楽を聞く đọc là gì?（Bài 2）",
+"Từ 写真を撮る đọc là gì?（Bài 2）",
+"Từ 寝る đọc là gì?（Bài 2）",
+"Từ 本を読む đọc là gì?（Bài 2）",
+"Từ 料理をする đọc là gì?（Bài 2）",
+"Từ 旅行をする đọc là gì?（Bài 2）",
+"Từ ピアノ/ギターを弾く đọc là gì?（Bài 2）",
+"Từ 暖かい đọc là gì?（Bài 3）",
+"Từ 暑い đọc là gì?（Bài 3）",
+"Từ 雨が降る đọc là gì?（Bài 3）",
+"Từ 桜の花が咲く đọc là gì?（Bài 3）",
+"Từ 寒い đọc là gì?（Bài 3）",
+"Từ じめじめする/蒸し暑い đọc là gì?（Bài 3）",
+"Từ 雪が降る đọc là gì?（Bài 3）",
+"Từ セミが鳴く đọc là gì?（Bài 3）",
+"Từ 雨/雨が降る đọc là gì?（Bài 4）",
+"Từ 風/風が吹く đọc là gì?（Bài 4）",
+"Từ 雷/雷が鳴る đọc là gì?（Bài 4）",
+"Từ 晴れ/晴れる/いい天気 đọc là gì?（Bài 4）",
+"Từ 雪/雪が降る đọc là gì?（Bài 4）",
+"Từ 田舎 đọc là gì?（Bài 5）",
+"Từ 景色がきれい(な) đọc là gì?（Bài 5）",
+"Từ 静か(な) đọc là gì?（Bài 5）",
+"Từ 都会 đọc là gì?（Bài 5）",
+"Từ 人が冷たい đọc là gì?（Bài 5）",
+"Từ 人がやさしい/親切(な) đọc là gì?（Bài 5）",
+"Từ 不便(な) đọc là gì?（Bài 5）",
+"Từ 便利(な) đọc là gì?（Bài 5）",
+"Từ 緑が多い đọc là gì?（Bài 5）",
+"Từ 緑が少ない đọc là gì?（Bài 5）",
+"Từ 青いビル đọc là gì?（Bài 6）",
+"Từ 横断歩道 đọc là gì?（Bài 6）",
+"Từ お寺 đọc là gì?（Bài 6）",
+"Từ 角 đọc là gì?（Bài 6）",
+"Từ 学校 đọc là gì?（Bài 6）",
+"Từ 銀行 đọc là gì?（Bài 6）",
+"Từ 黒いビル đọc là gì?（Bài 6）",
+"Từ 公園 đọc là gì?（Bài 6）",
+"Từ 交差点 đọc là gì?（Bài 6）",
+"Từ 交番 đọc là gì?（Bài 6）",
+"Từ 白いビル đọc là gì?（Bài 6）",
+"Từ 信号 đọc là gì?（Bài 6）",
+"Từ 神社 đọc là gì?（Bài 6）",
+"Từ 駐車場 đọc là gì?（Bài 6）",
+"Từ 橋 đọc là gì?（Bài 6）",
+"Từ 橋を渡る đọc là gì?（Bài 6）",
+"Từ 左に曲がる đọc là gì?（Bài 6）",
+"Từ 1つ目の角 đọc là gì?（Bài 6）",
+"Từ 病院 đọc là gì?（Bài 6）",
+"Từ 2つ目の角 đọc là gì?（Bài 6）",
+"Từ まっすぐ行く đọc là gì?（Bài 6）",
+"Từ 右に曲がる đọc là gì?（Bài 6）",
+"Từ 道 đọc là gì?（Bài 6）",
+"Từ 道を渡る đọc là gì?（Bài 6）",
+"Từ 3つ目の角 đọc là gì?（Bài 6）",
+"Từ 郵便局 đọc là gì?（Bài 6）",
+"Từ 受付 đọc là gì?（Bài 7）",
+"Từ 駅の改札 đọc là gì?（Bài 7）",
+"Từ 会社の門 đọc là gì?（Bài 7）",
+"Từ 映画 đọc là gì?（Bài 8）",
+"Từ 映画を見る đọc là gì?（Bài 8）",
+"Từ お金をおろす đọc là gì?（Bài 8）",
+"Từ お城 đọc là gì?（Bài 8）",
+"Từ 食事をする đọc là gì?（Bài 8）",
+"Từ ちょっと休む đọc là gì?（Bài 8）",
+"Từ 展覧会 đọc là gì?（Bài 8）",
+"Từ 動物園 đọc là gì?（Bài 8）",
+"Từ 博物館 đọc là gì?（Bài 8）",
+"Từ 野球 đọc là gì?（Bài 8）",
+"Từ ジョギングシューズを買う đọc là gì?（Bài 8）",
+"Từ トイレに行く đọc là gì?（Bài 8）",
+"Từ 会話 đọc là gì?（Bài 9）",
+"Từ 紙に書く đọc là gì?（Bài 9）",
+"Từ 漢字を教える đọc là gì?（Bài 9）",
+"Từ 簡単(な) đọc là gì?（Bài 9）",
+"Từ 簡単なことばで言う đọc là gì?（Bài 9）",
+"Từ 高校 đọc là gì?（Bài 9）",
+"Từ 辞書を貸す đọc là gì?（Bài 9）",
+"Từ 説明する đọc là gì?（Bài 9）",
+"Từ 大変(な) đọc là gì?（Bài 9）",
+"Từ 違う đọc là gì?（Bài 9）",
+"Từ 得意(な) đọc là gì?（Bài 9）",
+"Từ 苦手(な) đọc là gì?（Bài 9）",
+"Từ 似ている đọc là gì?（Bài 9）",
+"Từ 日本語学校 đọc là gì?（Bài 9）",
+"Từ 日本語をチェックする đọc là gì?（Bài 9）",
+"Từ 発音 đọc là gì?（Bài 9）",
+"Từ 本 đọc là gì?（Bài 9）",
+"Từ 本を見せる đọc là gì?（Bài 9）",
+"Từ 難しい đọc là gì?（Bài 9）",
+"Từ 文字 đọc là gì?（Bài 9）",
+"Từ ゆっくり話す đọc là gì?（Bài 9）",
+"Từ お菓子 đọc là gì?（Bài 11）",
+"Từ お酒 đọc là gì?（Bài 11）",
+"Từ お皿 đọc là gì?（Bài 11）",
+"Từ お茶・ジュース đọc là gì?（Bài 11）",
+"Từ 牛乳 đọc là gì?（Bài 11）",
+"Từ 果物 đọc là gì?（Bài 11）",
+"Từ 小麦/小麦粉 đọc là gì?（Bài 11）",
+"Từ ごみ袋 đọc là gì?（Bài 11）",
+"Từ そば/そば粉 đọc là gì?（Bài 11）",
+"Từ 卵 đọc là gì?（Bài 11）",
+"Từ 肉 đọc là gì?（Bài 11）",
+"Từ 乳製品 đọc là gì?（Bài 11）",
+"Từ 焼きそば đọc là gì?（Bài 11）",
+"Từ 焼肉のたれ・ソース đọc là gì?（Bài 11）",
+"Từ 野菜 đọc là gì?（Bài 11）",
+"Từ ピーナッツ/落花生 đọc là gì?（Bài 11）",
+"Từ 味がうすい đọc là gì?（Bài 12）",
+"Từ 味がこい đọc là gì?（Bài 12）",
+"Từ 甘い đọc là gì?（Bài 12）",
+"Từ 辛い đọc là gì?（Bài 12）",
+"Từ 苦い đọc là gì?（Bài 12）",
 "A：ケーキと コーヒー、（　　）が いいですか？B：コーヒーの ほうが いいです。",
 "A：この かばん、重そうですね。B：ありがとうございます。（　　）。",
 "「すみません、写真を（　　）。」",
