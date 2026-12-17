@@ -17,15 +17,15 @@ def fix_au(p):
 
 secs_src = {
     '文字と語彙': ('文字・語彙', 'Chọn cách đọc đúng của từ có chữ Hán được gạch chân.'),
-    '会話と表現': ('会話・表現', 'Chọn câu trả lời phù hợp nhất.'),
+    '会話と表現': ('会話・表現', 'Chọn từ hoặc mẫu câu thích hợp để điền vào chỗ trống ＿＿.'),
     '聴解': ('聴解', 'Nghe đoạn ghi âm rồi chọn đáp án đúng. Mỗi câu có thể bấm nghe lại.'),
     '読解': ('読解', 'Đọc đoạn văn rồi chọn đáp án đúng.'),
 }
 order = ['文字と語彙', '会話と表現', '聴解', '読解']
 groups = {k: [] for k in order}
 for q in tongon:
-    if q['s'] == '文字と語彙':
-        continue  # thay bằng bộ đọc chữ Hán đủ 12 bài bên dưới
+    if q['s'] in ('文字と語彙', '会話と表現'):
+        continue  # 文字と語彙: bộ đọc chữ Hán đủ 12 bài; 会話と表現: bộ ngữ pháp do ChatGPT soạn (bên dưới)
     assert is_empty(q.get('imgs')) and is_empty(q.get('img')), 'câu có hình, cần xử lý riêng'
     groups[q['s']].append(q)
 
@@ -43,6 +43,14 @@ for w in KANJI:
         ex=f"<div class=\"ans\">Đáp án đúng: <span class=\"jp\">{w['r']}</span></div><div>{w['w']} ({w['vi']}) – Bài {w['b']}.</div>"))
 for q in listen:
     groups['聴解'].append(q)
+
+# 会話と表現: 53 câu ngữ pháp Bài 1–12 do ChatGPT soạn (đã kiểm tra, xem data/gram1112_chatgpt.json)
+GRAM = json.load(open(R + 'src/kiemtra/data/gram1112_chatgpt.json', encoding='utf-8'))
+for g in GRAM:
+    groups['会話と表現'].append(dict(
+        s='会話と表現', t=g['q'].replace('\n', '<br>'),
+        o=[{'t': o} for o in g['o']], a=[g['a']], au=None,
+        ex=f"<div class=\"ans\">Đáp án đúng: <span class=\"jp\">{g['o'][g['a']]}</span></div><div>{g['gt']} (Bài {g['bai']})</div>"))
 
 PUB_SECS, KEY_SECS, KEY = [], [], []
 for s in order:
