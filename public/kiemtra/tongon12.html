@@ -1,0 +1,151 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm tra tổng ôn Bài 1–12 · Anh Trọng Dạy JFT</title><meta name="robots" content="noindex"><link rel="icon" href="/app/media/brand/icon.svg" type="image/svg+xml"><link rel="icon" href="/app/media/brand/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/app/media/brand/apple-touch-icon.png"><meta name="theme-color" content="#0d5a8c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Segoe UI",system-ui,sans-serif;color:#17222c;background:#f3f6f8;min-height:100vh;-webkit-text-size-adjust:100%}
+.jp{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif}
+header{background:linear-gradient(140deg,#0b3d60 0%,#0d5a8c 55%,#0a4670 100%);color:#fff;padding:18px 16px 22px}
+.wrap{max-width:760px;margin:0 auto}
+.brand img{display:block;width:170px;height:auto}
+.logo{width:34px;height:34px;border-radius:9px;background:#c42f66;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+header h1{margin:14px 0 4px;font-size:26px;font-weight:800}
+header p{margin:0;color:#d4e6f3;font-size:14px}
+main{padding:16px 16px 110px}
+.card{background:#fff;border:1px solid #e3e9ee;border-radius:16px;padding:20px;box-shadow:0 6px 20px rgba(13,40,60,.06)}
+.start label{display:block;font-weight:700;font-size:14px;margin:4px 0 8px}
+.start input{width:100%;border:1.5px solid #dbe2e7;border-radius:12px;padding:13px 14px;font:inherit;font-size:17px;background:#f8fafb}
+.start input:focus{outline:0;border-color:#0d5a8c;background:#fff;box-shadow:0 0 0 4px rgba(13,90,140,.12)}
+.info{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.info span{background:#eef4f8;color:#0d5a8c;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
+.btn{border:0;border-radius:12px;background:linear-gradient(135deg,#0d5a8c,#0a4670);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:14px 20px;cursor:pointer;box-shadow:0 8px 20px rgba(13,90,140,.25)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.full{width:100%;margin-top:14px}
+.btn.ghost{background:#fff;color:#0d5a8c;border:1.5px solid #0d5a8c;box-shadow:none}
+.err{color:#b3261e;font-size:14px;font-weight:700;min-height:18px;margin-top:10px}
+.sec{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2{margin:0;font-size:19px}
+.sec small{color:#5a6873;font-size:13.5px}
+.q{background:#fff;border:1px solid #e3e9ee;border-radius:14px;padding:16px;margin-bottom:12px}
+.qn{display:inline-block;background:#0d5a8c;color:#fff;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:700;margin-bottom:10px}
+.sent{font-size:21px;line-height:1.9}
+.sent u{text-decoration-thickness:2px;text-underline-offset:6px}
+.sent rt{font-size:.5em;color:#5a6873}
+.mean{font-size:20px;font-weight:700;color:#c42f66}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ops.long{grid-template-columns:1fr}
+.op{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid #dbe2e7;border-radius:12px;background:#fff;padding:11px 12px;font:inherit;font-size:18px;color:inherit;cursor:pointer;min-height:52px}
+.op i{width:20px;height:20px;border-radius:50%;border:2px solid #9aa6b0;flex:none;position:relative}
+.op.sel{border-color:#0d5a8c;background:#eef5fb}
+.op.sel i{border-color:#0d5a8c}.op.sel i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#0d5a8c}
+.op rt{font-size:.5em;color:#5a6873}
+.done .op{cursor:default}
+.op.ok{border-color:#2e8b4a;background:#ecf8f0}.op.ok i{border-color:#2e8b4a}.op.ok i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#2e8b4a}
+.op.bad{border-color:#c0392b;background:#fdeeee}.op.bad i{border-color:#c0392b}.op.bad i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#c0392b}
+.mark{float:right;font-weight:800;font-size:13px;border-radius:8px;padding:3px 9px}
+.mark.y{background:#ecf8f0;color:#2e8b4a}.mark.n{background:#fdeeee;color:#c0392b}.mark.s{background:#fff4e0;color:#a5650b}
+.ex{margin-top:12px;background:#f6f8fa;border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.65;color:#33424f}
+.ex b{color:#17222c}.ex rt{font-size:.55em}
+.hv{color:#b5402a;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e9ee;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(13,40,60,.08)}
+.bar .wrap{display:flex;align-items:center;gap:12px}
+.prog{flex:1;min-width:0}
+.prog div{font-size:13.5px;font-weight:700;margin-bottom:5px}
+.track{height:8px;border-radius:99px;background:#e6ecf0;overflow:hidden}.track i{display:block;height:100%;width:0;background:#c42f66;transition:width .2s}
+.score{text-align:center}
+.score .big{font-size:56px;font-weight:800;color:#0d5a8c;line-height:1.1}
+.score .big small{font-size:24px;color:#5a6873}
+.score .who{color:#5a6873;font-size:14px;margin-top:4px}
+.secs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.secs div{background:#f3f6f8;border-radius:12px;padding:10px 6px;font-size:13px;color:#5a6873}
+.secs b{display:block;font-size:20px;color:#17222c}
+.sent-ok{margin-top:12px;color:#2e8b4a;font-weight:700;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(10,30,45,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.modal .card{max-width:380px;width:100%}
+.modal h3{margin:0 0 6px;font-size:18px}.modal p{margin:0 0 14px;color:#5a6873;font-size:14.5px}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+footer{color:#9aa6b0;font-size:12px;text-align:center;margin-top:26px}
+@media (max-width:520px){.ops{grid-template-columns:1fr}.sent{font-size:19px}header h1{font-size:22px}}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><img src="/app/media/brand/logo-ngang-trang.svg" alt="Anh Trọng Dạy JFT" width="224" height="57"></div><h1 id="ttl"></h1><p id="sub"></p></div></header>
+<main><div class="wrap" id="app"></div><footer>© 2026 Anh Trọng Dạy JFT · Facebook: Anh Trọng · TikTok: @anhtrong.daygino</footer></main>
+<div class="bar" id="bar" hidden><div class="wrap"><div class="prog"><div><span id="tm" style="color:#c42f66;margin-right:10px"></span><span id="cnt"></span></div><div class="track"><i id="trk"></i></div></div><button class="btn" id="go">Nộp bài</button></div></div>
+<div class="modal" id="mdl"><div class="card"><h3>Nộp bài?</h3><p id="mtxt"></p><div class="row"><button class="btn ghost" id="mno">Làm tiếp</button><button class="btn" id="myes">Nộp luôn</button></div></div></div>
+<script>
+const T={"id": "tongon12", "title": "Kiểm tra tổng ôn Bài 1–12", "sub": "いろどり 初級1 · Bài 1–12 · 42 câu · 60 phút", "min": 60, "secs": [{"name": "文字・語彙", "ins": "Chọn đáp án đúng cho mỗi câu.", "qs": [{"q": "下線の ことばの 読み方として いちばん いい ものを えらんでください。<br><br>「<u><ruby>果物<rt>くだもの<\/rt><\/ruby><\/u>を 買いました。」", "o": ["かだもの", "くだもの", "くたもの", "かぶつ"], "au": ""}, {"q": "下線の ことばの 読み方として いちばん いい ものを えらんでください。<br><br>「数学は <u><ruby>苦手<rt>にがて<\/rt><\/ruby><\/u>です。」", "o": ["にがい", "くて", "にがて", "にかて"], "au": ""}, {"q": "下線の ことばの 読み方として いちばん いい ものを えらんでください。<br><br>「カレーは <u><ruby>辛<rt>から<\/rt><\/ruby>い<\/u>です。」", "o": ["つらい", "からい", "かろい", "はやい"], "au": ""}, {"q": "下線の ことばの 読み方として いちばん いい ものを えらんでください。<br><br>「<u><ruby>寒<rt>さむ<\/rt><\/ruby>い<\/u>ので コートを 着ます。」", "o": ["さむし", "さむい", "あつい", "かんい"], "au": ""}, {"q": "下線の ことばの 読み方として いちばん いい ものを えらんでください。<br><br>「あの <u><ruby>交差点<rt>こうさてん<\/rt><\/ruby><\/u>で 右に 曲がって ください。」", "o": ["こうさえん", "こうさてん", "こうしゃてん", "こうせきてん"], "au": ""}, {"q": "下線の ことばの 読み方として いちばん いい ものを えらんでください。<br><br>「<u><ruby>写真<rt>しゃしん<\/rt><\/ruby><\/u>を 撮りましょう。」", "o": ["しゃじん", "しゃいん", "しゃしん", "しゃしゅん"], "au": ""}, {"q": "下線の ことばの 読み方として いちばん いい ものを えらんでください。<br><br>「<u><ruby>旅行<rt>りょこう<\/rt><\/ruby><\/u>が 好きです。」", "o": ["りょうこう", "りょこう", "たびこう", "りょこ"], "au": ""}, {"q": "次の ことばを 漢字で 書いたとき、いちばん いい ものを えらんでください。<br><br>「おさら」", "o": ["血", "皿", "冊", "皮"], "au": ""}, {"q": "次の ことばを 漢字で 書いたとき、いちばん いい ものを えらんでください。<br><br>「ぎゅうにゅう」", "o": ["午乳", "牛乳", "牛入", "中乳"], "au": ""}, {"q": "（　　）に入れるのに いちばん いい ものを えらんでください。<br><br>ここは 田舎なので、（　　）が 多いです。", "o": ["都会", "緑", "交番", "銀行"], "au": ""}]}, {"name": "会話・表現", "ins": "Chọn câu trả lời phù hợp nhất.", "qs": [{"q": "A：ケーキと コーヒー、（　　）が いいですか？<br>B：コーヒーの ほうが いいです。", "o": ["どっち", "どこ", "だれ", "どんな"], "au": ""}, {"q": "A：この かばん、重そうですね。<br>B：ありがとうございます。（　　）。", "o": ["持ちましょうか", "持ってもらえますか", "持ちたいです", "持ってきました"], "au": ""}, {"q": "「すみません、写真を（　　）。」", "o": ["撮ってもらえませんか", "撮りましょうか", "撮ったことがあります", "撮りたくないです"], "au": ""}, {"q": "寝る（　　）に、歯を 磨きます。", "o": ["前", "あと", "とき", "ところ"], "au": ""}, {"q": "A：北海道へ 行った ことが ありますか。<br>B：はい、（　　）。", "o": ["一度 あります", "一度 行きます", "一度 行くつもりです", "まだ 行きません"], "au": ""}, {"q": "（　　）、電話して ください。", "o": ["暇な とき", "暇だ けど", "暇で", "暇に"], "au": ""}, {"q": "A：どちらの 店が いいですか。<br>B：（　　）。", "o": ["この 店の ほうが いいです", "この 店が ほうが いいです", "この 店に ほうが いいです", "この 店は いいの ほう"], "au": ""}, {"q": "私は 早く 起きる（　　）が 苦手です。", "o": ["の", "こと", "ため", "よう"], "au": ""}, {"q": "このケーキ、（　　）ですね。", "o": ["おいしそう", "おいしいそう", "おいしくそう", "おいしそうで"], "au": ""}, {"q": "ドアが（　　）。", "o": ["開きました", "開けました", "開けて", "開く"], "au": ""}]}, {"name": "聴解", "ins": "Nghe đoạn ghi âm rồi chọn đáp án đúng. Mỗi câu có thể bấm nghe lại.", "qs": [{"q": "<span class=\"jp\">この<ruby>人<rt>ひと<\/rt><\/ruby>は<ruby>日本<rt>にほん<\/rt><\/ruby>に<ruby>来<rt>き<\/rt><\/ruby>て、どのぐらいですか。<\/span><br><span class=\"vi-q\">Người này đến Nhật được bao lâu rồi?<\/span>", "o": ["2<ruby>年<rt>ねん<\/rt><\/ruby>", "1か<ruby>月<rt>げつ<\/rt><\/ruby>", "<ruby>半年<rt>はんとし<\/rt><\/ruby>", "1<ruby>年<rt>ねん<\/rt><\/ruby>"], "au": "au/y1_L01.mp3"}, {"q": "<span class=\"jp\">ジョーイさんの<ruby>国<rt>くに<\/rt><\/ruby>にはどんな<ruby>季節<rt>きせつ<\/rt><\/ruby>がありますか。<\/span><br><span class=\"vi-q\">Ở nước của Joey có những mùa nào?<\/span>", "o": ["<ruby>一<rt>いち<\/rt><\/ruby><ruby>年<rt>ねん<\/rt><\/ruby><ruby>中<rt>じゅう<\/rt><\/ruby><ruby>夏<rt>なつ<\/rt><\/ruby>で、ずっと<ruby>暑<rt>あつ<\/rt><\/ruby>い", "<ruby>冬<rt>ふゆ<\/rt><\/ruby>がとても<ruby>長<rt>なが<\/rt><\/ruby>い", "<ruby>雨季<rt>うき<\/rt><\/ruby>と<ruby>乾季<rt>かんき<\/rt><\/ruby>がある", "<ruby>四季<rt>しき<\/rt><\/ruby>がある"], "au": "au/y1_L02.mp3"}, {"q": "<span class=\"jp\">この<ruby>町<rt>まち<\/rt><\/ruby>のよくないところは<ruby>何<rt>なん<\/rt><\/ruby>ですか。<\/span><br><span class=\"vi-q\">Điểm không tốt của thị trấn này là gì?<\/span>", "o": ["<ruby>人<rt>ひと<\/rt><\/ruby>が<ruby>冷<rt>つめ<\/rt><\/ruby>たい", "バスが<ruby>少<rt>すく<\/rt><\/ruby>ない", "<ruby>緑<rt>みどり<\/rt><\/ruby>が<ruby>少<rt>すく<\/rt><\/ruby>ない", "<ruby>店<rt>みせ<\/rt><\/ruby>が<ruby>少<rt>すく<\/rt><\/ruby>ない"], "au": "au/y1_L03.mp3"}, {"q": "<span class=\"jp\"><ruby>明日<rt>あした<\/rt><\/ruby>は<ruby>何時<rt>なんじ<\/rt><\/ruby>にどこに<ruby>集<rt>あつ<\/rt><\/ruby>まりますか。<\/span><br><span class=\"vi-q\">Ngày mai tập trung lúc mấy giờ, ở đâu?<\/span>", "o": ["6<ruby>時半<rt>じはん<\/rt><\/ruby>に<ruby>会社<rt>かいしゃ<\/rt><\/ruby>の<ruby>門<rt>もん<\/rt><\/ruby>の<ruby>前<rt>まえ<\/rt><\/ruby>", "8<ruby>時<rt>じ<\/rt><\/ruby>に<ruby>駅<rt>えき<\/rt><\/ruby>の<ruby>改札<rt>かいさつ<\/rt><\/ruby>", "8<ruby>時<rt>じ<\/rt><\/ruby>に<ruby>会社<rt>かいしゃ<\/rt><\/ruby>の<ruby>門<rt>もん<\/rt><\/ruby>の<ruby>前<rt>まえ<\/rt><\/ruby>", "10<ruby>時<rt>じ<\/rt><\/ruby>に<ruby>会社<rt>かいしゃ<\/rt><\/ruby>の<ruby>受付<rt>うけつけ<\/rt><\/ruby>"], "au": "au/y1_L04.mp3"}, {"q": "<span class=\"jp\"><ruby>二人<rt>ふたり<\/rt><\/ruby>は<ruby>動物園<rt>どうぶつえん<\/rt><\/ruby>で<ruby>何<rt>なに<\/rt><\/ruby>がよかったと<ruby>言<rt>い<\/rt><\/ruby>っていますか。<\/span><br><span class=\"vi-q\">Hai người nói ở sở thú con gì hay?<\/span>", "o": ["パンダとゾウ", "パンダとサル", "ライオンとパンダ", "ゾウとサル"], "au": "au/y1_L05.mp3"}, {"q": "<span class=\"jp\">この<ruby>人<rt>ひと<\/rt><\/ruby>は<ruby>何<rt>なに<\/rt><\/ruby>をお<ruby>願<rt>ねが<\/rt><\/ruby>いしましたか。<\/span><br><span class=\"vi-q\">Người này đã nhờ việc gì?<\/span>", "o": ["<ruby>漢字<rt>かんじ<\/rt><\/ruby>の<ruby>読<rt>よ<\/rt><\/ruby>み<ruby>方<rt>かた<\/rt><\/ruby>を<ruby>教<rt>おし<\/rt><\/ruby>えてほしい", "メールをチェックしてほしい", "<ruby>教科書<rt>きょうかしょ<\/rt><\/ruby>を<ruby>見<rt>み<\/rt><\/ruby>せてほしい", "<ruby>書類<rt>しょるい<\/rt><\/ruby>の<ruby>書<rt>か<\/rt><\/ruby>き<ruby>方<rt>かた<\/rt><\/ruby>を<ruby>説明<rt>せつめい<\/rt><\/ruby>してほしい"], "au": "au/y1_L06.mp3"}, {"q": "<span class=\"jp\">コップやお<ruby>皿<rt>さら<\/rt><\/ruby>はどうしますか。<\/span><br><span class=\"vi-q\">Cốc và đĩa thì làm thế nào?<\/span>", "o": ["みんなで<ruby>買<rt>か<\/rt><\/ruby>う", "バーベキュー<ruby>場<rt>じょう<\/rt><\/ruby>にあるので、<ruby>持<rt>も<\/rt><\/ruby>って<ruby>行<rt>い<\/rt><\/ruby>かない", "<ruby>長谷川<rt>はせがわ<\/rt><\/ruby>さんが<ruby>持<rt>も<\/rt><\/ruby>って<ruby>行<rt>い<\/rt><\/ruby>く", "マルコさんが<ruby>買<rt>か<\/rt><\/ruby>う"], "au": "au/y1_L07.mp3"}, {"q": "<span class=\"jp\"><ruby>卵焼<rt>たまごや<\/rt><\/ruby>きはどうでしたか。<\/span><br><span class=\"vi-q\">Món trứng cuộn thế nào?<\/span>", "o": ["すっぱかった", "ちょっと<ruby>苦手<rt>にがて<\/rt><\/ruby>だった", "<ruby>辛<rt>つら<\/rt><\/ruby>くておいしかった", "<ruby>甘<rt>あま<\/rt><\/ruby>くておいしかった"], "au": "au/y1_L08.mp3"}, {"q": "<span class=\"jp\"><ruby>丸<rt>まる<\/rt><\/ruby>いテーブルはどう<ruby>並<rt>なら<\/rt><\/ruby>べますか。<\/span><br><span class=\"vi-q\">Bàn tròn sắp xếp thế nào?<\/span>", "o": ["3つずつ2<ruby>列<rt>れつ<\/rt><\/ruby>", "9つを1<ruby>列<rt>れつ<\/rt><\/ruby>", "3つずつ3<ruby>列<rt>れつ<\/rt><\/ruby>", "4つずつ3<ruby>列<rt>れつ<\/rt><\/ruby>"], "au": "au/y1_L09.mp3"}, {"q": "<span class=\"jp\">どの<ruby>絵<rt>え<\/rt><\/ruby>がこの<ruby>人<rt>ひと<\/rt><\/ruby>の<ruby>症状<rt>しょうじょう<\/rt><\/ruby>ですか。<\/span><br><span class=\"vi-q\">Tranh nào là triệu chứng của người này?<\/span>", "o": ["", "", "", ""], "au": "au/y1_L10.mp3"}, {"q": "<span class=\"jp\"><ruby>久保田<rt>くぼた<\/rt><\/ruby>さんはこれから<ruby>何<rt>なに<\/rt><\/ruby>をしますか。<\/span><br><span class=\"vi-q\">Chị Kubota sắp làm gì?<\/span>", "o": ["<ruby>薬<rt>くすり<\/rt><\/ruby>を<ruby>飲<rt>の<\/rt><\/ruby>む", "コーヒーを<ruby>買<rt>か<\/rt><\/ruby>いに<ruby>行<rt>い<\/rt><\/ruby>く", "<ruby>病院<rt>びょういん<\/rt><\/ruby>に<ruby>行<rt>い<\/rt><\/ruby>く", "<ruby>家<rt>いえ<\/rt><\/ruby>に<ruby>帰<rt>かえ<\/rt><\/ruby>る"], "au": "au/y1_L11.mp3"}, {"q": "<span class=\"jp\">スラーソーは<ruby>何<rt>なに<\/rt><\/ruby>から<ruby>作<rt>つく<\/rt><\/ruby>りますか。<\/span><br><span class=\"vi-q\">Rượu Sraa Sor làm từ gì?<\/span>", "o": ["<ruby>魚<rt>さかな<\/rt><\/ruby>", "お<ruby>米<rt>こめ<\/rt><\/ruby>", "バナナ", "<ruby>麦<rt>むぎ<\/rt><\/ruby>"], "au": "au/y1_L12.mp3"}]}, {"name": "読解", "ins": "Đọc đoạn văn rồi chọn đáp án đúng.", "qs": [{"q": "次の 文を 読んで、しつもんに 答えてください。<br><br>【図書館への道】<br>駅を出て、まっすぐ行きます。2つ目の角を右に曲がってください。銀行の前を通ります。図書館は公園のとなりにあります。<br><br>しつもん：図書館へ行くとき、最初にどこで曲がりますか。", "o": ["1つ目の角を左", "2つ目の角を右", "3つ目の角を右", "銀行の前で左"], "au": ""}, {"q": "次の 文を 読んで、しつもんに 答えてください。<br><br>明日は雨が降りそうです。写真を撮るのは今日の午後にしましょう。<br><br>しつもん：写真を撮るのはいつですか。", "o": ["今日の午後", "明日の午後", "今日の朝", "明日の朝"], "au": ""}, {"q": "次の 文を 読んで、しつもんに 答えてください。<br><br>【博物館のお知らせ】<br>開館時間：9時〜17時<br>休館日：毎週月曜日<br>※入館は閉館の30分前までです。<br><br>しつもん：月曜日に博物館へ行けますか。", "o": ["行けない", "行ける", "8時に行ける", "閉館後に行ける"], "au": ""}, {"q": "次の 文を 読んで、しつもんに 答えてください。<br><br>【メモ】<br>わたしの趣味は料理です。毎週日曜日は友だちと公園で料理をします。<br><br>しつもん：日曜日、わたしは何をしますか。", "o": ["旅行をする", "料理をする", "映画を見る", "ジョギングをする"], "au": ""}, {"q": "次の 文を 読んで、しつもんに 答えてください。<br><br>この店は味がうすいので、しょうゆを入れる人が多いです。<br><br>しつもん：この店の料理はどんな味ですか。", "o": ["味がこい", "味がうすい", "すっぱい", "しょっぱい"], "au": ""}, {"q": "次の 文を 読んで、しつもんに 答えてください。<br><br>私は工場で働いています。仕事は大変ですが、同僚（どうりょう）が親切です。<br><br>しつもん：同僚はどうですか。", "o": ["冷たい", "親切", "にぎやか", "苦手"], "au": ""}, {"q": "次の 文を 読んで、しつもんに 答えてください。<br><br>今日は疲れたので、先に寝ます。冷蔵庫に牛乳がありますから、飲んでください。<br><br>しつもん：冷蔵庫に何がありますか。", "o": ["お酒", "卵", "牛乳", "お茶"], "au": ""}, {"q": "次の 文を 読んで、しつもんに 答えてください。<br><br>会議は10時からです。資料を忘れないでください。コピーは受付でできます。<br><br>しつもん：コピーはどこでできますか。", "o": ["会議室", "受付", "駅の改札", "会社の門"], "au": ""}, {"q": "次の 文を 読んで、しつもんに 答えてください。<br><br>あしたはくもりでしょう。夜は雨が降るかもしれません。<br><br>しつもん：明日の夜の天気はどうですか。", "o": ["晴れ", "くもり", "雨が降るかもしれない", "雪が降る"], "au": ""}, {"q": "次の 文を 読んで、しつもんに 答えてください。<br><br>焼肉のたれは甘いものとからいものがあります。卵と牛乳は、アレルギーの人は注意してください。<br><br>しつもん：アレルギーの人が注意するものはどれですか。", "o": ["焼肉のたれ", "卵と牛乳", "お茶とジュース", "果物"], "au": ""}]}]};
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+const KEY='kt_'+T.id;
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const QS=[];T.secs.forEach((s,si)=>s.qs.forEach(q=>QS.push(Object.assign({si},q))));
+const N=QS.length;
+let st=ls.get(KEY)||{};
+let name=st.name||'',ans=Array.isArray(st.ans)&&st.ans.length===N?st.ans:Array(N).fill(-1),t0=st.t0||0,sending=false;
+const save=()=>ls.set(KEY,{name,ans,t0});
+$('ttl').textContent=T.title;$('sub').textContent=T.sub;document.title=T.title+' · Anh Trọng Dạy JFT';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function start(){
+  bar.hidden=true;
+  app.innerHTML=`<div class="card start"><div class="info"><span>${N} câu</span>${T.secs.map(s=>`<span>${s.name}: ${s.qs.length}</span>`).join('')}</div>
+  <label for="nm">Họ và tên của bạn</label><input id="nm" maxlength="60" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An" value="${esc(name)}">
+  <div class="err" id="e1"></div><button class="btn full" id="b1">Bắt đầu làm bài</button></div><div id="bxl"></div>`;
+  loadBx();
+  const go=()=>{const v=$('nm').value.trim().replace(/\s+/g,' ');if(v.length<2){$('e1').textContent='Bạn nhập họ tên để thầy biết bài của ai nhé.';$('nm').focus();return}
+    name=v;if(!t0)t0=Date.now();save();quiz()};
+  $('b1').onclick=go;$('nm').onkeydown=e=>{if(e.key==='Enter')go()};
+}
+const bar=$('bar');
+function quiz(){
+  let h=`<div class="card" style="padding:12px 16px;font-size:14px">Thí sinh: <b>${esc(name)}</b> · <a href="#" id="chg" style="color:#0d5a8c">đổi tên</a></div>`,n=0;
+  T.secs.forEach((s,si)=>{h+=`<div class="sec"><h2>${si+1}. ${s.name}</h2><small>${s.ins}</small></div>`;
+    s.qs.forEach(q=>{const i=n++;const long=q.o.some(o=>o.replace(/<rt>.*?<\/rt>|<[^>]+>/g,'').length>9);
+      h+=`<div class="q" id="q${i}"><span class="qn">Câu ${i+1}</span>${q.au?`<audio controls preload="none" src="${q.au}" style="width:100%;margin:6px 0"></audio>`:''}${q.q}<div class="ops${long?' long':''}">${q.o.map((o,j)=>`<button class="op jp${ans[i]===j?' sel':''}" data-i="${i}" data-j="${j}"><i></i><span>${o}</span></button>`).join('')}</div></div>`})});
+  h+=`<div class="err" id="e2"></div>`;
+  app.innerHTML=h;bar.hidden=false;upd();startTick();
+  $('chg').onclick=e=>{e.preventDefault();start()};
+  app.onclick=e=>{const b=e.target.closest('.op');if(!b||sending)return;const i=+b.dataset.i,j=+b.dataset.j;ans[i]=j;save();
+    b.parentNode.querySelectorAll('.op').forEach(x=>x.classList.toggle('sel',x===b));upd()};
+}
+const LIMIT=(T.min||0)*60;let tick=null;
+function tmr(){if(!LIMIT||!t0)return;const l=Math.max(0,LIMIT-Math.floor((Date.now()-t0)/1000));const m=Math.floor(l/60),s=l%60;$('tm').textContent='⏱ '+m+':'+String(s).padStart(2,'0');if(l<=0&&!sending){clearInterval(tick);tick=null;$('tm').textContent='Hết giờ';submit()}}
+function startTick(){if(!LIMIT)return;clearInterval(tick);tick=setInterval(tmr,500);tmr()}
+function upd(){const d=ans.filter(x=>x>=0).length;$('cnt').textContent=`Đã làm ${d}/${N} câu`;$('trk').style.width=(d/N*100)+'%'}
+$('go').onclick=()=>{const left=ans.filter(x=>x<0).length;
+  $('mtxt').textContent=left?`Bạn còn ${left} câu chưa làm. Câu bỏ trống sẽ tính là sai.`:'Bạn đã làm hết các câu. Nộp bài để xem điểm và giải thích.';
+  $('mdl').classList.add('on')};
+$('mno').onclick=()=>{$('mdl').classList.remove('on');const i=ans.indexOf(-1);if(i>=0)$('q'+i).scrollIntoView({behavior:'smooth',block:'center'})};
+$('myes').onclick=submit;
+async function submit(){
+  $('mdl').classList.remove('on');if(sending)return;sending=true;$('go').disabled=true;$('go').textContent='Đang nộp…';$('e2').textContent='';
+  try{
+    const r=await fetch('/api/kiemtra/nop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({test:T.id,name,ans,dur:Math.round((Date.now()-(t0||Date.now()))/1000)})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.ok)throw new Error(d.error||('Lỗi máy chủ '+r.status));
+    ls.del(KEY);result(d);
+  }catch(e){sending=false;$('go').disabled=false;$('go').textContent='Nộp bài';$('e2').textContent='Chưa nộp được: '+e.message+'. Kiểm tra mạng rồi bấm Nộp bài lại (bài làm vẫn được giữ).';$('e2').scrollIntoView({block:'center'})}
+}
+function result(d){
+  bar.hidden=true;window.scrollTo(0,0);
+  let h=`<div class="card score"><div class="big">${d.score}<small> / ${d.total}</small></div><div class="who">${esc(name)} · đã nộp bài cho thầy</div>
+  <div class="secs">${d.secs.map(s=>`<div><b>${s.c}/${s.n}</b>${s.name}</div>`).join('')}</div>
+  <div class="sent-ok">✓ Bài làm đã được gửi. Xem lại đáp án và giải thích bên dưới.</div></div>`;let n=0;
+  T.secs.forEach((s,si)=>{h+=`<div class="sec"><h2>${si+1}. ${s.name}</h2></div>`;
+    s.qs.forEach(q=>{const i=n++,k=d.key[i],a=ans[i];const long=q.o.some(o=>o.replace(/<rt>.*?<\/rt>|<[^>]+>/g,'').length>9);
+      const m=a<0?'<span class="mark s">Bỏ trống</span>':a===k.a?'<span class="mark y">Đúng</span>':'<span class="mark n">Sai</span>';
+      h+=`<div class="q done">${m}<span class="qn">Câu ${i+1}</span>${q.au?`<audio controls preload="none" src="${q.au}" style="width:100%;margin:6px 0"></audio>`:''}${q.q}<div class="ops${long?' long':''}">${q.o.map((o,j)=>`<div class="op jp${j===k.a?' ok':j===a?' bad':''}"><i></i><span>${o}</span></div>`).join('')}</div><div class="ex">${k.ex}</div></div>`})});
+  h+=`<div id="bxl"></div><button class="btn full ghost" id="again">Làm lại từ đầu</button>`;
+  app.innerHTML=h;app.onclick=null;loadBx();
+  $('again').onclick=()=>{ans=Array(N).fill(-1);t0=Date.now();sending=false;$('go').disabled=false;$('go').textContent='Nộp bài';save();quiz();window.scrollTo(0,0)};
+}
+const fmt=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+function bxHtml(d){
+  if(!d||!d.ok)return '';
+  const head='<b>Bảng xếp hạng</b> <span style="color:#5a6873;font-size:13px">(điểm cao xếp trước; bằng điểm thì ai làm nhanh hơn xếp trước)</span>';
+  if(!d.rows.length)return '<div class="card" style="margin-top:14px">'+head+'<div style="color:#5a6873;font-size:14px;margin-top:8px">Chưa có bài nộp. Làm xong, bạn là người đầu tiên!</div></div>';
+  return '<div class="card" style="margin-top:14px">'+head+'<table style="width:100%;border-collapse:collapse;font-size:15px;margin-top:8px">'+d.rows.map((r,i)=>'<tr style="border-top:1px solid #edf1f4"><td style="padding:8px 4px;width:34px;font-weight:800;color:#5a6873">'+(i+1)+'</td><td style="padding:8px 4px;font-weight:700">'+esc(r.name)+'</td><td style="padding:8px 4px;text-align:right;font-weight:800;color:#0d5a8c">'+r.score+'/'+r.total+'</td><td style="padding:8px 4px;text-align:right;color:#5a6873;font-size:13px">'+fmt(r.dur)+'</td></tr>').join('')+'</table></div>';
+}
+async function loadBx(){const el=document.getElementById('bxl');if(!el)return;try{const r=await fetch('/api/kiemtra/bxh?test='+encodeURIComponent(T.id),{cache:'no-store'});el.innerHTML=bxHtml(await r.json())}catch(e){el.innerHTML=''}}
+name?quiz():start();
+</script></body></html>

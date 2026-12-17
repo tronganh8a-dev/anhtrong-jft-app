@@ -101,7 +101,7 @@ function quiz(){
   let h=`<div class="card" style="padding:12px 16px;font-size:14px">Thí sinh: <b>${esc(name)}</b> · <a href="#" id="chg" style="color:#0d5a8c">đổi tên</a></div>`,n=0;
   T.secs.forEach((s,si)=>{h+=`<div class="sec"><h2>${si+1}. ${s.name}</h2><small>${s.ins}</small></div>`;
     s.qs.forEach(q=>{const i=n++;const long=q.o.some(o=>o.replace(/<rt>.*?<\/rt>|<[^>]+>/g,'').length>9);
-      h+=`<div class="q" id="q${i}"><span class="qn">Câu ${i+1}</span>${q.q}<div class="ops${long?' long':''}">${q.o.map((o,j)=>`<button class="op jp${ans[i]===j?' sel':''}" data-i="${i}" data-j="${j}"><i></i><span>${o}</span></button>`).join('')}</div></div>`})});
+      h+=`<div class="q" id="q${i}"><span class="qn">Câu ${i+1}</span>${q.au?`<audio controls preload="none" src="${q.au}" style="width:100%;margin:6px 0"></audio>`:''}${q.q}<div class="ops${long?' long':''}">${q.o.map((o,j)=>`<button class="op jp${ans[i]===j?' sel':''}" data-i="${i}" data-j="${j}"><i></i><span>${o}</span></button>`).join('')}</div></div>`})});
   h+=`<div class="err" id="e2"></div>`;
   app.innerHTML=h;bar.hidden=false;upd();startTick();
   $('chg').onclick=e=>{e.preventDefault();start()};
@@ -134,7 +134,7 @@ function result(d){
   T.secs.forEach((s,si)=>{h+=`<div class="sec"><h2>${si+1}. ${s.name}</h2></div>`;
     s.qs.forEach(q=>{const i=n++,k=d.key[i],a=ans[i];const long=q.o.some(o=>o.replace(/<rt>.*?<\/rt>|<[^>]+>/g,'').length>9);
       const m=a<0?'<span class="mark s">Bỏ trống</span>':a===k.a?'<span class="mark y">Đúng</span>':'<span class="mark n">Sai</span>';
-      h+=`<div class="q done">${m}<span class="qn">Câu ${i+1}</span>${q.q}<div class="ops${long?' long':''}">${q.o.map((o,j)=>`<div class="op jp${j===k.a?' ok':j===a?' bad':''}"><i></i><span>${o}</span></div>`).join('')}</div><div class="ex">${k.ex}</div></div>`})});
+      h+=`<div class="q done">${m}<span class="qn">Câu ${i+1}</span>${q.au?`<audio controls preload="none" src="${q.au}" style="width:100%;margin:6px 0"></audio>`:''}${q.q}<div class="ops${long?' long':''}">${q.o.map((o,j)=>`<div class="op jp${j===k.a?' ok':j===a?' bad':''}"><i></i><span>${o}</span></div>`).join('')}</div><div class="ex">${k.ex}</div></div>`})});
   h+=`<div id="bxl"></div><button class="btn full ghost" id="again">Làm lại từ đầu</button>`;
   app.innerHTML=h;app.onclick=null;loadBx();
   $('again').onclick=()=>{ans=Array(N).fill(-1);t0=Date.now();sending=false;$('go').disabled=false;$('go').textContent='Nộp bài';save();quiz();window.scrollTo(0,0)};

@@ -1,0 +1,235 @@
+{
+"title": "Kiểm tra tổng ôn Bài 1–12",
+"secs": [
+{
+"name": "文字・語彙",
+"n": 10
+},
+{
+"name": "会話・表現",
+"n": 10
+},
+{
+"name": "聴解",
+"n": 12
+},
+{
+"name": "読解",
+"n": 10
+}
+],
+"key": [
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">くだもの</span></div><span class=\"lb\">DỊCH</span><div>Tôi đã mua trái cây.</div><span class=\"lb\">GIẢI THÍCH</span><div>«果物|くだもの» là trái cây. Không đọc là かだもの (âm đầu か thay vì く).</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">にがて</span></div><span class=\"lb\">DỊCH</span><div>Tôi không giỏi môn toán.</div><span class=\"lb\">GIẢI THÍCH</span><div>«苦手|にがて» là không giỏi, không sở trường. Đừng nhầm với «苦|にが»い (đắng).</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">からい</span></div><span class=\"lb\">DỊCH</span><div>Cà ri thì cay.</div><span class=\"lb\">GIẢI THÍCH</span><div>«辛い|からい» là cay. つらい (đau khổ, vất vả) là nghĩa khác, dễ nhầm vì cùng chữ 辛.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">さむい</span></div><span class=\"lb\">DỊCH</span><div>Trời lạnh nên tôi mặc áo khoác.</div><span class=\"lb\">GIẢI THÍCH</span><div>«寒い|さむい» là lạnh. あつい là nóng (trái nghĩa).</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">こうさてん</span></div><span class=\"lb\">DỊCH</span><div>Hãy rẽ phải ở ngã tư đằng kia.</div><span class=\"lb\">GIẢI THÍCH</span><div>«交差点|こうさてん» là ngã tư, giao lộ. Chú ý âm てん (点), không phải えん.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">しゃしん</span></div><span class=\"lb\">DỊCH</span><div>Chúng ta chụp ảnh nhé.</div><span class=\"lb\">GIẢI THÍCH</span><div>«写真|しゃしん» là ảnh. «社員|しゃいん» là nhân viên công ty, rất dễ nhầm vì cùng chữ しゃ.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">りょこう</span></div><span class=\"lb\">DỊCH</span><div>Tôi thích đi du lịch.</div><span class=\"lb\">GIẢI THÍCH</span><div>«旅行|りょこう» là du lịch. Âm dài đúng là りょ・こ・う.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">皿</span></div><span class=\"lb\">DỊCH</span><div>Cái đĩa.</div><span class=\"lb\">GIẢI THÍCH</span><div>«お皿|おさら» viết là 皿 (mãnh/đĩa). 血 là máu (ち), đọc khác.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">牛乳</span></div><span class=\"lb\">DỊCH</span><div>Sữa.</div><span class=\"lb\">GIẢI THÍCH</span><div>«牛乳|ぎゅうにゅう» là sữa. 午 (ngọ) đọc ご, không phải ぎゅう.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">緑</span></div><span class=\"lb\">DỊCH</span><div>Ở đây là vùng quê nên có nhiều cây xanh.</div><span class=\"lb\">GIẢI THÍCH</span><div>«緑が多い|みどりがおおい» là nhiều cây xanh, đúng với bối cảnh vùng quê. 都会 là thành phố, trái với 田舎.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">どっち</span></div><span class=\"lb\">DỊCH</span><div>A: Bánh kem và cà phê, bạn muốn cái nào? B: Tôi muốn cà phê hơn.</div><span class=\"lb\">GIẢI THÍCH</span><div>Hỏi chọn giữa hai thứ: どっち. どこ là hỏi nơi chốn.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">持ちましょうか</span></div><span class=\"lb\">DỊCH</span><div>A: Cái cặp này trông nặng nhỉ. B: Cảm ơn. (A): Để tôi cầm giúp nhé?</div><span class=\"lb\">GIẢI THÍCH</span><div>〜ましょうか = đề nghị làm giúp người khác. 〜てもらえますか là nhờ người khác làm, ngược hướng.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">撮ってもらえませんか</span></div><span class=\"lb\">DỊCH</span><div>Xin lỗi, anh/chị có thể chụp giúp tôi tấm ảnh được không?</div><span class=\"lb\">GIẢI THÍCH</span><div>〜てもらえませんか là nhờ vả lịch sự. 撮りましょうか là người nói đề nghị làm, không phải nhờ.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">前</span></div><span class=\"lb\">DỊCH</span><div>Trước khi ngủ, tôi đánh răng.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜前に = trước khi làm việc gì. あとで là sau khi, đối nghĩa.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">一度 あります</span></div><span class=\"lb\">DỊCH</span><div>A: Bạn đã từng đến Hokkaido chưa? B: Vâng, tôi đã đi một lần rồi.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜たことがあります = đã từng làm. Đáp án dùng あります để trả lời cho câu hỏi kinh nghiệm.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">暇な とき</span></div><span class=\"lb\">DỊCH</span><div>Khi nào rảnh, hãy gọi điện cho tôi.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜とき (khi) với tính từ な: 暇な とき. 暇だけど là \"nhưng rảnh\", không đúng cấu trúc thời điểm.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">この 店の ほうが いいです</span></div><span class=\"lb\">DỊCH</span><div>A: Quán nào tốt hơn? B: Quán này tốt hơn.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜のほうがいいです = cái này tốt hơn (so với cái kia). Không dùng が trước ほう.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">の</span></div><span class=\"lb\">DỊCH</span><div>Tôi không giỏi việc dậy sớm.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜のが 苦手です = không giỏi việc làm V. Dùng の để danh từ hoá động từ.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">おいしそう</span></div><span class=\"lb\">DỊCH</span><div>Chiếc bánh này trông ngon nhỉ.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜そう (trông có vẻ): bỏ い rồi thêm そう. おいしいそう là sai.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">開きました</span></div><span class=\"lb\">DỊCH</span><div>Cửa đã mở.</div><span class=\"lb\">GIẢI THÍCH</span><div>開きます là tự động từ (tự mở, không cần người tác động). 開けます là tha động từ, phải có người mở.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">1<ruby>年<rt>ねん</rt></ruby></span></div><span class=\"lb\">SCRIPT</span><div class=\"jp\">A：<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>て、どのぐらいになりますか？<br>B：1<ruby>年<rt>ねん</rt></ruby>になります。<br>A：そうですか。<ruby>日本<rt>にほん</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>に、もう<ruby>慣<rt>な</rt></ruby>れましたか？<br>B：はい。</div><span class=\"lb\">DỊCH</span><div>A: Anh đến Nhật được bao lâu rồi? / B: Được 1 năm rồi. / A: Vậy à. Anh đã quen với cuộc sống ở Nhật chưa? / B: Rồi.</div><span class=\"lb\">GIẢI THÍCH</span><div>Mẫu 〜て、どのぐらいになりますか – 〜になります dùng để nói khoảng thời gian đã trôi qua. B trả lời rõ 1<ruby>年<rt>ねん</rt></ruby>になります.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\"><ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>中<rt>じゅう</rt></ruby><ruby>夏<rt>なつ</rt></ruby>で、ずっと<ruby>暑<rt>あつ</rt></ruby>い</span></div><span class=\"lb\">SCRIPT</span><div class=\"jp\">A：ジョーイさんの<ruby>国<rt>くに</rt></ruby>には、どんな<ruby>季節<rt>きせつ</rt></ruby>がありますか？<br>B：<ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>中<rt>じゅう</rt></ruby><ruby>夏<rt>なつ</rt></ruby>です。ずっと<ruby>暑<rt>あつ</rt></ruby>いです。<br>A：そうですか。</div><span class=\"lb\">DỊCH</span><div>A: Ở nước anh Joey có những mùa nào? / B: Quanh năm là mùa hè. Lúc nào cũng nóng. / A: Vậy à.</div><span class=\"lb\">GIẢI THÍCH</span><div><ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>中<rt>じゅう</rt></ruby> (NHẤT NIÊN TRUNG) = quanh năm. Từ cần biết: <ruby>四季<rt>しき</rt></ruby> (TỨ QUÝ) = bốn mùa, <ruby>雨季<rt>うき</rt></ruby> (VŨ QUÝ) = mùa mưa, <ruby>乾季<rt>かんき</rt></ruby> (CAN QUÝ) = mùa khô.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">バスが<ruby>少<rt>すく</rt></ruby>ない</span></div><span class=\"lb\">SCRIPT</span><div class=\"jp\">A：この<ruby>町<rt>まち</rt></ruby>はどうですか？<br>B：この<ruby>町<rt>まち</rt></ruby>ですか？<ruby>緑<rt>みどり</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて、<ruby>静<rt>しず</rt></ruby>かでいいですね。<br>A：そうですね。<br>B：でも、バスが<ruby>少<rt>すく</rt></ruby>なくて、ちょっと<ruby>不便<rt>ふべん</rt></ruby>です。<br>A：あー、そうですよね。</div><span class=\"lb\">DỊCH</span><div>A: Thị trấn này thế nào? / B: Thị trấn này à? Nhiều cây xanh, yên tĩnh, tốt lắm. / A: Đúng nhỉ. / B: Nhưng xe buýt ít nên hơi bất tiện. / A: À, đúng vậy.</div><span class=\"lb\">GIẢI THÍCH</span><div>Sau でも (nhưng) thường là điểm xấu: バスが<ruby>少<rt>すく</rt></ruby>なくて、ちょっと<ruby>不便<rt>ふべん</rt></ruby>です. <ruby>緑<rt>みどり</rt></ruby>が<ruby>多<rt>おお</rt></ruby>い là điểm tốt, nên <ruby>緑<rt>みどり</rt></ruby>が<ruby>少<rt>すく</rt></ruby>ない sai.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">8<ruby>時<rt>じ</rt></ruby>に<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>門<rt>もん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby></span></div><span class=\"lb\">SCRIPT</span><div class=\"jp\">A：すみません。<ruby>明日<rt>あした</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>にどこですか？<br>B：<ruby>明日<rt>あした</rt></ruby>は、<ruby>朝<rt>あさ</rt></ruby>8<ruby>時<rt>じ</rt></ruby>に<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>門<rt>もん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby><ruby>集合<rt>しゅうごう</rt></ruby>ね。<br>A：わかりました。8<ruby>時<rt>じ</rt></ruby>に<ruby>門<rt>もん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>ですね。<br>B：じゃあ、また<ruby>明日<rt>あした</rt></ruby>。</div><span class=\"lb\">DỊCH</span><div>A: Xin lỗi, ngày mai mấy giờ, ở đâu ạ? / B: Ngày mai tập trung ở trước cổng công ty lúc 8 giờ sáng nhé. / A: Tôi hiểu rồi. 8 giờ trước cổng nhỉ. / B: Hẹn mai gặp lại.</div><span class=\"lb\">GIẢI THÍCH</span><div><ruby>集合<rt>しゅうごう</rt></ruby> (TẬP HỢP) = tập trung. Câu nhắc lại của A (8<ruby>時<rt>じ</rt></ruby>に<ruby>門<rt>もん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>ですね) xác nhận đáp án. <ruby>門<rt>もん</rt></ruby> (MÔN) = cổng, <ruby>改札<rt>かいさつ</rt></ruby> (CẢI TRÁT) = cửa soát vé, <ruby>受付<rt>うけつけ</rt></ruby> = quầy lễ tân.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">パンダとサル</span></div><span class=\"lb\">SCRIPT</span><div class=\"jp\">A：<ruby>動物園<rt>どうぶつえん</rt></ruby>、どうでしたか？<br>B：<ruby>楽<rt>たの</rt></ruby>しかったです。パンダがかわいかったです。<br>A：<ruby>私<rt>わたし</rt></ruby>はサルがよかったです。<br>B：ああ、サルもかわいかったですね。また<ruby>行<rt>い</rt></ruby>きたいです。</div><span class=\"lb\">DỊCH</span><div>A: Sở thú thế nào? / B: Vui lắm. Gấu trúc dễ thương lắm. / A: Tôi thì thích khỉ. / B: À, khỉ cũng dễ thương nhỉ. Tôi muốn đi lại.</div><span class=\"lb\">GIẢI THÍCH</span><div>B nói パンダ, A nói サル → 2 con. Không có ゾウ (voi) hay ライオン (sư tử) trong hội thoại.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\"><ruby>漢字<rt>かんじ</rt></ruby>の<ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてほしい</span></div><span class=\"lb\">SCRIPT</span><div class=\"jp\">A：あのう、すみません。<br>B：はい、<ruby>何<rt>なん</rt></ruby>ですか？<br>A：この<ruby>漢字<rt>かんじ</rt></ruby>がわかりません。<ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてもらえませんか？<br>B：これですか？「いとう」です。<br>A：ああ、いとうさんですね。ありがとうございます。</div><span class=\"lb\">DỊCH</span><div>A: À, xin lỗi. / B: Vâng, gì vậy? / A: Tôi không biết chữ Hán này. Anh chỉ cho tôi cách đọc được không? / B: Chữ này à? Đọc là &quot;Itō&quot;. / A: À, anh Itō. Cảm ơn anh.</div><span class=\"lb\">GIẢI THÍCH</span><div>Câu nhờ vả: <ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてもらえませんか. Đáp án diễn đạt lại bằng 〜てほしい (muốn người khác làm). <ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby> (ĐỘC PHƯƠNG) = cách đọc.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">バーベキュー<ruby>場<rt>じょう</rt></ruby>にあるので、<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>かない</span></div><span class=\"lb\">SCRIPT</span><div class=\"jp\"><ruby>長谷川<rt>はせがわ</rt></ruby>：じゃあ、<ruby>私<rt>わたし</rt></ruby>はおにぎりを<ruby>作<rt>つく</rt></ruby>って<ruby>行<rt>い</rt></ruby>きますね。<br><ruby>楊<rt>よう</rt></ruby>：いいですねえ。じゃあ、<ruby>長谷川<rt>はせがわ</rt></ruby>さんはおにぎりをお<ruby>願<rt>ねが</rt></ruby>いします。<br>マルコ：コップやお<ruby>皿<rt>さら</rt></ruby>は、どうしますか？<br><ruby>長谷川<rt>はせがわ</rt></ruby>：それは、バーベキュー<ruby>場<rt>じょう</rt></ruby>にありますから、だいじょうぶです。</div><span class=\"lb\">DỊCH</span><div>Hasegawa: Vậy tôi sẽ làm cơm nắm mang đến nhé. / Dương: Hay quá. Vậy nhờ chị Hasegawa phần cơm nắm. / Marco: Cốc và đĩa thì sao? / Hasegawa: Cái đó có sẵn ở khu BBQ nên không sao.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜から、だいじょうぶです = vì ~ nên không cần lo → không phải mang. <ruby>長谷川<rt>はせがわ</rt></ruby>さん mang おにぎり, không phải cốc đĩa.</div>"
+},
+{
+"a": 3,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\"><ruby>甘<rt>あま</rt></ruby>くておいしかった</span></div><span class=\"lb\">SCRIPT</span><div class=\"jp\">A：よかったら、この<ruby>卵焼<rt>たまごや</rt></ruby>き、<ruby>食<rt>た</rt></ruby>べてみてください。<br>B：ありがとうございます。……あ、<ruby>甘<rt>あま</rt></ruby>くておいしいですね。<br>A：もう1つどうですか？<br>B：じゃあ、もう1ついただきます。</div><span class=\"lb\">DỊCH</span><div>A: Nếu được thì anh ăn thử món trứng cuộn này đi. / B: Cảm ơn chị. … À, ngọt và ngon quá. / A: Thêm 1 miếng nữa nhé? / B: Vậy tôi xin thêm 1 miếng.</div><span class=\"lb\">GIẢI THÍCH</span><div><ruby>甘<rt>あま</rt></ruby>い (CAM) = ngọt; <ruby>辛<rt>から</rt></ruby>い (TÂN) = cay; すっぱい = chua. B còn xin thêm もう1ついただきます → thích món này.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">3つずつ3<ruby>列<rt>れつ</rt></ruby></span></div><span class=\"lb\">SCRIPT</span><div class=\"jp\">A：テーブルは、どうやって<ruby>並<rt>なら</rt></ruby>べますか？<br>B：<ruby>丸<rt>まる</rt></ruby>いテーブルを9個<ruby>出<rt>だ</rt></ruby>して、3つずつ3<ruby>列<rt>れつ</rt></ruby>に<ruby>並<rt>なら</rt></ruby>べてください。<br>A：<ruby>横<rt>よこ</rt></ruby>に3つ<ruby>並<rt>なら</rt></ruby>べて3<ruby>列<rt>れつ</rt></ruby>ですね。<br>B：そうです。で、<ruby>後<rt>うし</rt></ruby>ろにスペースをあけてください。あと、<ruby>入口<rt>いりぐち</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>、<ruby>入<rt>はい</rt></ruby>って<ruby>左<rt>ひだり</rt></ruby>に、<ruby>四角<rt>しかく</rt></ruby>い<ruby>長<rt>なが</rt></ruby>いテーブルを1つ<ruby>置<rt>お</rt></ruby>いてください。<br>A：はい。</div><span class=\"lb\">DỊCH</span><div>A: Bàn thì xếp thế nào ạ? / B: Lấy 9 cái bàn tròn ra, xếp mỗi hàng 3 cái, thành 3 hàng. / A: Xếp ngang 3 cái, 3 hàng nhỉ. / B: Đúng. Rồi để trống chỗ phía sau. Thêm nữa, cạnh lối vào, bên trái khi đi vào, đặt 1 bàn dài hình vuông.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜ずつ = mỗi ~; <ruby>列<rt>れつ</rt></ruby> (LIỆT) = hàng. 9 cái chia 3 cái mỗi hàng → 3 hàng. <ruby>四角<rt>しかく</rt></ruby>い<ruby>長<rt>なが</rt></ruby>いテーブル là bàn khác, không phải bàn tròn.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">phương án 1 (tranh)</span></div><span class=\"lb\">SCRIPT</span><div class=\"jp\">A：<ruby>今日<rt>きょう</rt></ruby>はどうしましたか？<br>B：お<ruby>腹<rt>なか</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>くて、<ruby>吐<rt>は</rt></ruby>き<ruby>気<rt>け</rt></ruby>がするんです。<br>A：いつからですか？<br>B：おとといからです。</div><span class=\"lb\">DỊCH</span><div>A: Hôm nay anh bị sao? / B: Tôi đau bụng và buồn nôn. / A: Từ khi nào? / B: Từ hôm kia.</div><span class=\"lb\">GIẢI THÍCH</span><div>お<ruby>腹<rt>なか</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>い = đau bụng → tranh 1. <ruby>吐<rt>は</rt></ruby>き<ruby>気<rt>け</rt></ruby>がする = buồn nôn. Tranh 2: せきが<ruby>出<rt>で</rt></ruby>る (ho), tranh 3: のどが<ruby>痛<rt>いた</rt></ruby>い (đau họng), tranh 4: <ruby>目<rt>め</rt></ruby>がかゆい (ngứa mắt). <ruby>症状<rt>しょうじょう</rt></ruby> (CHỨNG TRẠNG) = triệu chứng.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">コーヒーを<ruby>買<rt>か</rt></ruby>いに<ruby>行<rt>い</rt></ruby>く</span></div><span class=\"lb\">SCRIPT</span><div class=\"jp\">A：<ruby>久保田<rt>くぼた</rt></ruby>さん、<ruby>具合<rt>ぐあい</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>そうですね。だいじょうぶですか？<br>B：うん、<ruby>肩<rt>かた</rt></ruby>がこって、<ruby>頭<rt>あたま</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いのよ。<br>A：そうですか。<ruby>温<rt>あたた</rt></ruby>かい<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むといいですよ。コーヒーとかお<ruby>茶<rt>ちゃ</rt></ruby>とか。<br>B：そう。じゃあ、ちょっとコーヒー<ruby>買<rt>か</rt></ruby>って<ruby>来<rt>く</rt></ruby>る。</div><span class=\"lb\">DỊCH</span><div>A: Chị Kubota trông không khoẻ nhỉ. Chị có sao không? / B: Ừ, mỏi vai, đau đầu. / A: Vậy à. Uống đồ uống ấm thì tốt đấy. Cà phê hay trà chẳng hạn. / B: Thế à. Vậy chị đi mua cà phê một chút.</div><span class=\"lb\">GIẢI THÍCH</span><div>Câu cuối quyết định: じゃあ、ちょっとコーヒー<ruby>買<rt>か</rt></ruby>って<ruby>来<rt>く</rt></ruby>る (Vて<ruby>来<rt>く</rt></ruby>る = đi làm V rồi quay lại). <ruby>肩<rt>かた</rt></ruby>がこる = mỏi vai. Không nhắc đến <ruby>薬<rt>くすり</rt></ruby> hay <ruby>病院<rt>びょういん</rt></ruby>.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">お<ruby>米<rt>こめ</rt></ruby></span></div><span class=\"lb\">SCRIPT</span><div class=\"jp\">A：<ruby>先生<rt>せんせい</rt></ruby>、お<ruby>酒<rt>さけ</rt></ruby>、<ruby>好<rt>す</rt></ruby>きですよね？<br>B：うん、<ruby>大好<rt>だいす</rt></ruby>きだけど……。<br>A：これ、スラーソーです。カンボジアのお<ruby>酒<rt>さけ</rt></ruby>です。<ruby>先生<rt>せんせい</rt></ruby>にプレゼントです。<br>B：え、いいの？<br>A：お<ruby>米<rt>こめ</rt></ruby>から<ruby>作<rt>つく</rt></ruby>った<ruby>焼酎<rt>しょうちゅう</rt></ruby>です。<br>B：へー、<ruby>焼酎<rt>しょうちゅう</rt></ruby>、<ruby>大好<rt>だいす</rt></ruby>き。ありがとう。<br>A：ちょっと<ruby>強<rt>つよ</rt></ruby>いですから、<ruby>飲<rt>の</rt></ruby>みすぎないでくださいね。</div><span class=\"lb\">DỊCH</span><div>A: Thầy thích rượu đúng không ạ? / B: Ừ, rất thích, nhưng… / A: Đây là Sraa Sor, rượu Campuchia. Em tặng thầy. / B: Ơ, được sao? / A: Là rượu trắng làm từ gạo. / B: Ồ, thầy rất thích shōchū. Cảm ơn em. / A: Rượu hơi mạnh nên thầy đừng uống nhiều quá nhé.</div><span class=\"lb\">GIẢI THÍCH</span><div>〜から<ruby>作<rt>つく</rt></ruby>る = làm từ (nguyên liệu). お<ruby>米<rt>こめ</rt></ruby>から<ruby>作<rt>つく</rt></ruby>った<ruby>焼酎<rt>しょうちゅう</rt></ruby> → gạo. <ruby>麦<rt>むぎ</rt></ruby> (MẠCH) = lúa mì/lúa mạch – cũng dùng làm <ruby>焼酎<rt>しょうちゅう</rt></ruby> nhưng không phải trong bài.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">2つ目の角を右</span></div><span class=\"lb\">DỊCH</span><div>Khi đi đến thư viện, đầu tiên rẽ phải ở góc đường thứ hai.</div><span class=\"lb\">GIẢI THÍCH</span><div>Đọc hướng dẫn: đi thẳng, rẽ phải ở góc thứ hai. Tiêu đề ghi 図書館への道 nên không có rẽ trái.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">今日の午後</span></div><span class=\"lb\">DỊCH</span><div>Chụp ảnh vào chiều nay.</div><span class=\"lb\">GIẢI THÍCH</span><div>Người viết đề nghị chụp hôm nay buổi chiều vì ngày mai trời có thể mưa.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">行けない</span></div><span class=\"lb\">DỊCH</span><div>Không đến được vào thứ Hai.</div><span class=\"lb\">GIẢI THÍCH</span><div>Thông báo ghi 休館日: 毎週月曜日 nên thứ Hai đóng cửa.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">料理をする</span></div><span class=\"lb\">DỊCH</span><div>Chủ nhật tôi nấu ăn.</div><span class=\"lb\">GIẢI THÍCH</span><div>Đoạn văn nói sở thích là nấu ăn, và mỗi chủ nhật làm món với bạn ở công viên.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">味がうすい</span></div><span class=\"lb\">DỊCH</span><div>Món ăn ở đây có vị nhạt.</div><span class=\"lb\">GIẢI THÍCH</span><div>Vì 味がうすい nên nhiều người cho thêm nước tương (しょうゆ). Đừng chọn しょっぱい (mặn) chỉ vì có nước tương.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">親切</span></div><span class=\"lb\">DỊCH</span><div>Đồng nghiệp thân thiện, tử tế.</div><span class=\"lb\">GIẢI THÍCH</span><div>Câu ghi 同僚が親切です. 冷たい là lạnh lùng, nghĩa trái.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">牛乳</span></div><span class=\"lb\">DỊCH</span><div>Trong tủ lạnh có sữa.</div><span class=\"lb\">GIẢI THÍCH</span><div>Người viết nói 冷蔵庫に牛乳がありますから. Các món khác không được nhắc.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">受付</span></div><span class=\"lb\">DỊCH</span><div>Có thể photo ở quầy lễ tân.</div><span class=\"lb\">GIẢI THÍCH</span><div>Đoạn văn ghi コピーは受付でできます.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">雨が降るかもしれない</span></div><span class=\"lb\">DỊCH</span><div>Buổi tối mai có thể mưa.</div><span class=\"lb\">GIẢI THÍCH</span><div>Ban ngày có mây, buổi tối có thể mưa. Câu hỏi hỏi về buổi tối.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">卵と牛乳</span></div><span class=\"lb\">DỊCH</span><div>Người bị dị ứng cần chú ý trứng và sữa.</div><span class=\"lb\">GIẢI THÍCH</span><div>Đoạn văn yêu cầu người dị ứng chú ý 卵と牛乳. Nước sốt thịt nướng chỉ có vị ngọt và cay.</div>"
+}
+],
+"qs": [
+"下線の ことばの 読み方として いちばん いい ものを えらんでください。「果物を 買いました。」",
+"下線の ことばの 読み方として いちばん いい ものを えらんでください。「数学は 苦手です。」",
+"下線の ことばの 読み方として いちばん いい ものを えらんでください。「カレーは 辛いです。」",
+"下線の ことばの 読み方として いちばん いい ものを えらんでください。「寒いので コートを 着ます。」",
+"下線の ことばの 読み方として いちばん いい ものを えらんでください。「あの 交差点で 右に 曲がって ください。」",
+"下線の ことばの 読み方として いちばん いい ものを えらんでください。「写真を 撮りましょう。」",
+"下線の ことばの 読み方として いちばん いい ものを えらんでください。「旅行が 好きです。」",
+"次の ことばを 漢字で 書いたとき、いちばん いい ものを えらんでください。「おさら」",
+"次の ことばを 漢字で 書いたとき、いちばん いい ものを えらんでください。「ぎゅうにゅう」",
+"（　　）に入れるのに いちばん いい ものを えらんでください。ここは 田舎なので、（　　）が 多いです。",
+"A：ケーキと コーヒー、（　　）が いいですか？B：コーヒーの ほうが いいです。",
+"A：この かばん、重そうですね。B：ありがとうございます。（　　）。",
+"「すみません、写真を（　　）。」",
+"寝る（　　）に、歯を 磨きます。",
+"A：北海道へ 行った ことが ありますか。B：はい、（　　）。",
+"（　　）、電話して ください。",
+"A：どちらの 店が いいですか。B：（　　）。",
+"私は 早く 起きる（　　）が 苦手です。",
+"このケーキ、（　　）ですね。",
+"ドアが（　　）。",
+"この人は日本に来て、どのぐらいですか。Người này đến Nhật được bao lâu rồi?",
+"ジョーイさんの国にはどんな季節がありますか。Ở nước của Joey có những mùa nào?",
+"この町のよくないところは何ですか。Điểm không tốt của thị trấn này là gì?",
+"明日は何時にどこに集まりますか。Ngày mai tập trung lúc mấy giờ, ở đâu?",
+"二人は動物園で何がよかったと言っていますか。Hai người nói ở sở thú con gì hay?",
+"この人は何をお願いしましたか。Người này đã nhờ việc gì?",
+"コップやお皿はどうしますか。Cốc và đĩa thì làm thế nào?",
+"卵焼きはどうでしたか。Món trứng cuộn thế nào?",
+"丸いテーブルはどう並べますか。Bàn tròn sắp xếp thế nào?",
+"どの絵がこの人の症状ですか。Tranh nào là triệu chứng của người này?",
+"久保田さんはこれから何をしますか。Chị Kubota sắp làm gì?",
+"スラーソーは何から作りますか。Rượu Sraa Sor làm từ gì?",
+"次の 文を 読んで、しつもんに 答えてください。【図書館への道】駅を出て、まっすぐ行きます。2つ目の角を右に曲がってください。銀行の前を通ります。図書館は公園の",
+"次の 文を 読んで、しつもんに 答えてください。明日は雨が降りそうです。写真を撮るのは今日の午後にしましょう。しつもん：写真を撮るのはいつですか。",
+"次の 文を 読んで、しつもんに 答えてください。【博物館のお知らせ】開館時間：9時〜17時休館日：毎週月曜日※入館は閉館の30分前までです。しつもん：月曜日に博",
+"次の 文を 読んで、しつもんに 答えてください。【メモ】わたしの趣味は料理です。毎週日曜日は友だちと公園で料理をします。しつもん：日曜日、わたしは何をしますか。",
+"次の 文を 読んで、しつもんに 答えてください。この店は味がうすいので、しょうゆを入れる人が多いです。しつもん：この店の料理はどんな味ですか。",
+"次の 文を 読んで、しつもんに 答えてください。私は工場で働いています。仕事は大変ですが、同僚（どうりょう）が親切です。しつもん：同僚はどうですか。",
+"次の 文を 読んで、しつもんに 答えてください。今日は疲れたので、先に寝ます。冷蔵庫に牛乳がありますから、飲んでください。しつもん：冷蔵庫に何がありますか。",
+"次の 文を 読んで、しつもんに 答えてください。会議は10時からです。資料を忘れないでください。コピーは受付でできます。しつもん：コピーはどこでできますか。",
+"次の 文を 読んで、しつもんに 答えてください。あしたはくもりでしょう。夜は雨が降るかもしれません。しつもん：明日の夜の天気はどうですか。",
+"次の 文を 読んで、しつもんに 答えてください。焼肉のたれは甘いものとからいものがあります。卵と牛乳は、アレルギーの人は注意してください。しつもん：アレルギーの"
+]
+}

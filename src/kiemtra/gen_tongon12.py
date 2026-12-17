@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+# Bài kiểm tra tổng ôn Bài 1–12 初級1 · 60 phút · 42 câu (文字と語彙 · 会話と表現 · 聴解 · 読解).
+# Câu lấy từ bộ đề trong app: Tổng ôn Bài 1–12 (src/raw/jft_exams.json, id tongon-s1-1-12) + 12 câu 聴解 của Đề 25 (jft-y1).
+# Sinh: public/kiemtra/tongon12.html (không có đáp án) + kiemtra/tongon12.json (đáp án) + kiemtra/tests.js.
+import json, os, glob
+R = os.path.dirname(os.path.abspath(__file__)) + '/../../'
+E = {e['id']: e for e in json.load(open(R + 'src/raw/jft_exams.json', encoding='utf-8'))}
+tongon = E['tongon-s1-1-12']['qs']
+listen = [q for q in E['jft-y1']['qs'] if q.get('s') == '聴解']
+assert len(listen) == 12
+
+def is_empty(v):
+    return v in (None, '', 'None', '[]') or v == []
+
+def fix_au(p):
+    return 'au/' + os.path.basename(p)
+
+secs_src = {
+    '文字と語彙': ('文字・語彙', 'Chọn đáp án đúng cho mỗi câu.'),
+    '会話と表現': ('会話・表現', 'Chọn câu trả lời phù hợp nhất.'),
+    '聴解': ('聴解', 'Nghe đoạn ghi âm rồi chọn đáp án đúng. Mỗi câu có thể bấm nghe lại.'),
+    '読解': ('読解', 'Đọc đoạn văn rồi chọn đáp án đúng.'),
+}
+order = ['文字と語彙', '会話と表現', '聴解', '読解']
+groups = {k: [] for k in order}
+for q in tongon:
+    assert is_empty(q.get('imgs')) and is_empty(q.get('img')), 'câu có hình, cần xử lý riêng'
+    groups[q['s']].append(q)
+for q in listen:
+    groups['聴解'].append(q)
+
+PUB_SECS, KEY_SECS, KEY = [], [], []
+for s in order:
+    name, ins = secs_src[s]
+    qs = groups[s]
+    PUB_SECS.append(dict(name=name, ins=ins, qs=[dict(
+        q=q['t'], o=[o['t'] for o in q['o']], au=(fix_au(q['au']) if not is_empty(q.get('au')) else '')) for q in qs]))
+    KEY_SECS.append(dict(name=name, n=len(qs)))
+    for q in qs:
+        a = q['a'][0] if isinstance(q['a'], list) else q['a']
+        KEY.append(dict(a=a, ex=q['ex']))
+
+PUB = dict(id='tongon12', title='Kiểm tra tổng ôn Bài 1–12', sub='いろどり 初級1 · Bài 1–12 · 42 câu · 60 phút',
+           min=60, secs=PUB_SECS)
+
+import re
+QS = [re.sub(r'<rt>.*?</rt>|<[^>]+>', '', q['t']).strip()[:80] for s in order for q in groups[s]]
+json.dump(dict(title=PUB['title'], secs=KEY_SECS, key=KEY, qs=QS), open(R + 'kiemtra/tongon12.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+ids = sorted(os.path.basename(p)[:-5] for p in glob.glob(R + 'kiemtra/*.json'))
+open(R + 'kiemtra/tests.js', 'w', encoding='utf-8').write(
+    '// SINH RA bởi src/kiemtra/gen_*.py — đáp án (KHÔNG nằm trong public/)\n' +
+    ''.join(f"import t{i} from './{x}.json';\n" for i, x in enumerate(ids)) +
+    'export default {' + ','.join(f"'{x}':t{i}" for i, x in enumerate(ids)) + '};\n')
+tpl = open(R + 'src/kiemtra/tpl.html', encoding='utf-8').read()
+open(R + 'public/kiemtra/tongon12.html', 'w', encoding='utf-8').write(
+    tpl.replace('__TITLE__', PUB['title']).replace('__DATA__', json.dumps(PUB, ensure_ascii=False).replace('</', '<\\/')))
+print(len(KEY), 'câu', [len(g) for g in groups.values()])
