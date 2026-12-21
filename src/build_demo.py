@@ -40,7 +40,7 @@ save('skills.js', 'SKILLS', S)
 # Làm đề: 21/11 anh chốt mở đủ Đề 1, Đề 2 (Đề 2 = jft-y4, Đề 29 cũ) + 1 đề nghe (Đề nghe 1) + 1 đề từ vựng (Ôn tập từ vựng & Hán tự),
 # 4 đề này đưa lên đầu thành nhóm "Làm thử miễn phí" (ngay dưới Đề 1, Đề 2); các đề khác chỉ giữ tiêu đề + số câu
 E = json.loads(load('exams.js'))
-OPEN_EX = ['jft-y3', 'jft-y4', 'jft-y5', 'jft-ln1', 'jft-ln2', 'jft-vocab']   # 21/11 tối: đề thứ 3 = Đề 30 mới (jft-y5, bản chính là Đề 4) + Đề nghe 2
+OPEN_EX = ['jft-y3', 'jft-y4']   # 21/12: anh chốt chỉ mở 2 đề (Đề 1, Đề 2); Đề 3 (jft-y5) và các đề khác khoá
 HIDE_EX = {'jft-f1'}   # 21/11: anh bảo ẩn Đề 27 ở bản dùng thử
 _by = {e['id']: e for e in E}
 E = [_by[i] for i in OPEN_EX if i in _by] + [e for e in E if e['id'] not in OPEN_EX and e['id'] not in HIDE_EX]
