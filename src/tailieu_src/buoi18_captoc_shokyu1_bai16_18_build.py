@@ -65,7 +65,7 @@ details.an .jpt{font-size:28px;line-height:1.75}details.an rt{font-size:.5em}det
 .sc{max-height:520px;overflow:auto}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:24px}.cmp>div{background:#fff;border-radius:22px;padding:18px 24px;box-shadow:0 6px 18px #0d2b4012;border-top:10px solid #0d5a8c}.cmp>div+div{border-color:#c42f66}
 .cmp h3{font-size:30px;margin:0 0 8px}.cmp .jpt{font-size:30px;line-height:1.8;display:block}.cmp rt{font-size:.45em}.cmp small{display:block;font-size:21px;color:#47647a;line-height:1.4;margin-bottom:8px}
-.qz h2.q.qxl{font-size:25px!important;line-height:1.75!important;max-height:430px;overflow:auto}
+.qz h2.q.qxl{font-size:22px!important;line-height:1.6!important;max-height:400px;overflow:auto}
 .gxn{font-size:23px!important;line-height:1.5!important}.gxx li{font-size:23.5px!important}.gxe .jpt{font-size:32px!important}.gxe .vi{font-size:22px!important}.gxm{font-size:29px!important}.gx{gap:28px!important}
 .gx.sm .gxx li{font-size:21px!important}.gx.sm .gxe .jpt{font-size:28px!important}
 .sc{max-height:330px!important}
@@ -76,8 +76,15 @@ details.an .jpt{font-size:28px;line-height:1.75}details.an rt{font-size:.5em}det
 .auR{position:absolute;right:90px;top:58px;z-index:3}.auR .aud{margin:0}
 </style>''' + RDCSS
 
-S.clear()
+class SL(list):
+    def append(self, x):
+        super().append(x); META.append(dict(CUR))
+META = []; CUR = {}
+def M(**k): CUR.clear(); CUR.update(k)
+S = SL()
+CTX = ['']
 def sec18(n, t, j, d, m=None):
+    M(k='sec', n=n, t=t, d=d, m=m); CTX[0] = f'{n} · {t}'
     sl('', f'<div class="sec"><div class="n">{n}</div><div class="t">{t}</div><div class="j">{j}</div><div class="d">{d}</div>{f"<div class=tm>{m} phút</div>" if m else ""}</div>')
 
 NQB = [0]
@@ -85,6 +92,7 @@ def bank(title, no, part):
     """Câu trong ngân hàng đề của app (Đề x câu y) — dựng như màn thi."""
     eid = T2ID[title]; qi = no - 1; q = EXAMS[eid]['qs'][qi]
     NQB[0] += 1; lab = f'Đề JFT {NQB[0]}'
+    M(k='bank', title=title, no=no, part=part, eid=eid, qi=qi, ctx=CTX[0], lab=lab)
     if q.get('au') or q.get('img') or q.get('imgs'):
         return exq(S, CR, eid, qi, lab, part, bool(q.get('au')))
     ks = 'abcd'; a = q['a'][0]
@@ -97,10 +105,12 @@ def bank(title, no, part):
 
 def gq(b, no, i):
     q = GPt(b, no)['quiz'][i]
+    M(k='gq', b=b, no=no, i=i)
     quiz(RB(q['q']).replace('（　）', '<u>（　　）</u>'), [RB(o) for o in q['o']], q['a'], RB(q.get('ex_vi', '')), f'文法ノート いろどり 初級1 第{b}課')
 
 def gram(b, no, note, quizzes=(1,), banks=()):
-    p = GPt(b, no)
+    p = GPt(b, no); CTX[0] = f'Bài {b} · ngữ pháp {no} {p["pattern"]}'
+    M(k='gram', b=b, no=no, note=note)
     sl(f'Ngữ pháp {no} <small>文法ノート 初級1 第{b}課 · bấm → để hiện từng ý</small>', G1CSS_TAG + g1slide(p, note))
     for i in quizzes: gq(b, no, i)
     for t, n, part in banks: bank(t, n, part)
@@ -118,6 +128,7 @@ def dw(w): return (DOCIMG(VW[w]), VW[w]['wr'] or html.escape(w), VW[w]['vi'])
 
 def vq(w, seed, src):
     x = VW[w]; o, a = shuf(x['r'], x['rd'], seed)
+    M(k='vq', w=w, o=o, a=a)
     quiz('Nhìn tranh, chọn cách đọc đúng.', [html.escape(t) for t in o], a, f'<span class="jp">{x["wr"]}</span> ({html.escape(x["r"])}) – {html.escape(x["vi"])}', src, pic=DOCIMG(x))
 
 KUSED = []
@@ -139,12 +150,15 @@ def kanji_block(b, words, sents):
     sec18(f'Bài {b}', 'Chữ Hán', 'かんじ', 'Âm Hán Việt · cách đọc · cách nhớ · câu ví dụ · bấm ✍ Nét để xem cách viết')
     for i in range(0, len(words), 4):
         grp = words[i:i + 4]
+        M(k='kanji', b=b, words=grp)
         sl(f'Chữ Hán · Bài {b} <small>漢字のことば · {i + 1}–{i + len(grp)}/{len(words)} · bấm → để hiện</small>', kcards(b, grp, 3 if len(grp) == 3 else 2))
+    M(k='ksent', b=b, sents=sents)
     rows = ''.join(f'<div onclick="this.classList.toggle(&quot;on&quot;)"><span class="jpt"><b class="n">{"①②③④⑤⑥⑦⑧"[i]}</b>{J(s)}</span><small>{html.escape(v)}</small></div>' for i, (s, v) in enumerate(sents))
     sl(f'Đọc câu có chữ Hán · Bài {b} <small>tự đọc trước, bấm từng câu để hiện cách đọc + nghĩa</small>', f'<div class="kz">{rows}</div>')
 
 def kq(w, seed, src='Chữ Hán'):
     k = K1[w]; o, a = shuf(k['r'], k['rd'], seed)
+    M(k='kq', w=w, o=o, a=a)
     quiz('Từ này đọc thế nào?', [html.escape(t) for t in o], a, f'{html.escape(w)} đọc là <b>{html.escape(k["r"])}</b> ({html.escape(k["hv"])}) – {html.escape(k["vi"])}', src + ' · cách đọc gần giống là tự soạn', big=html.escape(w))
 
 def bookq(track, title, q_jp, q_vi, ans_html, script, pic=None, more=''):
@@ -155,36 +169,51 @@ def bookq(track, title, q_jp, q_vi, ans_html, script, pic=None, more=''):
        f'<div class="bk"><div>{left}<div class="bkq"><span class="jpt">{J(q_jp)}</span><small>{html.escape(q_vi)}</small></div></div>'
        f'<div><details class="an"><summary>Đáp án</summary>{ans_html}</details><details class="an"><summary>Script</summary><div class="sc">{sc}</div></details></div></div>')
 
+
+jt = lambda s: f'<span class="jpt">{J(s)}</span>'
+def rskill(key, title, sub, items, hint=''):
+    """Slide dạy kỹ năng đọc: các bước / dấu hiệu (tự soạn)."""
+    M(k='x', key=key)
+    body = '<div class="rk">' + ''.join(f'<div class="st"><b class="n">{n}</b><b>{h}</b><br>{t}</div>' for n, h, t in items) + '</div>'
+    sl(f'{title} <small>{sub}</small>', body + (f'<div class="hint st">{hint}</div>' if hint else ''))
+
 # ============ BÌA + KẾ HOẠCH ============
+M(k='x', key='cover')
 S.append(f'''<section class="slide dark"><div class="cover"><img class="lg" src="{LOGO}"><div class="kk">KHOÁ CẤP TỐC · BUỔI 18 · いろどり 初級1 · 第16・17・18課</div>
 <h1>Sức khỏe · Quà tặng<br><span>Chúc mừng</span></h1><p class="jp">食べすぎないようにしています · 兄がくれたお守りです · 何かプレゼントをあげませんか？</p><p>3 bài cuối 初級1 · từ vựng · chữ Hán · ngữ pháp · câu đề trong app</p></div>{CR}</section>''')
 plan = [('Bài 16', 'Sức khỏe', '〜といいですよ · 〜すぎます · 〜たり〜たり · 〜ようにしています'),
         ('Bài 17', 'Thăm nhà · quà', 'V(thể thường)+N · もらいます · くれます · thể タ'),
         ('Bài 18', 'Chúc mừng · tặng quà', '〜そうです · あげます · 〜と言っていました · 〜と思います'),
-        ('Mỗi bài', 'Câu đề JFT', 'Học xong mẫu nào làm ngay câu đề có mẫu đó')]
+        ('Kỹ năng', 'Đọc hiểu', 'áp phích · email cảm ơn · bài đăng mạng xã hội')]
+M(k='x', key='plan')
 sl('Nội dung buổi 18 <small>khoá cấp tốc · khoảng 3 giờ (có thể tách 2 buổi: Bài 16–17 / Bài 18)</small>',
    '<div class="plan">' + ''.join(f'<div><b>{m}</b><h3>{h}</h3><p class="jp">{p}</p></div>' for m, h, p in plan) + '</div>'
-   '<div class="hint st">Cách học buổi này: từ vựng → chữ Hán → từng mẫu ngữ pháp, sau mỗi mẫu làm luôn câu trong ngân hàng đề có mẫu đó → nghe, đọc lấy từ đề thật.</div>')
+   '<div class="hint st">Cách học buổi này: từ vựng → chữ Hán → từng mẫu ngữ pháp, sau mỗi mẫu làm luôn câu trong ngân hàng đề có mẫu đó → nghe (câu đề trong app) → kỹ năng đọc hiểu + bài đọc trong đề.</div>')
 
 # ===================== BÀI 16 =====================
+M(k='x', key='intro16')
 sl('Bài 16 · 食べすぎないようにしています <small>Tôi cố gắng không ăn quá nhiều · 健康な生活</small>',
    '<div class="kgr g2"><div class="kcd kb"><h3>Học xong em làm được</h3><ul class="ck"><li>Nói chỗ đau, chỗ mệt: 頭が痛い・肩がこる</li><li>Khuyên người khác: 〜といいですよ</li><li>Kể thói quen giữ sức khỏe: 〜ようにしています</li></ul></div>'
    '<div class="kcd kp"><h3>Đề JFT hay hỏi</h3><ul class="ck"><li>Nghe: người này bị gì, được khuyên làm gì</li><li>Hội thoại: chọn すぎ / ように / たり đúng dạng</li><li>Đọc: áp phích cúm, tin ngộ độc thực phẩm</li></ul></div></div>')
 sec18('Bài 16', 'Từ vựng', 'ことば', 'Bộ phận cơ thể · triệu chứng · lời khuyên · thói quen sống khỏe', 15)
 BODY = [('頭', 'あたま', 'đầu'), ('顔', 'かお', 'mặt'), ('目', 'め', 'mắt'), ('耳', 'みみ', 'tai'), ('鼻', 'はな', 'mũi'), ('口', 'くち', 'miệng'), ('歯', 'は', 'răng'), ('首', 'くび', 'cổ'),
         ('肩', 'かた', 'vai'), ('胸', 'むね', 'ngực'), ('お腹', 'おなか', 'bụng'), ('背中', 'せなか', 'lưng'), ('腰', 'こし', 'hông, eo'), ('腕', 'うで', 'cánh tay'), ('手', 'て', 'bàn tay'), ('指', 'ゆび', 'ngón tay')]
+M(k='x', key='body')
 sl('Bộ phận cơ thể <small>【顔と体】 · nghe 16-01 · bấm từng ô để hiện nghĩa</small>',
    '<div class="bp"><img src="' + LI(16, 0, 1400) + '"><div class="bpc">' + ''.join(
        f'<div onclick="this.classList.toggle(&quot;on&quot;)"><div class="w"><ruby>{w}<rt>{r}</rt></ruby></div><div class="m">{v}</div></div>' for w, r, v in BODY) + '</div></div>' + AU('16-01'))
 SYM = ['肩がこる', '体がだるい', '頭が痛い', '胃の調子が悪い', '二日酔い', 'よく眠れない']
 ADV = ['ゆっくりお風呂に入る', 'お腹を温める', '寝る', '温かい飲み物を飲む', 'マッサージする', '薬を飲む']
+M(k='x', key='sym')
 sl('Triệu chứng a–f · Lời khuyên ア–カ <small>【体の調子】 · bấm ô để hiện từ và nghĩa</small>',
    dic([dw(w) for w in SYM + ADV], 6) + '<div class="hint st">Nói triệu chứng có 3 khuôn: <span class="jpt">〜が痛い</span> (đau ~) · <span class="jpt">〜がこる</span> (mỏi, cứng ~) · <span class="jpt">〜の調子が悪い</span> (~ không ổn). <span class="jpt">二日酔い</span> = "hai ngày say": hôm sau vẫn còn mệt vì rượu.</div>')
 HL = [(13, 'ジムに行く', 'đi tập gym'), (14, 'ジョギングする／走る', 'chạy bộ'), (15, 'ウォーキングする／歩く', 'đi bộ thể dục'), (16, 'プールで泳ぐ', 'bơi ở hồ bơi'),
       (17, 'ヨガをする', 'tập yoga'), (18, '野菜を食べる', 'ăn rau'), (19, '食べすぎない', 'không ăn quá nhiều'), (20, '飲みすぎない', 'không uống quá nhiều'),
       (21, '早く起きる', 'dậy sớm'), (22, '早く寝る', 'ngủ sớm'), (23, 'たくさん寝る', 'ngủ nhiều')]
+M(k='x', key='health')
 sl('Sống khỏe <small>【運動・食生活・睡眠】 · nghe 16-10 · bấm ô để hiện từ và nghĩa</small>',
    dic([(LI(16, i, 300), J(w), v) for i, w, v in HL], 6) + AU('16-10'))
+M(k='x', key='flow')
 sl('Nói chuyện sức khỏe trong đề <small>khung hội thoại hay gặp · tự soạn theo bài nghe 16-03 → 16-06</small>',
    '<div class="flow">'
    f'<div class="st"><h4>① Hỏi thăm</h4><span class="jpt">{J("どうしたんですか？")}</span><span class="jpt">{J("具合が悪そうですね。")}</span><small>Bạn sao vậy? · Trông bạn không khỏe nhỉ.</small></div>'
@@ -216,33 +245,46 @@ gram(16, '❸', 'Thể タ + り: 見た → 見たり, 読んだ → 読んだ�
 gram(16, '❹', 'Thể từ điển / thể ナイ + ようにしています = thói quen mình đang cố giữ mỗi ngày. Câu hỏi đi kèm trong đề: 健康のために、何か気をつけていますか (tự soạn).',
      (1,), [('Đề 25', 23, '会話と表現'), ('Đề 1', 23, '会話と表現'), ('Đề 9', 16, '会話と表現')])
 
-sec18('Bài 16', 'Nghe · Đọc', 'ちょうかい・どっかい', 'Bài nghe trong sách + câu nghe, câu đọc trong ngân hàng đề', 25)
-bookq('16-03', 'Người ① bị gì? Được khuyên gì?', 'プーピンさんは、どんな調子ですか。どんなアドバイスをもらいましたか。', 'Poopin không khỏe thế nào? Được khuyên làm gì?',
-      f'<span class="jpt">{J("よく眠れない・体がだるい → ぬるいお風呂にゆっくり入る")}</span><small>f・b → ア</small>',
-      [('A：プーピンさん、どうしたんですか？', 'Poopin, bạn sao vậy?'), ('B：最近よく眠れなくて、体がだるいんです。', 'Gần đây tôi ngủ không ngon, người uể oải.'),
-       ('A：それはいけませんね。よく眠れないときは、ぬるいお風呂にゆっくり入るといいですよ。', 'Thế thì không ổn rồi. Khi ngủ không ngon thì nên ngâm bồn nước âm ấm thong thả.'), ('B：そうですか。試してみます。', 'Vậy à. Tôi sẽ thử.')],
-      pic=LI(16, 6, 300))
-bank('Đề 4', 34, '聴解 · 16-04')
-bank('Đề 25', 35, '聴解 · 16-05')
-bank('Đề 26', 35, '聴解 · 16-06')
-bank('Đề 1', 35, '聴解 · 16-12')
-bookq('16-14', 'Người ③ làm gì để giữ sức khỏe?', 'この人は、健康のために、何をしていますか。', 'Người này làm gì vì sức khỏe?',
-      f'<span class="jpt">{J("食べすぎないようにしている。野菜をたくさん食べるようにしている。")}</span><small>g・f</small>',
-      [('A：ぼくはラーメンセット。', 'Tôi lấy set mì ramen.'), ('B：私は、チキンサラダとトマトジュースにします。', 'Tôi chọn salad gà và nước ép cà chua.'), ('A：あれ、ダイエットしてるの？', 'Ơ, bạn đang ăn kiêng à?'),
-       ('B：はい、健康のために、食べすぎないようにしています。', 'Vâng, vì sức khỏe tôi cố gắng không ăn quá nhiều.'), ('B：できるだけ、野菜をたくさん食べるようにしています。', 'Tôi cố gắng ăn thật nhiều rau.')],
-      more=AU('16-15', 'người ④: a・c・h'))
-bookq('16-20', 'Tin truyền hình: ngộ độc thực phẩm', 'ノロウイルスの原因、症状、予防法は何ですか。', 'Nguyên nhân, triệu chứng, cách phòng virus Noro là gì?',
-      f'<span class="jpt">{J("原因：生や加熱が足りないカキなどの貝")}</span><span class="jpt">{J("症状：腹痛・おう吐・下痢")}</span><span class="jpt">{J("予防法：手洗い・十分な加熱")}</span>',
-      [('A：次はノロウイルスの話題です。', 'Tiếp theo là chủ đề virus Noro.'), ('B：最近、ノロウイルスとみられる食中毒が増えています。', 'Gần đây ngộ độc thực phẩm nghi do virus Noro đang tăng.'),
-       ('B：ノロウイルスは、汚染されたカキなどの貝を、生、または十分に加熱しないで食べることが原因で感染します。', 'Lây do ăn hàu, sò bị nhiễm khi sống hoặc chưa nấu chín kỹ.'),
-       ('B：ノロウイルスに感染すると、腹痛、おう吐、下痢などを起こします。', 'Nhiễm sẽ bị đau bụng, nôn, tiêu chảy.'), ('B：予防のポイントは、手洗いと、食品の十分な加熱です。', 'Điểm mấu chốt: rửa tay và nấu chín kỹ.')],
-      pic=LI(16, 25, 520))
+sec18('Bài 16', 'Nghe hiểu', 'ちょうかい', 'Câu nghe trong ngân hàng đề — đúng audio bài 16 (いろどり 16-04 · 16-05 · 16-06 · 16-12)', 15)
+bank('Đề 1', 35, '聴解 · 16-12 · 〜たり')
+bank('Đề 4', 34, '聴解 · 16-04 · 〜すぎ')
+bank('Đề 25', 35, '聴解 · 16-05 · 〜といい')
+bank('Đề 26', 35, '聴解 · 16-06 · 〜といい')
+bank('Đề nghe 3', 20, '聴解 · 〜ようにしています')
+bank('Đề nghe 3', 9, '聴解 · 〜たり')
+sec18('Kỹ năng', 'Đọc hiểu', 'どっかい', 'Cách làm bài đọc JFT · áp phích, thông báo sức khỏe', 25)
+rskill('rd4', 'Làm bài đọc JFT: 4 bước', 'tự soạn · dùng cho mọi bài đọc', [
+    ('1', 'Đọc câu hỏi TRƯỚC', 'Gạch từ để hỏi: ' + jt('何・どうして・だれ・いつ・どれ') + ' và từ khóa: ' + jt('原因・予防・お礼')),
+    ('2', 'Nhìn tiêu đề, đoán loại bài', jt('ポスター・お知らせ・メール・SNS') + ' → biết thông tin nằm ở đâu'),
+    ('3', 'Tìm từ khóa trong bài', 'Bài hay viết khác câu hỏi: ' + jt('感染 ↔ かんせん') + ' · ' + jt('予防 ↔ 気をつけましょう')),
+    ('4', 'So từng phương án với bài', 'Loại phương án trái ý hoặc bài không nói tới. Câu hỏi có ' + jt('ではない') + ' → tìm cái KHÔNG đúng')],
+    'Không dịch cả bài. Đề JFT cho khoảng 1 phút mỗi câu đọc: đọc câu hỏi, tìm đúng chỗ, chọn, sang câu.')
+rskill('rdposter', 'Áp phích · thông báo sức khỏe', 'tự soạn · Bài 16 phần 3, 4: tin ノロウイルス, áp phích インフルエンザ', [
+    ('原因', 'Nguyên nhân', jt('〜を食べると、感染します') + ' · ' + jt('〜が原因で')),
+    ('症状', 'Triệu chứng', jt('熱・せき・のどの痛み・だるさ') + ' · ' + jt('腹痛・おう吐・下痢')),
+    ('予防', 'Phòng ngừa', jt('手洗い・うがい・マスク・加熱') + ' · ' + jt('〜ましょう／〜ないようにしましょう')),
+    ('問', 'Câu hỏi hay gặp', jt('原因は何ですか') + ' · ' + jt('正しいものはどれですか') + ' · ' + jt('予防方法ではないのは'))],
+    'Áp phích luôn chia khối có tiêu đề nhỏ (原因・症状・予防). Câu hỏi hỏi khối nào thì nhìn đúng khối đó.')
+_q = EXAMS[T2ID['Đề 25']]['qs'][46]
+M(k='x', key='rddemo')
+sl('Làm mẫu · Đề 25 câu 47 <small>bấm → để hiện từng bước · tự soạn</small>',
+   '<div class="qi rdq" style="grid-template-columns:1.2fr 1fr"><img src="' + pimg(_q['imgs'][0], 900) + '"><div>'
+   + ''.join(f'<div class="exl c st" style="font-size:25px;margin-top:10px"><b style="color:#c42f66">{n}</b>　{t}</div>' for n, t in [
+       ('①', 'Câu hỏi: ' + jt('ノロウイルスにかんせんする原因は何ですか') + ' → từ khóa <b>原因</b> (NGUYÊN NHÂN) và <b>かんせん</b> (lây nhiễm)'),
+       ('②', 'Tìm chữ かんせん trong bài: ' + jt('カキなどの貝を生で食べたり…すると、かんせんすることがあります')),
+       ('③', 'Đối chiếu: ' + jt('生のカキを食べること') + ' ✓ · rau, vận động, uống nước: bài không nói → loại'),
+       ('④', 'Câu (2) hỏi ' + jt('正しいもの') + ' → nhìn khối ' + jt('よぼうのために') + ', so từng ý')]) + '</div></div>')
 bank('Đề 25', 47, '読解 · ノロウイルス')
 bank('Đề 25', 48, '読解 · ノロウイルス')
 bank('Đề 16', 33, '読解 · áp phích cúm')
 bank('Đề 16', 34, '読解 · áp phích cúm')
+bank('Đề 27', 39, '読解 · áp phích cúm · ではない')
+bank('Đề 6', 39, '読解 · lời khuyên sức khỏe')
+bank('Đề 1', 47, '読解 · hội thoại sức khỏe')
+bank('Đề 1', 48, '読解 · hội thoại sức khỏe')
 
 # ===================== BÀI 17 =====================
+M(k='x', key='intro17')
 sl('Bài 17 · 兄がくれたお守りです <small>Đây là bùa hộ mệnh anh trai tôi tặng · 交際</small>',
    '<div class="kgr g2"><div class="kcd kb"><h3>Học xong em làm được</h3><ul class="ck"><li>Chào hỏi khi đến thăm nhà người Nhật</li><li>Tặng quà và giải thích món quà</li><li>Nói đồ của mình ai tặng, mua ở đâu</li></ul></div>'
    '<div class="kcd kp"><h3>Đề JFT hay hỏi</h3><ul class="ck"><li>Hội thoại: おじゃまします・おじゃましました・お世話になりました</li><li>Ngữ pháp: もらう / くれる chọn đúng người</li><li>Nghe: món đồ này ai tặng · Đọc: email cảm ơn</li></ul></div></div>')
@@ -251,10 +293,12 @@ VISIT = [('ごめんください。', 'Xin lỗi, có ai ở nhà không ạ? (�
          ('おじゃまします。', 'Xin phép làm phiền ạ. (lúc bước vào)', 'khách'), ('いつも妻がお世話になっています。', 'Cảm ơn bạn luôn giúp đỡ vợ tôi.', 'chủ'),
          ('足をくずしてもいいですか。', 'Tôi ngồi duỗi chân thoải mái được không?', 'khách'), ('ごちそうさまでした。', 'Cảm ơn vì bữa ăn.', 'khách'),
          ('おじゃましました。', 'Tôi xin phép về ạ. (lúc ra về)', 'khách')]
+M(k='x', key='visit')
 sl('Đến thăm nhà người Nhật <small>【訪問】 · bấm → để hiện</small>',
    '<div class="big2" style="grid-template-columns:330px 1fr;gap:24px"><div><img src="' + LI(17, 1, 330) + '" style="width:100%;border-radius:18px"><img src="' + LI(17, 2, 330) + '" style="width:100%;border-radius:18px;margin-top:10px"></div>'
    '<table class="tb3" style="font-size:22px"><tr><th>Câu</th><th>Nghĩa</th><th>Ai nói</th></tr>' + ''.join(f'<tr class="st"><td class="jpt" style="font-size:26px">{J(a)}</td><td><small style="font-size:19px">{html.escape(v)}</small></td><td class="p">{w}</td></tr>' for a, v, w in VISIT) + '</table></div>'
    '<div class="auR">' + AU('17-01') + '</div>')
+M(k='x', key='ojama')
 sl('Hai câu dễ lẫn nhất <small>おじゃまします ↔ おじゃましました · tự soạn</small>',
    '<div class="cmp">'
    f'<div class="st"><h3>Lúc bước vào nhà</h3><span class="jpt">{J("おじゃまします")}</span><small>Thể ます hiện tại: "tôi sắp làm phiền".</small><span class="jpt">{J("A：どうぞ、上がってください。")}</span><span class="jpt">{J("B：おじゃまします。")}</span></div>'
@@ -264,14 +308,17 @@ bank('Đề 3', 29, '会話と表現')
 bank('Đề 5', 19, '会話と表現')
 bank('Đề 16', 17, '会話と表現')
 GIFT = ['コーヒー', 'お茶', 'お酒', '調味料', 'お菓子', 'カップ', 'キーホルダー', 'ペン', 'お守り', '絵葉書', '写真集', '飾り', '人形', 'Tシャツ', 'かばん / バッグ']
+M(k='x', key='gift')
 sl('Quà mang từ nước mình <small>【お土産】 · bấm ô để hiện</small>', dic([dw(w) for w in GIFT], 5, True) + '<div class="auR">' + AU('17-05') + '</div>')
 FAM = [('父', 'ちち', 'お父さん', 'おとうさん', 'bố'), ('母', 'はは', 'お母さん', 'おかあさん', 'mẹ'), ('兄', 'あに', 'お兄さん', 'おにいさん', 'anh trai'), ('姉', 'あね', 'お姉さん', 'おねえさん', 'chị gái'),
        ('弟', 'おとうと', '弟さん', 'おとうとさん', 'em trai'), ('妹', 'いもうと', '妹さん', 'いもうとさん', 'em gái'), ('子ども', 'こども', 'お子さん', 'おこさん', 'con'),
        ('息子', 'むすこ', '息子さん', 'むすこさん', 'con trai'), ('娘', 'むすめ', '娘さん', 'むすめさん', 'con gái'), ('夫', 'おっと', 'ご主人', 'ごしゅじん', 'chồng (tự soạn bổ sung)'), ('妻', 'つま', '奥さん', 'おくさん', 'vợ (tự soạn bổ sung)')]
+M(k='x', key='fam')
 sl('Gia đình <small>【家族】 · trái: nhà mình (自分の家族) · hồng: nhà người khác (ほかの人の家族) · bấm → để hiện</small>',
    '<div class="fam">' + ''.join(
        f'<div class="st"><div class="v">{v}</div><div class="jpt"><ruby>{a}<rt>{ar}</rt></ruby></div><div class="jpt p"><ruby>{b2}<rt>{br}</rt></ruby></div></div>' for a, ar, b2, br, v in FAM) + '</div>'
    + '<div style="display:flex;gap:10px;margin-top:14px">' + AU('17-18', 'nhà mình') + AU('17-19', 'nhà người khác') + '</div>')
+M(k='x', key='famuse')
 sl('Nói về nhà mình hay nhà người khác? <small>tự soạn</small>',
    '<div class="cmp">'
    f'<div class="st"><h3>Kể với người ngoài về nhà mình</h3><span class="jpt">{J("これは、兄がくれたお守りです。")}</span><span class="jpt">{J("これは、母が作ったんです。")}</span><small>Dùng 兄・母: khiêm tốn, không thêm さん.</small></div>'
@@ -294,6 +341,7 @@ sec18('Bài 17', 'Ngữ pháp', 'ぶんぽう', 'Câu bổ nghĩa cho danh từ 
 gram(17, '❶', 'Câu giải thích đứng TRƯỚC danh từ, dùng thể thường: 母が作った ＋ セーター. Đã làm → thể タ; sắp làm → thể từ điển (明日使うお皿) (tự soạn).',
      (1, 2), [('Đề 17', 17, '文字と語彙')])
 p = GPt(17, '◆')
+M(k='x', key='ta')
 sl('Thể タ = thể thường quá khứ <small>文法ノート 初級1 第17課 ◆ 丁寧形・普通形（動詞：過去）</small>',
    '<table class="tb3"><tr><th>Nhóm</th><th>丁寧形 · V-ました</th><th>普通形 · thể タ</th></tr>'
    + ''.join(f'<tr class="st"><td>{g}</td><td class="jpt">{J(a)}</td><td class="jpt p">{J(b2)}</td></tr>' for g, a, b2 in [
@@ -302,40 +350,40 @@ sl('Thể タ = thể thường quá khứ <small>文法ノート 初級1 第17�
    '<div class="hint st">Cách nhớ nhanh: lấy <b>thể テ</b> rồi đổi て→た, で→だ (撮って → 撮った, 飲んで → 飲んだ). 行く là ngoại lệ: 行って → 行った (tự soạn).</div>')
 gq(17, '◆', 0); gq(17, '◆', 1)
 gram(17, '❷', 'Chủ ngữ là người NHẬN (thường là tôi): 私は 友だち<b>に</b>／<b>から</b> 花をもらいました. に ở đây = から (từ ai) (tự soạn).',
-     (1,), [('Đề 5', 37, '読解 · もらう')])
+     (1, 2), [])
 gram(17, '❸', 'Chủ ngữ là người CHO, người nhận luôn là tôi (hoặc người nhà mình): 兄<b>が</b>（私に）お守りをくれました. Thấy 「người + が」 → くれる; thấy 「người + に／から」 → もらう (tự soạn).',
      (1, 2), [('Đề 9', 13, '会話と表現')])
 
-sec18('Bài 17', 'Nghe · Đọc', 'ちょうかい・どっかい', 'Quà này là gì · món đồ này ai tặng · email cảm ơn', 20)
-bank('Đề nghe 3', 3, '聴解 · 17-07')
-sl('Quà ② ③ ④ là gì? <small>nghe 17-08 → 17-10 · chọn từ a–o ở phần từ vựng · đáp án bấm xem</small>',
-   '<div class="g3">' + ''.join(
-       f'<figure class="pic" style="padding:8px 12px"><img src="{LI(17, i, 260)}" style="max-height:180px"><figcaption class="jp">{n}</figcaption>{AU(t)}'
-       f'<details class="an"><summary>Đáp án</summary><span class="jpt">{J(a)}</span><small>{html.escape(v)}</small></details></figure>'
-       for i, n, t, a, v in [(19, '② ナンプラー（タイ）', '17-08', 'd 調味料 — 魚から作ります', 'gia vị làm từ cá'),
-                             (20, '③ トゥロン（フィリピン）', '17-09', 'e お菓子 — 私が作ったお菓子です', 'bánh tự làm, có chuối'),
-                             (21, '④ スラーソー（カンボジア）', '17-10', 'c お酒 — お米から作った焼酎です', 'rượu nấu từ gạo, hơi mạnh')]) + '</div>')
-bank('Đề 26', 36, '聴解 · 17-13')
-sl('Món đồ này ai tặng? <small>nghe 17-14 → 17-16 · ア お母さん · イ お兄さん · ウ 友だち · エ 自分で買った</small>',
-   '<div class="g3">' + ''.join(
-       f'<figure class="pic" style="padding:8px 12px"><img src="{LI(17, i, 260)}" style="max-height:180px"><figcaption>{n}</figcaption>{AU(t)}'
-       f'<details class="an"><summary>Đáp án</summary><span class="jpt">{J(a)}</span><small>{html.escape(v)}</small></details></figure>'
-       for i, n, t, a, v in [(23, '② かばん', '17-14', 'ア　ミャンマーの母が作ったんです。', 'mẹ ở Myanmar làm'),
-                             (25, '③ 帽子', '17-15', 'エ　日本でネットで買ったんです。', 'tự mua trên mạng'),
-                             (22, '④ ピアス', '17-16', 'イ　兄がくれたお守りです。', 'anh trai tặng')]) + '</div>')
+sec18('Bài 17', 'Nghe hiểu', 'ちょうかい', 'Câu nghe trong ngân hàng đề — đúng audio bài 17 (17-07 · 17-09 · 17-10 · 17-13 · 17-14)', 15)
+bank('Đề nghe 3', 3, '聴解 · 17-07 · quà là gì')
+bank('Đề 4', 35, '聴解 · 17-09 · quà là gì')
+bank('Đề 25', 36, '聴解 · 17-10 · quà là gì')
+bank('Đề 26', 36, '聴解 · 17-13 · ai tặng')
+bank('Đề 1', 36, '聴解 · 17-14 · ai làm')
+sec18('Bài 17', 'Đọc hiểu', 'どっかい', 'Email cảm ơn · bài kể chuyện nhận quà', 10)
+rskill('rdmail', 'Đọc email cảm ơn', 'tự soạn · Bài 17 phần 4: お礼のメール', [
+    ('1', 'Dòng đầu: gửi ai', jt('〜さん') + ' = người nhận · tên cuối thư = người viết'),
+    ('2', 'Câu cảm ơn mở đầu', jt('今日はありがとうございました') + ' → biết thư cảm ơn chuyện gì'),
+    ('3', 'Chuyện cụ thể', jt('〜がおいしかったです・〜をいただきました') + ' → câu hỏi ' + jt('何のお礼') + ' nằm ở đây'),
+    ('4', 'Câu kết', jt('今度〜・また〜・ご家族によろしく') + ' → câu hỏi "người viết sẽ làm gì" nằm ở đây')],
+    'Chỗ dễ nhầm: thư có nhắc nhiều thứ (ảnh, món ăn, quà). Hỏi "cảm ơn về gì" thì chọn thứ đi sau ありがとう / đang được nói tới, không chọn thứ hẹn lần sau.')
 bank('Đề 9', 37, '読解 · email cảm ơn')
+bank('Đề 5', 37, '読解 · もらう')
 
 # ===================== BÀI 18 =====================
+M(k='x', key='intro18')
 sl('Bài 18 · 何かプレゼントをあげませんか？ <small>Mình tặng quà gì đó không? · お祝い</small>',
    '<div class="kgr g2"><div class="kcd kb"><h3>Học xong em làm được</h3><ul class="ck"><li>Chúc mừng sinh nhật, kết hôn, sinh con, thi đỗ</li><li>Bàn với bạn tặng quà gì</li><li>Truyền lại điều nghe được: 〜そうです・〜と言っていました</li></ul></div>'
    '<div class="kcd kp"><h3>Đề JFT hay hỏi</h3><ul class="ck"><li>Nghe: chúc mừng chuyện gì · tặng gì</li><li>Ngữ pháp: あげる・くれる・もらう · 〜そうです</li><li>Đọc: bài đăng sinh nhật trên mạng xã hội</li></ul></div></div>')
 sec18('Bài 18', 'Từ vựng', 'ことば', 'Dịp chúc mừng · quà tặng · lời chúc', 12)
+M(k='x', key='oiwai')
 sl('Dịp chúc mừng a–d · Quà tặng a–h <small>【お祝い】【プレゼント】 · bấm ô để hiện từ và nghĩa</small>',
    dic([dw(w) for w in ['誕生日', '結婚 / 結婚する', '出産 / 子どもが生まれる', '合格 / 合格する', 'フォトフレーム', '時計', 'ネクタイ', 'アクセサリー', 'ハンカチ', '花', 'ケーキ', 'ギフトカード']], 6) + AU('18-08'))
 WISH = [('お誕生日おめでとうございます。', 'Chúc mừng sinh nhật.'), ('ご結婚おめでとうございます。お幸せに。', 'Chúc mừng kết hôn. Chúc hạnh phúc.'),
         ('お子さんが生まれたそうですね。おめでとうございます。', 'Nghe nói anh mới có em bé. Chúc mừng anh.'), ('合格したそうですね。おめでとうございます。', 'Nghe nói bạn thi đỗ. Chúc mừng.'),
         ('乾杯！', 'Cạn ly! (đầu buổi tiệc)'), ('お世話になりました。', 'Cảm ơn đã giúp đỡ thời gian qua. (người ra đi nói)'),
         ('大切にします。', 'Tôi sẽ giữ gìn cẩn thận. (khi nhận quà)'), ('お元気で。', 'Giữ gìn sức khỏe nhé. (tiễn người đi xa)')]
+M(k='x', key='wish')
 sl('Lời chúc · tiệc chia tay <small>18-01 → 18-04 · 18-13 · bấm → để hiện từng câu</small>',
    '<div class="kz">' + ''.join(f'<div class="st on"><span class="jpt">{J(a)}</span><small>{html.escape(v)}</small></div>' for a, v in WISH) + '</div>'
    '<div class="hint st">Nhận được quà → <b>大切にします</b>; người sắp đi → <b>お世話になりました</b>; người ở lại tiễn → <b>お元気で</b>. Đề hay trộn 3 câu này với ごめんください để em chọn.</div>')
@@ -355,6 +403,7 @@ bank('Đề 22', 12, '文字と語彙')
 sec18('Bài 18', 'Ngữ pháp', 'ぶんぽう', '〜そうです · あげる / くれる / もらう · 〜と言っていました · 〜と思います', 35)
 gram(18, '❶', 'Nguồn tin: TV, dự báo thời tiết, người khác kể. Danh từ / tính từ ナ thêm だ: 雨だそうです (tự soạn).',
      (), [])
+M(k='x', key='soutb')
 sl('Thể thường + そうです <small>文法ノート 初級1 第18課 ❶ · bấm → để hiện từng dòng</small>',
    '<table class="tb3" style="font-size:24px"><tr><th></th><th>Khẳng định (bây giờ / đã qua)</th><th>Phủ định (bây giờ / đã qua)</th></tr>' + ''.join(
        f'<tr class="st"><td>{h}</td><td class="jpt">{J(a)}</td><td class="jpt">{J(n)}</td></tr>' for h, a, n in [
@@ -362,6 +411,7 @@ sl('Thể thường + そうです <small>文法ノート 初級1 第18課 ❶ �
            ('Tính từ ナ', '暇だそうです／暇だったそうです', '暇じゃないそうです／暇じゃなかったそうです'),
            ('Tính từ イ', '暑いそうです／暑かったそうです', '暑くないそうです／暑くなかったそうです'),
            ('Động từ', '行くそうです／行ったそうです', '行かないそうです／行かなかったそうです')]) + '</table>')
+M(k='x', key='soucmp')
 sl('Nghe nói ↔ Trông có vẻ <small>そうです ↔ 〜そう · tự soạn · Đề 1 câu 20 đặt 2 mẫu này cạnh nhau</small>',
    '<div class="cmp">'
    f'<div class="st"><h3>Nghe nói (Bài 18)</h3><span class="jpt">{J("甘いそうです。")}</span><small>Thể thường + そうです: tôi nghe người khác nói là ngọt.</small><span class="jpt">{J("午後から雨が降るそうですよ。")}</span><small>Nghe dự báo nói chiều mưa.</small></div>'
@@ -371,6 +421,7 @@ gq(18, '❶', 1); gq(18, '❶', 2)
 bank('Đề 1', 24, '会話と表現'); bank('Đề 4', 24, '会話と表現'); bank('Đề 1', 20, '会話と表現')
 gram(18, '❷', 'Chủ ngữ là người CHO, người nhận đi với に: 母に花をあげました. Người nhận là tôi thì KHÔNG dùng あげる (đổi sang くれる). 何かあげませんか = rủ nhau cùng tặng (tự soạn).',
      (2,), [('Đề 4', 23, '会話と表現')])
+M(k='x', key='ageru')
 sl('あげる · くれる · もらう <small>文法ノート 初級1 第18課 ◆ · sơ đồ trong sách · bấm → để hiện</small>',
    '<div class="big2" style="grid-template-columns:480px 1fr"><img src="' + LI(18, 20, 480) + '" style="width:100%;border-radius:18px;background:#fff">'
    '<table class="tb3"><tr><th>Động từ</th><th>Chủ ngữ</th><th>Ví dụ</th></tr>'
@@ -386,26 +437,36 @@ gram(18, '❸', 'Truyền lại đúng lời một người cụ thể đã nói
 gram(18, '❹', 'Ý kiến của mình: thể thường + と思います. Danh từ / tính từ ナ phải có だ: 独身だと思います; tính từ イ giữ nguyên: 使いやすいと思います (tự soạn).',
      (2,), [('Đề 5', 22, '会話と表現'), ('Đề 10', 18, '会話と表現')])
 
-sec18('Bài 18', 'Nghe · Đọc', 'ちょうかい・どっかい', 'Chúc mừng chuyện gì · tặng gì · bài đăng sinh nhật', 20)
-bank('Đề nghe 1', 10, '聴解 · 18-01')
-bank('Đề nghe 2', 4, '聴解 · 18-02')
-bank('Đề nghe 3', 2, '聴解 · 18-03')
-bookq('18-04', 'Thi đỗ JLPT · tặng gì?', '合格した人は、何をあげますか。', 'Người đã thi đỗ sẽ cho bạn mình cái gì? (câu hỏi tự soạn)',
-      f'<span class="jpt">{J("勉強の本")}</span><small>sách học — 勉強の本、あげましょうか？ → もらいます！</small>',
-      [('A：JLPT、合格したそうですね。おめでとうございます。', 'Nghe nói bạn đỗ JLPT. Chúc mừng nhé.'), ('B：あ、ありがとうございます。', 'À, cảm ơn bạn.'),
-       ('A：たくさん勉強しましたか？', 'Bạn học nhiều không?'), ('B：はい、たくさんしました。', 'Vâng, học nhiều lắm.'), ('A：すごいですね。私も合格したいです。', 'Giỏi quá. Mình cũng muốn đỗ.'),
-       ('B：だいじょうぶ。きっと合格しますよ。勉強の本、あげましょうか？', 'Không sao. Chắc chắn bạn sẽ đỗ. Mình cho bạn sách học nhé?'),
-       ('A：え、いいんですか？ありがとうございます！もらいます！', 'Ơ, được ạ? Cảm ơn bạn! Mình xin nhé!')], pic=LI(18, 3, 260))
-bank('Đề nghe 1', 12, '聴解 · 18-10')
+sec18('Bài 18', 'Nghe hiểu', 'ちょうかい', 'Câu nghe trong ngân hàng đề — đúng audio bài 18 (18-01 · 18-02 · 18-03 · 18-10)', 15)
+bank('Đề nghe 1', 10, '聴解 · 18-01 · chúc mừng gì')
+bank('Đề nghe 2', 4, '聴解 · 18-02 · chúc mừng gì')
+bank('Đề nghe 3', 2, '聴解 · 18-03 · chúc mừng gì')
+bank('Đề nghe 1', 11, '聴解 · 18-10 · tiệc chia tay')
+bank('Đề nghe 1', 12, '聴解 · 18-10 · tặng gì')
+sec18('Bài 18', 'Đọc hiểu', 'どっかい', 'Bài đăng mạng xã hội · tập quán tặng quà', 15)
+rskill('rdsns', 'Đọc bài đăng mạng xã hội', 'tự soạn · Bài 18 phần 4: bài đăng sinh nhật', [
+    ('1', 'Ai viết, khi nào', 'Tên trên cùng = người viết · ' + jt('22時間前') + ' = đăng 22 giờ trước'),
+    ('2', 'Câu đầu = chủ đề', jt('誕生日のメッセージありがとうございました') + ' → bài cảm ơn lời chúc sinh nhật'),
+    ('3', 'Ai làm gì với ai', jt('〜さん、〜さんといっしょに') + ' → đếm số người · ' + jt('AがBをくれました') + ' → A tặng'),
+    ('4', 'Bình luận bên dưới', 'Là của người khác, không phải người viết. Câu hỏi về người viết thì chỉ đọc phần trên')],
+    'Chỗ dễ nhầm: 「日本に来て、はじめての誕生日」 = sinh nhật đầu tiên ở Nhật, KHÔNG phải sinh nhật đầu tiên trong đời; ai tặng món nào phải nhìn đúng tên trước が.')
 bank('Đề 7', 39, '読解 · bài đăng sinh nhật')
+bank('Đề 7', 40, '読解 · bài đăng sinh nhật')
 bank('Đề 29', 46, '読解 · bài đăng sinh nhật')
-bank('Đề 10', 41, '読解 · quà tặng ở Nhật')
+bank('Đề 10', 41, '読解 · tập quán tặng quà')
 
 # ===== Tổng kết
+rskill('rdsum', 'Tổng kết kỹ năng đọc', 'tự soạn · 3 loại bài hôm nay', [
+    ('ポスター', 'Áp phích, thông báo', 'Nhìn khối có tiêu đề: ' + jt('原因・症状・予防') + ' → hỏi khối nào đọc khối đó'),
+    ('メール', 'Email cảm ơn', jt('何のお礼') + ' → câu sau ありがとう · ' + jt('これから') + ' → câu kết'),
+    ('SNS', 'Bài đăng mạng xã hội', 'Người viết ở trên, bình luận ở dưới · ai tặng gì: nhìn tên trước ' + jt('が') + ' của ' + jt('くれました')),
+    ('全部', 'Mọi bài', 'Đọc câu hỏi trước → tìm từ khóa → so từng phương án → loại cái bài không nói')])
+M(k='x', key='summary')
 sl('Tổng kết buổi 18', '<div class="kgr g3" style="grid-template-columns:repeat(3,1fr)">'
    '<div class="kcd kb"><h3>Bài 16</h3><ul class="ck"><li>V-るといいですよ</li><li>V-すぎます</li><li>V-たり、V-たりします</li><li>V-る／V-ない ようにしています</li><li>頭・顔・目・耳・口・手・足・体</li></ul></div>'
    '<div class="kcd kp"><h3>Bài 17</h3><ul class="ck"><li>V(thể thường)+N</li><li>V-ました → thể タ</li><li>人に物をもらいます</li><li>人が物をくれます</li><li>おじゃまします／おじゃましました</li></ul></div>'
    '<div class="kcd kb"><h3>Bài 18</h3><ul class="ck"><li>S(thể thường)そうです</li><li>人に物をあげます</li><li>あげる・くれる・もらう</li><li>〜と言っていました · 〜と思います</li><li>おめでとう · お幸せに · 大切にします</li></ul></div></div>')
+M(k='x', key='end')
 S.append(f'''<section class="slide dark"><div class="cover"><img class="lg" src="{LOGO}"><div class="kk">おつかれさまでした！</div><h1>Hết いろどり 初級1<br><span>Buổi sau: luyện đề tổng hợp</span></h1><p>Về nhà làm lại các câu đề trong buổi này ở tab Làm đề</p></div>{CR}</section>''')
 
 used = set(''.join(KUSED))
