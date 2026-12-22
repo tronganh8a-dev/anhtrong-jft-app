@@ -1,0 +1,267 @@
+{
+"title": "Kiểm tra tổng ôn · Bài 16–18",
+"secs": [
+{
+"name": "文字・語彙",
+"n": 30
+},
+{
+"name": "文法",
+"n": 20
+}
+],
+"key": [
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">けんこう</span></div><div>健康 (sức khỏe).</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">げんいん</span></div><div>原因 (nguyên nhân).</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">しょうじょう</span></div><div>症状 (triệu chứng).</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">よぼうせっしゅ</span></div><div>予防接種 (tiêm phòng).</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">しょくちゅうどく</span></div><div>食中毒 (ngộ độc thực phẩm).</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">はつねつ</span></div><div>発熱 (sốt).</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">すいみん</span></div><div>睡眠 (giấc ngủ).</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">しゃしんしゅう</span></div><div>写真集 (tập ảnh).</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">たんじょうび</span></div><div>誕生日 (sinh nhật).</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">りょうしん</span></div><div>両親 (bố mẹ).</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">ぼうし</span></div><div>帽子 (mũ).</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">けいけん</span></div><div>経験 (kinh nghiệm).</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">とけい</span></div><div>時計 (đồng hồ).</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">さんかしゃ</span></div><div>参加者 (người tham gia).</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: <span class=\"jp\">けっこん</span></div><div>結婚 (kết hôn).</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: đầu</div><div>頭（あたま） – Bài 16–18.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: cánh tay</div><div>腕（うで） – Bài 16–18.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: bị mỏi vai</div><div>肩がこる（かたがこる） – Bài 16–18.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: tiêu chảy</div><div>下痢（げり） – Bài 16–18.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: thiếu ngủ</div><div>寝不足（ねぶそく） – Bài 16–18.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: bị lây nhiễm</div><div>感染する（かんせんする） – Bài 16–18.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: tiêm phòng</div><div>予防接種（よぼうせっしゅ） – Bài 16–18.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: ngộ độc thực phẩm</div><div>食中毒（しょくちゅうどく） – Bài 16–18.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: sốt</div><div>発熱（はつねつ） – Bài 16–18.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: tiệc chia tay</div><div>送別会（そうべつかい） – Bài 16–18.</div>"
+},
+{
+"a": 0,
+"ex": "<div class=\"ans\">Đáp án đúng: đỗ, đậu (kỳ thi)</div><div>合格する（ごうかくする） – Bài 16–18.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: kỳ vọng, mong đợi</div><div>期待する（きたいする） – Bài 16–18.</div>"
+},
+{
+"a": 1,
+"ex": "<div class=\"ans\">Đáp án đúng: xây dựng (quan hệ, sự nghiệp)</div><div>築く（きずく） – Bài 16–18.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: kỷ niệm</div><div>思い出（おもいで） – Bài 16–18.</div>"
+},
+{
+"a": 2,
+"ex": "<div class=\"ans\">Đáp án đúng: về nước</div><div>帰国する（きこくする） – Bài 16–18.</div>"
+},
+{
+"a": 2,
+"ex": "Vật ở gần người nghe (nhân viên đang cầm) → 「それ」. Đáp án đúng: 「それ」."
+},
+{
+"a": 1,
+"ex": "Đồng hồ ở gần nhân viên (người nghe) + danh từ → 「その時計」. Đáp án đúng: 「その」."
+},
+{
+"a": 2,
+"ex": "Mua nhiều món với cùng số lượng → số lượng + 「ずつ」: 300グラムずつ (mỗi loại 300g). Đáp án đúng: 「ずつ」."
+},
+{
+"a": 2,
+"ex": "Mỗi loại 2 cái → 「2つずつ」. Đáp án đúng: 「おにぎりとパン、2つずつ」."
+},
+{
+"a": 0,
+"ex": "Có「{昨日|きのう}」(hôm qua) nên dùng thể quá khứ khẳng định「{見|み}ました」. Đáp án đúng: 「見(み)ました」."
+},
+{
+"a": 0,
+"ex": "「{何|なに}も」luôn đi với thể phủ định → 「{食|た}べませんでした」. Đáp án đúng: 「食(た)べませんでした」."
+},
+{
+"a": 2,
+"ex": "「いい」là trường hợp đặc biệt: quá khứ là「よかったです」. Đáp án đúng: 「よかったです」."
+},
+{
+"a": 0,
+"ex": "Danh từ ở quá khứ: N + でした. Không dùng「かったです」cho danh từ. Đáp án đúng: 「でした」."
+},
+{
+"a": 1,
+"ex": "「にぎやか」là tính từ đuôi ナ → phủ định quá khứ「にぎやかじゃなかったです」. 「あまり」đi với phủ định. Đáp án đúng: 「にぎやかじゃなかったです」."
+},
+{
+"a": 2,
+"ex": "Hỏi bằng「しましたか」về cuối tuần đã qua và có trả lời việc đã làm → dùng「{行|い}きました」. Đáp án đúng: 「行(い)きました」."
+},
+{
+"a": 2,
+"ex": "Tính từ đuôi イ: 「{楽|たの}しいです」→「{楽|たの}しかったです」. Không nói「～いでした」. Đáp án đúng: 「楽(たの)しかったです」."
+},
+{
+"a": 2,
+"ex": "Muốn làm V: bỏ「ます」của「{入|はい}ります」rồi thêm「たいです」→「{入|はい}りたいです」. Đáp án đúng: 「入(はい)りたい」."
+},
+{
+"a": 0,
+"ex": "Rủ đi “đâu đó” chưa xác định nơi → 「どこか」. Đáp án đúng: 「どこか」."
+},
+{
+"a": 1,
+"ex": "Bổ sung thêm một mong muốn nữa → dùng liên từ「あと」. Đáp án đúng: 「あと」."
+},
+{
+"a": 2,
+"ex": "Đến nhà (hướng di chuyển) → 「うちへ{来|き}てください」(cũng có thể dùng「に」). Đáp án đúng: 「へ」."
+},
+{
+"a": 1,
+"ex": "Kể hai hành động theo thứ tự thời gian → 「それから」. Đáp án đúng: 「それから」."
+},
+{
+"a": 0,
+"ex": "「{先週|せんしゅう}」là quá khứ, câu khẳng định với danh từ → 「でした」. Đáp án đúng: 「でした」."
+},
+{
+"a": 0,
+"ex": "Hai ý đối lập (tốt ↔ mệt) → 「でも」. Đáp án đúng: 「でも」."
+},
+{
+"a": 2,
+"ex": "「それに」nối hai ý cùng chiều tích cực → 「おいしかったです」. Đáp án đúng: 「おいしかったです」."
+},
+{
+"a": 0,
+"ex": "Hỏi cụ thể nơi sẽ đi → dùng từ để hỏi「どこに」. Đáp án đúng: 「どこに」."
+}
+],
+"qs": [
+"「健康」の読み方はどれですか。",
+"「原因」の読み方はどれですか。",
+"「症状」の読み方はどれですか。",
+"「予防接種」の読み方はどれですか。",
+"「食中毒」の読み方はどれですか。",
+"「発熱」の読み方はどれですか。",
+"「睡眠」の読み方はどれですか。",
+"「写真集」の読み方はどれですか。",
+"「誕生日」の読み方はどれですか。",
+"「両親」の読み方はどれですか。",
+"「帽子」の読み方はどれですか。",
+"「経験」の読み方はどれですか。",
+"「時計」の読み方はどれですか。",
+"「参加者」の読み方はどれですか。",
+"「結婚」の読み方はどれですか。",
+"「頭」の意味はどれですか。",
+"「腕」の意味はどれですか。",
+"「肩がこる」の意味はどれですか。",
+"「下痢」の意味はどれですか。",
+"「寝不足」の意味はどれですか。",
+"「感染する」の意味はどれですか。",
+"「予防接種」の意味はどれですか。",
+"「食中毒」の意味はどれですか。",
+"「発熱」の意味はどれですか。",
+"「送別会」の意味はどれですか。",
+"「合格する」の意味はどれですか。",
+"「期待する」の意味はどれですか。",
+"「築く」の意味はどれですか。",
+"「思い出」の意味はどれですか。",
+"「帰国する」の意味はどれですか。",
+"（店員が持っている時計を見て）客：すみません。（　）、いくらですか？",
+"客：すみません。（　）時計を見せてください。店員：はい、これですね。",
+"客：鶏肉と牛肉、300グラム（　）お願いします。",
+"「おにぎり2つと、パン2つ」と同じ意味はどれですか。（　）",
+"昨日は、家でテレビを（　）。",
+"今朝は時間がありませんでした。何も（　）。",
+"A：ハイキング、どうでしたか？　B：とても（　）。",
+"日曜日、店に行きました。でも、店は休み（　）。",
+"昨日の公園は、あまり（　）。",
+"A：週末は、何をしましたか？　B：友だちと飲みに（　）。",
+"A：旅行は、どうでしたか？　B：とても（　）。",
+"今度の休みは、温泉に（　）です。",
+"A：今度の日曜日、（　）行きませんか？　B：いいですね。",
+"京都でお寺が見たいです。（　）、着物も着たいです。",
+"今度、うち（　）遊びに来てください。",
+"昨日は買い物に行きました。（　）、友だちと映画を見ました。",
+"先週の土曜日は、友だちの誕生日（　）。",
+"富士山に登りました。景色はすばらしかったです。（　）、とても疲れました。",
+"旅行は楽しかったです。それに、料理も（　）。",
+"A：連休、どこか行きたいですね。　B：そうですね。（　）行きましょうか？"
+]
+}
