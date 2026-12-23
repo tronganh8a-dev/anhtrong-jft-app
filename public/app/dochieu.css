@@ -71,3 +71,11 @@
 .dh-zoom button{position:fixed;top:12px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:24px;line-height:1;cursor:pointer}
 @media (max-width:760px){.dh-card{padding:14px;border-radius:16px}.dh-card h3{font-size:18px}.dh-o{font-size:16px}.dh-o.pic{padding:6px}.dh-o.pic i{flex-basis:26px;width:26px;height:26px}
  .dh-nav button{padding:11px 12px}.dh-nav .redo{order:3;width:100%}}
+/* bản dịch tiếng Việt */
+#dhRoot .dh-vib{margin-left:auto;border:1px solid var(--line);background:var(--paper);color:var(--blue);border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px}
+#dhRoot .dh-vib.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.dh-vq{margin:-8px 0 14px;color:#0d5a8c;font-size:15.5px;line-height:1.7;font-weight:600}
+.dh-vi{display:block;color:#0d5a8c;font-size:14px;line-height:1.55;font-weight:600}
+.dh-trans{background:#f1f7fc;border:1px solid #cfe2f1;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
+.dh-trans b{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+@media (min-width:1080px){.dh-card.vi .dh-read{position:static;max-height:none;overflow:visible}}

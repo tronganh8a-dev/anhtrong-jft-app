@@ -6,6 +6,9 @@ var D=null, ALL=[], cur=1, filter='all', loading=false, wrap=null;
 var user=(document.cookie.match(/(?:^|; )jft_user=([^;]*)/)||[0,''])[1];
 var KEY='jftDH_'+user, S={};
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+/* bản dịch: chưa bấm nút thì chỉ hiện sau khi đã trả lời */
+var vpref=null;
+try{var v0=localStorage.getItem(KEY+'_vi');if(v0!==null)vpref=v0==='1'}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var ABC=['A','B','C','D','E'];
 function $(s){return root.querySelector(s)}
@@ -61,14 +64,17 @@ function draw(){
   var q=ALL[cur-1], L=list(), i=L.indexOf(q), d=done(q);
   try{localStorage.setItem(KEY+'_c',cur)}catch(e){}
   chips(); nums();
+  var vi=vpref===null?d:vpref;
   var opts=q.o.map(function(o,k){var c='';if(d){if(k===q.a)c='ok';else if(k===S[q.n])c='no';else c='dim'}
     return '<button type="button" class="dh-o '+c+(q.pics.length?' pic':'')+'" data-o="'+k+'"'+(d?' aria-disabled="true"':'')+'><i>'+ABC[k]+'</i>'
-      +(q.pics.length?'<img src="'+q.pics[k]+'" alt="Tranh '+ABC[k]+'">':'<span class="jp">'+o+'</span>')
+      +(q.pics.length?'<img src="'+q.pics[k]+'" alt="Tranh '+ABC[k]+'">':'<span><span class="jp">'+o+'</span>'+(vi&&q.vo[k]!==o?'<span class="dh-vi">'+esc(q.vo[k])+'</span>':'')+'</span>')
       +(d&&k===q.a?'<em>✓</em>':d&&k===S[q.n]?'<em>✕</em>':'')+'</button>'}).join('');
   var read=q.imgs.map(img).join('')+(q.body?'<div class="dh-text jp">'+q.body+'</div>':'');
-  $('#dhBody').innerHTML='<article class="dh-card'+(read?'':' solo')+'">'
-    +'<header><span class="dh-no">Câu '+q.n+'</span><span class="dh-de">Đề '+q.de+'</span></header>'
-    +'<h3 class="jp">'+q.q+'</h3>'
+  if(vi&&read)read+='<div class="dh-trans"><b>Bản dịch bài đọc</b>'+esc(q.vp)+'</div>';
+  $('#dhBody').innerHTML='<article class="dh-card'+(read?'':' solo')+(vi?' vi':'')+'">'
+    +'<header><span class="dh-no">Câu '+q.n+'</span><span class="dh-de">Đề '+q.de+'</span>'
+    +'<button type="button" class="dh-vib'+(vi?' on':'')+'" data-vi="1" aria-pressed="'+vi+'">Dịch tiếng Việt</button></header>'
+    +'<h3 class="jp">'+q.q+'</h3>'+(vi?'<p class="dh-vq">'+esc(q.vq)+'</p>':'')
     +'<div class="dh-cols">'+(read?'<div class="dh-read">'+read+'</div>':'')
     +'<div class="dh-do"><div class="dh-opts'+(q.pics.length?' pics':'')+'">'+opts+'</div>'
     +(d?explain(q):'<p class="dh-hint">Chọn một đáp án để xem giải thích.</p>')
@@ -94,6 +100,7 @@ root.addEventListener('click',function(e){
   if((t=e.target.closest('[data-n]'))){cur=+t.getAttribute('data-n');draw();return}
   if((t=e.target.closest('[data-o]'))){pick(+t.getAttribute('data-o'));return}
   if((t=e.target.closest('[data-go-q]'))){goQ(+t.getAttribute('data-go-q'));return}
+  if((t=e.target.closest('[data-vi]'))){vpref=t.getAttribute('aria-pressed')!=='true';try{localStorage.setItem(KEY+'_vi',vpref?'1':'0')}catch(err){}draw();return}
   if(e.target.closest('[data-redo]')){delete S[cur];save();draw();return}
   if((t=e.target.closest('[data-reset]'))){
     if(armed!==filter){armed=filter;t.textContent='Bấm lần nữa để xoá kết quả Đề '+filter;return}

@@ -34,6 +34,17 @@ def ruby(word, rd):
     if not mid or not mrd: return e(word)
     return f'{e(word[:i])}<ruby>{e(mid)}<rt>{e(mrd)}</rt></ruby>{e(word[len(word) - j:])}'
 
+# Bản dịch tiếng Việt cả bài đọc, câu hỏi, đáp án (dich.txt – dịch từ ảnh/đề gốc)
+VI = {}
+for block in re.split(r'^#(?=\d+$)', open(A + 'dich.txt', encoding='utf-8').read(), flags=re.M)[1:]:
+    num, rest = block.split('\n', 1)
+    m = re.match(r'Q: (.*?)\nP: (.*?)\nO: (.*?)\s*$', rest, re.S)
+    assert m, num
+    VI[int(num)] = {'q': m[1].strip(), 'p': m[2].strip(), 'o': [o.strip() for o in m[3].split(' | ')]}
+assert sorted(VI) == list(range(1, len(G) + 1))
+def passage(k):   # "=14" = dùng lại bài đọc của câu 14
+    return '\n'.join(passage(int(l[1:])) if re.fullmatch(r'=\d+', l) else l for l in VI[k]['p'].split('\n'))
+
 sets, n = [], 0
 for x in G:
     eid, num = x['app']; q = E[eid]['qs'][num - 1]
@@ -43,7 +54,8 @@ for x in G:
     t = q['t']; parts = re.split(r'<br\s*/?>', t, maxsplit=1)
     head, body = (parts[0], parts[1]) if len(parts) == 2 else (t, '')
     head = re.sub(r'^\s*(<ruby>問<rt>とい</rt></ruby>|問)\s*[0-9０-９]+\s*[：:]\s*', '', head)
-    opts = [re.sub(r'^\s*[a-dａ-ｄA-D]\s*[.．]\s*', '', o.get('t', '')) for o in q['o']]
+    opts = [re.sub(r'^\s*(?:[a-dａ-ｄA-D]\s*[.．]|[-‐–]|[①②③④])\s*', '', o.get('t', '')) for o in q['o']]
+    assert len(VI[n]['o']) == len(opts), n
     imgs = (q.get('imgs') or []) + [i for i in (q.get('img'), q.get('gimg')) if i]
     for i in imgs: assert os.path.exists(R + 'public/' + i), i
     pics = []
@@ -51,6 +63,7 @@ for x in G:
         imgs, pics = imgs[:-len(opts)], imgs[-len(opts):]
     sets[-1]['qs'].append({'n': n, 'q': head, 'body': body, 'imgs': imgs, 'pics': pics, 'o': opts, 'a': q['a'][0],
         'gt': split(nice(x['gt'])), 'dh': nice(x['dh']),
+        'vq': VI[n]['q'], 'vp': passage(n), 'vo': VI[n]['o'],
         'tv': [[ruby(r[0], r[1]), r[2], r[3]] for r in x['tv']],
         'ct': [[nice(c['p']), c['ex'], nice(c['note'])] for c in x['ct']]})
 

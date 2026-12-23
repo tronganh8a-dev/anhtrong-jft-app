@@ -239,3 +239,4 @@ Quy trình sau khi sửa: `python3 src/build_data.py` (nếu đổi dữ liệu)
 - 136 câu 読解 theo đúng số câu của 2 PDF anh gửi ("Tổng ôn Đọc hiểu" + "Giáo án"). Tên "Đề N" theo PDF = đề `jft-fN` (nên "Đề 1/2/4" trong tab này là Đề 27/29/30 ở tab Làm đề).
 - Giải thích, cách đọc, từ vựng, cấu trúc tách từ PDF giáo án → `src/dochieu/giaoan.json` (pdf_lines.py + pdf_parse.py); câu hỏi, ảnh, đáp án lấy từ `src/raw/jft_exams.json`. Dựng: `python3 src/dochieu/build.py` → `public/app/data/dochieu.js`, rồi build_index. build.py đổi chữ "bẫy" thành "dễ nhầm".
 - Chọn đáp án là chấm ngay; kết quả lưu localStorage `jftDH_<user>` (mỗi máy), có lọc "Câu làm sai".
+- (23/12) Nút "Dịch tiếng Việt" trên thẻ câu: bản dịch câu hỏi, đáp án, toàn bộ bài đọc ở `src/dochieu/dich.txt` (dịch từ ảnh đề gốc; `P: =14` = dùng lại bài đọc câu 14). Chưa bấm nút thì bản dịch chỉ hiện sau khi đã trả lời; bấm thì nhớ `jftDH_<user>_vi`.
