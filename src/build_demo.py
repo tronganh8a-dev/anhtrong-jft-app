@@ -428,6 +428,11 @@ s = s[:_sc] + GINO_SCREEN + s[_sc:]
 s = s.replace('</head>', GINO_CSS + '</head>', 1)
 _n = 'Chọn <b>Luyện tập</b> để xem ngay sau từng câu, hoặc <b>Thi thử</b> rồi xem lại sau khi nộp bài.'; assert s.count(_n) == 1
 s = s.replace(_n, 'Bấm vào đề là làm luôn: chọn đáp án câu nào là hiện ngay đáp án đúng và giải thích của câu đó.')
+# 23/12: tab Tổng ôn đọc hiểu chỉ có ở bản chính → gỡ hẳn khỏi bản dùng thử (cả bản /en)
+for _pat in (r'\s*<button class="nav" data-go="dochieu".*?</button>', r'<section class="screen" id="dochieu">.*?</section>\s*',
+             r'<link rel="stylesheet" href="app/dochieu\.css[^"]*">\s*', r'<script src="app/dochieu\.js[^"]*"></script>\s*'):
+    s, _k = re.subn(_pat, '', s, flags=re.S); assert _k == 1, _pat
+assert 'dhRoot' not in s
 open(D + 'index.html', 'w', encoding='utf-8').write(s)
 print('demo: bài học', {k: len(v) for k, v in OL.items()}, '· đề', NEX, '/', len(E), '· ngữ pháp', {k: len(v) for k, v in OG.items()},
       '· từ vựng', {k: len(v) for k, v in OV.items()}, '(', sum(1 for w in W if not w.get('lock')), 'từ ) · tài liệu từ vựng', {k: len(v) for k, v in ODV.items()},

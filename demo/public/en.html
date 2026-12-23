@@ -1362,7 +1362,7 @@ $('#loginForm').onsubmit=e=>{e.preventDefault();const h=fnv($('#lu').value.trim(
 $('#logout').style.display='none';
 
 /* ===== nav ===== */
-function go(id){if(id==='n3'){const f=document.getElementById('n3Fr');if(f&&!f.src)f.src='n3/'}if(id!=='video'&&window.vidPause)vidPause();$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const nid={hwv:'learn',viewer:'learn'}[id]||id;$$('.nav').forEach(n=>n.classList.toggle('on',n.dataset.go===nid));window.scrollTo(0,0)}
+function go(id){if(id==='dochieu'&&window.dhOpen)dhOpen();if(id==='n3'){const f=document.getElementById('n3Fr');if(f&&!f.src)f.src='n3/'}if(id!=='video'&&window.vidPause)vidPause();$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));const nid={hwv:'learn',viewer:'learn'}[id]||id;$$('.nav').forEach(n=>n.classList.toggle('on',n.dataset.go===nid));window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 const LV={s1:'初級1 (A2)',s2:'初級2 (A2)',sc:'初中級 (A2/B1)'};
 const CV={s1:'s1',s2:'s2',sc:'sc','入門':'nyumon','初級1':'s1','初級2':'s2','初中級':'sc'};
