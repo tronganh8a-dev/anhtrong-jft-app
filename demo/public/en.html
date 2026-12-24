@@ -344,6 +344,12 @@ body.gjp .gp .jpx{display:block}
 .vser button{border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 18px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--sh);display:flex;flex-direction:column;gap:3px}
 .vser button b{font-size:17px}.vser button small{font-size:12.5px;color:var(--muted)}
 .vser button.on{border-color:var(--pink);background:linear-gradient(135deg,var(--blue),var(--pink));color:#fff}.vser button.on small{color:#ffe3ee}
+.exser{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px;max-width:560px}
+.exser button{border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:12px 18px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--sh);display:flex;flex-direction:column;gap:2px}
+.exser button b{font-size:17px}.exser button small{font-size:12.5px;color:var(--muted)}
+.exser button.on{border-color:var(--pink);background:linear-gradient(135deg,var(--blue),var(--pink));color:#fff}.exser button.on small{color:#ffe3ee}
+.expane>.exgh:first-child{margin-top:4px}
+@media (max-width:600px){.exser{gap:8px;margin:0 0 12px}.exser button{padding:9px 12px;border-radius:12px;align-items:center;text-align:center}.exser button b{font-size:15px}}
 @media (max-width:600px){.vser{gap:8px;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg,#f3f6f9);padding:6px 0}.vser button{padding:10px 12px;border-radius:12px;align-items:center;text-align:center}.vser button b{font-size:15px}.vser button small{font-size:11.5px}.vser button small .jp{display:none}}
 .vplayer iframe.vgd{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .vit.soon .th::after{display:none}.vit .th .now.soonb{left:auto;right:10px;top:10px;background:#17212b}
@@ -1385,11 +1391,19 @@ $('#lgrid').addEventListener('click',e=>{const vb=e.target.closest('[data-view]'
  const v=e.target.closest('[data-voc]');if(v){const[lv,b]=v.dataset.voc.split('|');const map={s1:'初級1',s2:'初級2',sc:'初級2'};vLv=map[lv];vBai=+b;go('vocab');renderVocab()}});
 
 /* ===== exam list ===== */
+const EXUP='Đề cập nhật';   // nhóm đề mới, nằm ở tab riêng trong màn Làm đề
+let exTab='all';try{exTab=localStorage.getItem('jftExTab')||'all'}catch(e){}
+function exSetTab(k){exTab=k;try{localStorage.setItem('jftExTab',k)}catch(e){}
+ $$('#examList [data-extab]').forEach(b=>{const on=b.dataset.extab===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ $$('#examList .expane').forEach(p=>p.hidden=p.dataset.pane!==k)}
 function renderExams(){if(!EXAMS.length){$('#examList').innerHTML='<div class="card" style="padding:28px;text-align:center"><b style="font-size:1.15rem">New tests are coming soon</b><p class="muted" style="margin-top:6px">New mock tests with answers and explanations will appear here.</p></div>';return}const g={};EXAMS.forEach((e,i)=>{(g[e.group]=g[e.group]||[]).push([e,i])});
- $('#examList').innerHTML=Object.entries(g).map(([gn,arr])=>`<div class="h2 exgh">${esc(gn)}</div><div class="exg">`+arr.map(([e,i])=>{const no=e.short||(e.title.match(/\d+/)||[i+1])[0];
-  const card=`<button class="exb${e.short?' rv':''}${e.tag?' isnew':''}" data-ex="${i}" type="button" aria-label="${esc(e.title)}">${e.tag?`<span class="ntag">${esc(e.tag)}</span>`:''}<span class="k">${e.short?'Review':(e.name?'Listening test':'Mock test')} · ${e.nq||e.qs.length} questions</span><span class="num">${e.short?`<span class="jp">${esc(no)}</span>`:(e.name?`<small>Test</small><i class="nm">${esc(e.name)}</i>`:`<small>Test</small>${no}`)}</span>${e.sub?`<span class="sub">${esc(e.sub)}</span>`:''}${tdExBadge(e.id)}<span class="go">Start <i>→</i></span></button>`;return e.doc?`<div class="exw">${card}<button class="exdoc" data-exdoc="${i}" type="button">📄 ${esc(e.doc.t)}</button></div>`:card}).join('')+'</div>').join('')+`<p class="muted" style="margin-top:18px;font-size:13px">Every question comes with the correct answer and a clear explanation in English. Tap a test to begin: as soon as you choose an answer, you will see whether it is right, along with the explanation.</p>`}
+ const nUp=(g[EXUP]||[]).length,cur=nUp?exTab:'all';
+ const html=ents=>ents.map(([gn,arr])=>`<div class="h2 exgh">${esc(gn)}</div><div class="exg">`+arr.map(([e,i])=>{const no=e.short||(e.title.match(/\d+/)||[i+1])[0];
+  const card=`<button class="exb${e.short?' rv':''}${e.tag?' isnew':''}" data-ex="${i}" type="button" aria-label="${esc(e.title)}">${e.tag?`<span class="ntag">${esc(e.tag)}</span>`:''}<span class="k">${e.short?'Review':(e.name?'Listening test':'Mock test')} · ${e.nq||e.qs.length} questions</span><span class="num">${e.short?`<span class="jp">${esc(no)}</span>`:(e.name?`<small>Test</small><i class="nm">${esc(e.name)}</i>`:`<small>Test</small>${no}`)}</span>${e.sub?`<span class="sub">${esc(e.sub)}</span>`:''}${tdExBadge(e.id)}<span class="go">Start <i>→</i></span></button>`;return e.doc?`<div class="exw">${card}<button class="exdoc" data-exdoc="${i}" type="button">📄 ${esc(e.doc.t)}</button></div>`:card}).join('')+'</div>').join('');
+ const pane=(k,ents)=>`<div class="expane" data-pane="${k}"${k===cur?'':' hidden'}>${html(ents)}</div>`;
+ $('#examList').innerHTML=(nUp?`<div class="exser" role="tablist">${[['all','Bộ đề',EXAMS.length-nUp],['new',EXUP,nUp]].map(([k,t,n])=>`<button type="button" role="tab" data-extab="${k}" aria-selected="${k===cur}" class="${k===cur?'on':''}"><b>${t}</b><small>${n} đề</small></button>`).join('')}</div>`:'')+pane('all',Object.entries(g).filter(([k])=>k!==EXUP))+(nUp?pane('new',[[EXUP,g[EXUP]]]):'')+`<p class="muted" style="margin-top:18px;font-size:13px">Every question comes with the correct answer and a clear explanation in English. Tap a test to begin: as soon as you choose an answer, you will see whether it is right, along with the explanation.</p>`}
 let exPick=null;
-$('#examList').addEventListener('click',e=>{const dc=e.target.closest('[data-exdoc]');if(dc){const x=EXAMS[+dc.dataset.exdoc];openDocView({f:x.doc.f,jp:x.doc.t,vi:x.title,k:'web'},x.title);return}const b=e.target.closest('[data-ex]');if(!b)return;exPick=+b.dataset.ex;const x=EXAMS[exPick];$('#exmT').textContent=x.title;$('#exmN').textContent=`${x.qs.length} questions · ${x.time} min`;
+$('#examList').addEventListener('click',e=>{const dc=e.target.closest('[data-exdoc]');if(dc){const x=EXAMS[+dc.dataset.exdoc];openDocView({f:x.doc.f,jp:x.doc.t,vi:x.title,k:'web'},x.title);return}const tb=e.target.closest('[data-extab]');if(tb){exSetTab(tb.dataset.extab);return}const b=e.target.closest('[data-ex]');if(!b)return;exPick=+b.dataset.ex;const x=EXAMS[exPick];$('#exmT').textContent=x.title;$('#exmN').textContent=`${x.qs.length} questions · ${x.time} min`;
  $('#exmR').innerHTML=[false,true].map(pr=>{const r=dgGet(x.id,pr);return r?`<button class="opt rs" data-resume="${pr?'p':'e'}" type="button"><b>▶ Continue where you left off · ${pr?'Practice':'Timed test'}</b><span>${dgInfo(r)}</span></button>`:''}).join('');
  startExam(exPick,'practice',dgGet(x.id,true))});
 $('#exMode').addEventListener('click',e=>{const rb=e.target.closest('[data-resume]');if(rb){const pr=rb.dataset.resume==='p';$('#exMode').classList.remove('on');startExam(exPick,pr?'practice':'exam',dgGet(EXAMS[exPick].id,pr));return}
@@ -2015,7 +2029,7 @@ function tdUI(){const c=document.getElementById('tdCard');if(!c||typeof EXAMS===
  ${rec?`<div class="tdrec"><span class="muted">Đề làm gần đây:</span>${rec}</div>`:`<div class="tdrec"><span class="muted">Chưa làm đề nào — bấm "Đề đã làm" để bắt đầu.</span></div>`}`;
  if(document.getElementById('examList')&&document.querySelector('#examList [data-ex]'))try{renderExams()}catch(e){}
  if(document.querySelector('#vidArea .vit'))document.querySelectorAll('#vidArea .vit[data-vid]').forEach(b=>{const bd=b.querySelector('.bd');if(!bd)return;const o=bd.querySelector('.tdv');if(o)o.remove();bd.insertAdjacentHTML('afterbegin',tdVidBadge(b.dataset.vid))})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tdx]');if(!b)return;go('exam');const x=document.querySelector(`#examList [data-ex="${b.dataset.tdx}"]`);if(x){x.scrollIntoView({block:'center'});x.click()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tdx]');if(!b)return;go('exam');const x=document.querySelector(`#examList [data-ex="${b.dataset.tdx}"]`);if(x){const p=x.closest('.expane');if(p&&p.hidden)exSetTab(p.dataset.pane);x.scrollIntoView({block:'center'});x.click()}});
 tdLocal();tdUI();
 
 /* ===== bút dạ giảng bài: viết, highlight, tẩy, hoàn tác, xoá ===== */

@@ -240,3 +240,7 @@ Quy trình sau khi sửa: `python3 src/build_data.py` (nếu đổi dữ liệu)
 - Giải thích, cách đọc, từ vựng, cấu trúc tách từ PDF giáo án → `src/dochieu/giaoan.json` (pdf_lines.py + pdf_parse.py); câu hỏi, ảnh, đáp án lấy từ `src/raw/jft_exams.json`. Dựng: `python3 src/dochieu/build.py` → `public/app/data/dochieu.js`, rồi build_index. build.py đổi chữ "bẫy" thành "dễ nhầm".
 - Chọn đáp án là chấm ngay; kết quả lưu localStorage `jftDH_<user>` (mỗi máy), có lọc "Câu làm sai".
 - (23/12) Nút "Dịch tiếng Việt" trên thẻ câu: bản dịch câu hỏi, đáp án, toàn bộ bài đọc ở `src/dochieu/dich.txt` (dịch từ ảnh đề gốc; `P: =14` = dùng lại bài đọc câu 14). Chưa bấm nút thì bản dịch chỉ hiện sau khi đã trả lời; bấm thì nhớ `jftDH_<user>_vi`.
+
+## Tab "Đề cập nhật" trong màn Làm đề + Đề mới 1 (25/12/2026)
+- Màn Làm đề có 2 tab: **Bộ đề** | **Đề cập nhật** (`renderExams`, hằng `EXUP` trong index_tpl). Đề nào có `group:"Đề cập nhật"` thì nằm ở tab mới; không có đề nào thì ẩn tab. Bản dùng thử: đề trong tab này bị khoá; /en không hiện.
+- **Đề mới 1** (`jft-n1`, 50 câu: 20 từ vựng · 10 hội thoại · 10 nghe · 10 đọc) từ video `Đề 1.mp4` anh gửi (thư mục "Đề test mới tháng 1"). Dữ liệu + dịch + giải thích: `src/jft/youtube/build_n1.py` (cần /tmp/n1/out/{img,au}; media đã có sẵn trong public/app/media/jft/); bài đọc dựng lại thành ảnh: `make_n1.js`. Đề sau: id `jft-n2`, title "Đề mới 2", cùng group.
